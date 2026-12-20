@@ -207,12 +207,12 @@ void USmoothSync::SmoothSyncEnableServerToClients(bool Enable)
 // Function SmoothSyncPlugin.SmoothSync.SmoothSyncTeleportClientToServer
 // (Net, NetReliable, Native, Event, Public, NetServer, HasDefaults, NetValidate)
 // Parameters:
-// const struct FVector&                   Position                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FVector&                   position                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 // const struct FVector&                   Rotation                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 // const struct FVector&                   Scale                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 // float                                   tempOwnerTime                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void USmoothSync::SmoothSyncTeleportClientToServer(const struct FVector& Position, const struct FVector& Rotation, const struct FVector& Scale, float tempOwnerTime)
+void USmoothSync::SmoothSyncTeleportClientToServer(const struct FVector& position, const struct FVector& Rotation, const struct FVector& Scale, float tempOwnerTime)
 {
 	static class UFunction* Func = nullptr;
 
@@ -221,7 +221,7 @@ void USmoothSync::SmoothSyncTeleportClientToServer(const struct FVector& Positio
 
 	Params::SmoothSync_SmoothSyncTeleportClientToServer Parms{};
 
-	Parms.Position = std::move(Position);
+	Parms.position = std::move(position);
 	Parms.Rotation = std::move(Rotation);
 	Parms.Scale = std::move(Scale);
 	Parms.tempOwnerTime = tempOwnerTime;
@@ -238,12 +238,12 @@ void USmoothSync::SmoothSyncTeleportClientToServer(const struct FVector& Positio
 // Function SmoothSyncPlugin.SmoothSync.SmoothSyncTeleportServerToClients
 // (Net, NetReliable, Native, Event, NetMulticast, Public, HasDefaults, NetValidate)
 // Parameters:
-// const struct FVector&                   Position                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FVector&                   position                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 // const struct FVector&                   Rotation                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 // const struct FVector&                   Scale                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 // float                                   tempOwnerTime                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void USmoothSync::SmoothSyncTeleportServerToClients(const struct FVector& Position, const struct FVector& Rotation, const struct FVector& Scale, float tempOwnerTime)
+void USmoothSync::SmoothSyncTeleportServerToClients(const struct FVector& position, const struct FVector& Rotation, const struct FVector& Scale, float tempOwnerTime)
 {
 	static class UFunction* Func = nullptr;
 
@@ -252,7 +252,7 @@ void USmoothSync::SmoothSyncTeleportServerToClients(const struct FVector& Positi
 
 	Params::SmoothSync_SmoothSyncTeleportServerToClients Parms{};
 
-	Parms.Position = std::move(Position);
+	Parms.position = std::move(position);
 	Parms.Rotation = std::move(Rotation);
 	Parms.Scale = std::move(Scale);
 	Parms.tempOwnerTime = tempOwnerTime;

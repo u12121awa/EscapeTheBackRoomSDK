@@ -17,16 +17,18 @@
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass /BP_Note.BP_Note_C
-// 0x0018 (0x0260 - 0x0248)
+// 0x0020 (0x0268 - 0x0248)
 class ABP_Note_C final : public AClientInteractableActor
 {
 public:
 	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x0248(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
 	class UTexture*                               NoteTexture;                                       // 0x0250(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	class FName                                   NoteRow;                                           // 0x0258(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class UMaterialInstanceDynamic*               NoteMaterialInstance;                              // 0x0260(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
 public:
 	void ExecuteUbergraph_BP_Note(int32 EntryPoint);
+	void SetNoteSMTexture();
 	void OnActorUsed(class ACharacter* Character);
 	void ReceiveBeginPlay();
 

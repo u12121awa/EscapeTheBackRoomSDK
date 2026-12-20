@@ -10,9 +10,9 @@
 
 #include "Basic.hpp"
 
-#include "Engine_classes.hpp"
-#include "E_Difficulty_structs.hpp"
 #include "E_Mailbox_structs.hpp"
+#include "E_Difficulty_structs.hpp"
+#include "Engine_classes.hpp"
 
 
 SDK_NAMESPACE_START
@@ -129,6 +129,8 @@ public:
 	static void SetAfterPartyCheckpoint(int32 Checkpoint, class UObject* __WorldContext);
 	static void SetDLCHubCheckpoint(int32 Checkpoint, class UObject* __WorldContext);
 	static void SetB25Checkpoint(int32 Checkpoint, class UObject* __WorldContext);
+	static void SetAfterPartyBodyCollected(int32 BodyPosition, class UObject* __WorldContext);
+	static void SetFoundKeyCardAfterparty(class UObject* __WorldContext);
 
 public:
 	static class UClass* StaticClass()

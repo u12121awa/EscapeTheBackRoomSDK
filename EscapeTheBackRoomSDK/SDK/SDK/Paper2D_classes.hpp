@@ -18,31 +18,6 @@
 
 SDK_NAMESPACE_START
 
-// Class /Paper2D.PaperRuntimeSettings
-// 0x0008 (0x0030 - 0x0028)
-class UPaperRuntimeSettings final : public UObject
-{
-public:
-	bool                                          bEnableSpriteAtlasGroups;                          // 0x0028(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bEnableTerrainSplineEditing;                       // 0x0029(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bResizeSpriteDataToMatchTextures;                  // 0x002A(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2B[0x5];                                       // 0x002B(0x0005)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("PaperRuntimeSettings")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"PaperRuntimeSettings")
-	}
-	static class UPaperRuntimeSettings* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UPaperRuntimeSettings>();
-	}
-};
-
 // Class /Paper2D.MaterialExpressionSpriteTextureSampler
 // 0x0020 (0x00A0 - 0x0080)
 class UMaterialExpressionSpriteTextureSampler final : public UMaterialExpressionTextureSampleParameter2D
@@ -65,28 +40,6 @@ public:
 	static class UMaterialExpressionSpriteTextureSampler* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UMaterialExpressionSpriteTextureSampler>();
-	}
-};
-
-// Class /Paper2D.PaperCharacter
-// 0x0000 (0x04C0 - 0x04C0)
-class APaperCharacter final : public ACharacter
-{
-public:
-	class UPaperFlipbookComponent*                Sprite;                                            // 0x04B8(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("PaperCharacter")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"PaperCharacter")
-	}
-	static class APaperCharacter* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<APaperCharacter>();
 	}
 };
 
@@ -123,6 +76,28 @@ public:
 	static class UPaperFlipbook* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UPaperFlipbook>();
+	}
+};
+
+// Class /Paper2D.PaperCharacter
+// 0x0000 (0x04C0 - 0x04C0)
+class APaperCharacter final : public ACharacter
+{
+public:
+	class UPaperFlipbookComponent*                Sprite;                                            // 0x04B8(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, EditConst, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("PaperCharacter")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"PaperCharacter")
+	}
+	static class APaperCharacter* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<APaperCharacter>();
 	}
 };
 
@@ -262,6 +237,31 @@ public:
 	static class UPaperGroupedSpriteComponent* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UPaperGroupedSpriteComponent>();
+	}
+};
+
+// Class /Paper2D.PaperRuntimeSettings
+// 0x0008 (0x0030 - 0x0028)
+class UPaperRuntimeSettings final : public UObject
+{
+public:
+	bool                                          bEnableSpriteAtlasGroups;                          // 0x0028(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bEnableTerrainSplineEditing;                       // 0x0029(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bResizeSpriteDataToMatchTextures;                  // 0x002A(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2B[0x5];                                       // 0x002B(0x0005)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("PaperRuntimeSettings")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"PaperRuntimeSettings")
+	}
+	static class UPaperRuntimeSettings* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UPaperRuntimeSettings>();
 	}
 };
 

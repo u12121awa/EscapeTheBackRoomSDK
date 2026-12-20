@@ -15,25 +15,6 @@
 
 SDK_NAMESPACE_START
 
-// Class /AudioExtensions.SoundfieldEncodingSettingsBase
-// 0x0000 (0x0028 - 0x0028)
-class USoundfieldEncodingSettingsBase : public UObject
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("SoundfieldEncodingSettingsBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"SoundfieldEncodingSettingsBase")
-	}
-	static class USoundfieldEncodingSettingsBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<USoundfieldEncodingSettingsBase>();
-	}
-};
-
 // Class /AudioExtensions.SoundfieldEndpointSettingsBase
 // 0x0000 (0x0028 - 0x0028)
 class USoundfieldEndpointSettingsBase final : public UObject
@@ -50,6 +31,25 @@ public:
 	static class USoundfieldEndpointSettingsBase* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<USoundfieldEndpointSettingsBase>();
+	}
+};
+
+// Class /AudioExtensions.SoundfieldEncodingSettingsBase
+// 0x0000 (0x0028 - 0x0028)
+class USoundfieldEncodingSettingsBase : public UObject
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("SoundfieldEncodingSettingsBase")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"SoundfieldEncodingSettingsBase")
+	}
+	static class USoundfieldEncodingSettingsBase* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<USoundfieldEncodingSettingsBase>();
 	}
 };
 

@@ -1232,6 +1232,20 @@ void UW_MainMenu_C::Construct()
 }
 
 
+// Function W_MainMenu.W_MainMenu_C.BndEvt__W_MainMenu_DLCButton_K2Node_ComponentBoundEvent_7_OnClick__DelegateSignature
+// (BlueprintEvent)
+
+void UW_MainMenu_C::BndEvt__W_MainMenu_DLCButton_K2Node_ComponentBoundEvent_7_OnClick__DelegateSignature()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("W_MainMenu_C", "BndEvt__W_MainMenu_DLCButton_K2Node_ComponentBoundEvent_7_OnClick__DelegateSignature");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function W_MainMenu.W_MainMenu_C.OnLoginDone_JoinGame
 // (BlueprintCallable, BlueprintEvent)
 // Parameters:
@@ -2164,6 +2178,20 @@ ESlateVisibility UW_MainMenu_C::GetSocialMediaOverlayVisibility()
 	UObject::ProcessEvent(Func, &Parms);
 
 	return Parms.ReturnValue;
+}
+
+
+// Function W_MainMenu.W_MainMenu_C.OpenFirstPartyStore
+// (Public, BlueprintCallable, BlueprintEvent)
+
+void UW_MainMenu_C::OpenFirstPartyStore()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("W_MainMenu_C", "OpenFirstPartyStore");
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 

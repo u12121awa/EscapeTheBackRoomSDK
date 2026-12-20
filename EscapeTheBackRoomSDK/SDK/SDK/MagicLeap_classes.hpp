@@ -10,11 +10,11 @@
 
 #include "Basic.hpp"
 
+#include "CoreUObject_structs.hpp"
+#include "CoreUObject_classes.hpp"
 #include "MagicLeap_structs.hpp"
 #include "Engine_classes.hpp"
 #include "HeadMountedDisplay_classes.hpp"
-#include "CoreUObject_structs.hpp"
-#include "CoreUObject_classes.hpp"
 
 
 SDK_NAMESPACE_START
@@ -281,7 +281,7 @@ public:
 class UMagicLeapRaycastFunctionLibrary final : public UBlueprintFunctionLibrary
 {
 public:
-	static struct FMagicLeapRaycastQueryParams MakeRaycastQueryParams(const struct FVector& Position, const struct FVector& Direction, const struct FVector& UpVector, int32 Width, int32 Height, float HorizontalFovDegrees, bool CollideWithUnobserved, int32 UserData);
+	static struct FMagicLeapRaycastQueryParams MakeRaycastQueryParams(const struct FVector& position, const struct FVector& Direction, const struct FVector& UpVector, int32 Width, int32 Height, float HorizontalFovDegrees, bool CollideWithUnobserved, int32 UserData);
 
 public:
 	static class UClass* StaticClass()

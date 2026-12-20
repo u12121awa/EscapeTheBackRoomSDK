@@ -17,7 +17,7 @@
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass /BP_DoubleDoor_922.BP_DoubleDoor_922_C
-// 0x0020 (0x0268 - 0x0248)
+// 0x0030 (0x0278 - 0x0248)
 class ABP_DoubleDoor_922_C final : public AInteractableActor
 {
 public:
@@ -27,6 +27,7 @@ public:
 	ETimelineDirection                            Door_Rotate_Open__Direction_83F976874726B5A10BA37D8BBBDA8A9F; // 0x025C(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	uint8                                         Pad_25D[0x3];                                      // 0x025D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
 	class UTimelineComponent*                     Door_Rotate_Open;                                  // 0x0260(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	TMulticastInlineDelegate<void()>              OnDoorOpenedDispatcher;                            // 0x0268(0x0010)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable)
 
 public:
 	void ExecuteUbergraph_BP_DoubleDoor_922(int32 EntryPoint);

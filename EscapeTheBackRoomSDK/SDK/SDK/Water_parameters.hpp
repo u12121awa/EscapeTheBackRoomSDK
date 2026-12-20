@@ -17,6 +17,14 @@
 SDK_NAMESPACE_START
 SDK_PARAM_NAMESPACE_START
 
+// Function /Water/GerstnerWaterWaveGeneratorBase.GenerateGerstnerWaves
+// 0x0010 (0x0010 - 0x0000)
+struct GerstnerWaterWaveGeneratorBase_GenerateGerstnerWaves final
+{
+public:
+	TArray<struct FGerstnerWave>                  OutWaves;                                          // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
+};
+
 // Function /Water/BuoyancyComponent.GetLastWaterSurfaceInfo
 // 0x0038 (0x0038 - 0x0000)
 struct BuoyancyComponent_GetLastWaterSurfaceInfo final
@@ -52,14 +60,6 @@ struct BuoyancyComponent_IsInWaterBody final
 {
 public:
 	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Water/GerstnerWaterWaveGeneratorBase.GenerateGerstnerWaves
-// 0x0010 (0x0010 - 0x0000)
-struct GerstnerWaterWaveGeneratorBase_GenerateGerstnerWaves final
-{
-public:
-	TArray<struct FGerstnerWave>                  OutWaves;                                          // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
 };
 
 // Function /Water/BuoyancyManager.GetBuoyancyComponentManager

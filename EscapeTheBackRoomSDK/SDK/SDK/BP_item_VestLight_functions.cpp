@@ -36,29 +36,35 @@ void ABP_Item_VestLight_C::ExecuteUbergraph_BP_Item_VestLight(int32 EntryPoint)
 }
 
 
-// Function BP_item_VestLight.BP_Item_VestLight_C.AttachVestLightToPlayerCLIENT
-// (Net, NetServer, BlueprintCallable, BlueprintEvent)
+// Function BP_item_VestLight.BP_Item_VestLight_C.ReceiveTick
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// float                                   DeltaSeconds                                           (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
-void ABP_Item_VestLight_C::AttachVestLightToPlayerCLIENT()
+void ABP_Item_VestLight_C::ReceiveTick(float DeltaSeconds)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Item_VestLight_C", "AttachVestLightToPlayerCLIENT");
+		Func = Class->GetFunction("BP_Item_VestLight_C", "ReceiveTick");
 
-	UObject::ProcessEvent(Func, nullptr);
+	Params::BP_Item_VestLight_C_ReceiveTick Parms{};
+
+	Parms.DeltaSeconds = DeltaSeconds;
+
+	UObject::ProcessEvent(Func, &Parms);
 }
 
 
-// Function BP_item_VestLight.BP_Item_VestLight_C.AttachVestLightToPlayerSRV
+// Function BP_item_VestLight.BP_Item_VestLight_C.OnVestLightAttachedCLIENT
 // (Net, NetMulticast, BlueprintCallable, BlueprintEvent)
 
-void ABP_Item_VestLight_C::AttachVestLightToPlayerSRV()
+void ABP_Item_VestLight_C::OnVestLightAttachedCLIENT()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Item_VestLight_C", "AttachVestLightToPlayerSRV");
+		Func = Class->GetFunction("BP_Item_VestLight_C", "OnVestLightAttachedCLIENT");
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -162,15 +168,29 @@ void ABP_Item_VestLight_C::Flicker()
 }
 
 
-// Function BP_item_VestLight.BP_Item_VestLight_C.SetLightLookAt
-// (Public, HasDefaults, BlueprintCallable, BlueprintEvent)
+// Function BP_item_VestLight.BP_Item_VestLight_C.UseItem
+// (BlueprintCallable, BlueprintEvent)
 
-void ABP_Item_VestLight_C::SetLightLookAt()
+void ABP_Item_VestLight_C::UseItem()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Item_VestLight_C", "SetLightLookAt");
+		Func = Class->GetFunction("BP_Item_VestLight_C", "UseItem");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_item_VestLight.BP_Item_VestLight_C.ReceiveBeginPlay
+// (Event, Protected, BlueprintEvent)
+
+void ABP_Item_VestLight_C::ReceiveBeginPlay()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_Item_VestLight_C", "ReceiveBeginPlay");
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -199,34 +219,6 @@ void ABP_Item_VestLight_C::OnRep_CurrentRepIntensity()
 
 	if (Func == nullptr)
 		Func = Class->GetFunction("BP_Item_VestLight_C", "OnRep_CurrentRepIntensity");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function BP_item_VestLight.BP_Item_VestLight_C.UseItem
-// (BlueprintCallable, BlueprintEvent)
-
-void ABP_Item_VestLight_C::UseItem()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Item_VestLight_C", "UseItem");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function BP_item_VestLight.BP_Item_VestLight_C.ReceiveBeginPlay
-// (Event, Protected, BlueprintEvent)
-
-void ABP_Item_VestLight_C::ReceiveBeginPlay()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Item_VestLight_C", "ReceiveBeginPlay");
 
 	UObject::ProcessEvent(Func, nullptr);
 }

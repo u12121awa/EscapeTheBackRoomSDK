@@ -14,14 +14,6 @@
 SDK_NAMESPACE_START
 SDK_PARAM_NAMESPACE_START
 
-// Function /DatasmithContent/DatasmithImportedSequencesActor.PlayLevelSequence
-// 0x0008 (0x0008 - 0x0000)
-struct DatasmithImportedSequencesActor_PlayLevelSequence final
-{
-public:
-	class ULevelSequence*                         SequenceToPlay;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
 // Function /DatasmithContent/DatasmithContentBlueprintLibrary.GetDatasmithUserData
 // 0x0010 (0x0010 - 0x0000)
 struct DatasmithContentBlueprintLibrary_GetDatasmithUserData final
@@ -50,6 +42,14 @@ public:
 	class UObject*                                Object;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	class FName                                   Key;                                               // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	class FString                                 ReturnValue;                                       // 0x0010(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /DatasmithContent/DatasmithImportedSequencesActor.PlayLevelSequence
+// 0x0008 (0x0008 - 0x0000)
+struct DatasmithImportedSequencesActor_PlayLevelSequence final
+{
+public:
+	class ULevelSequence*                         SequenceToPlay;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 
 SDK_PARAM_NAMESPACE_END

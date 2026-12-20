@@ -26,8 +26,8 @@ public:
 public:
 	void ExecuteUbergraph_LP_LevelPlasticMariana(int32 EntryPoint);
 	void ReceiveBeginPlay();
-	void SetCheckpoint(int32 Checkpoint);
 	void ReceiveEndPlay(EEndPlayReason EndPlayReason);
+	void SetCheckpoint(int32 Checkpoint);
 
 public:
 	static class UClass* StaticClass()

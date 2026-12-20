@@ -17,13 +17,15 @@
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass /GM_MainMenu.GM_MainMenu_C
-// 0x0018 (0x02D8 - 0x02C0)
+// 0x0030 (0x02F0 - 0x02C0)
 class AGM_MainMenu_C final : public AGameModeBase
 {
 public:
 	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x02C0(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
 	class USceneComponent*                        DefaultSceneRoot;                                  // 0x02C8(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
 	class UWB_SimpleNonModalMessageQueueDisplay_C* NonmodalWidget;                                   // 0x02D0(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	TMulticastInlineDelegate<void(bool HasHubDLCAccess_0)> OnHasHubDLCAccessUpdated;                 // 0x02D8(0x0010)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable)
+	bool                                          HasHubDLCAccess;                                   // 0x02E8(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
 
 public:
 	void ExecuteUbergraph_GM_MainMenu(int32 EntryPoint);
@@ -31,6 +33,8 @@ public:
 	void ShowNonModalMessage(const class FText& Message);
 	void ResetInputModeToDefault(class UWidget* PreviousFocusedWidget);
 	void ReceiveBeginPlay();
+	void RefreshSaveFieldsForLevels();
+	void UpdateHasHubDLCAccess();
 
 public:
 	static class UClass* StaticClass()

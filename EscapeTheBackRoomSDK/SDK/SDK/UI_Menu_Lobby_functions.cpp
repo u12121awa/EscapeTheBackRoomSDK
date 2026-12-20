@@ -194,15 +194,15 @@ void UUI_Menu_Lobby_C::SetupMode()
 }
 
 
-// Function UI_Menu_Lobby.UI_Menu_Lobby_C.BackToMainMenu
+// Function UI_Menu_Lobby.UI_Menu_Lobby_C.CloseLobby
 // (BlueprintCallable, BlueprintEvent)
 
-void UUI_Menu_Lobby_C::BackToMainMenu()
+void UUI_Menu_Lobby_C::CloseLobby()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("UI_Menu_Lobby_C", "BackToMainMenu");
+		Func = Class->GetFunction("UI_Menu_Lobby_C", "CloseLobby");
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -584,29 +584,29 @@ void UUI_Menu_Lobby_C::ToggleHover(bool IsHovered_0)
 }
 
 
-// Function UI_Menu_Lobby.UI_Menu_Lobby_C.OnSuccess_D1CC000D4466CEB0658C09A04E4AFDF3
+// Function UI_Menu_Lobby.UI_Menu_Lobby_C.OnSuccess_FB0C4587422ADF5BF8098BA74A92241B
 // (BlueprintCallable, BlueprintEvent)
 
-void UUI_Menu_Lobby_C::OnSuccess_D1CC000D4466CEB0658C09A04E4AFDF3()
+void UUI_Menu_Lobby_C::OnSuccess_FB0C4587422ADF5BF8098BA74A92241B()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("UI_Menu_Lobby_C", "OnSuccess_D1CC000D4466CEB0658C09A04E4AFDF3");
+		Func = Class->GetFunction("UI_Menu_Lobby_C", "OnSuccess_FB0C4587422ADF5BF8098BA74A92241B");
 
 	UObject::ProcessEvent(Func, nullptr);
 }
 
 
-// Function UI_Menu_Lobby.UI_Menu_Lobby_C.OnFailure_D1CC000D4466CEB0658C09A04E4AFDF3
+// Function UI_Menu_Lobby.UI_Menu_Lobby_C.OnFailure_FB0C4587422ADF5BF8098BA74A92241B
 // (BlueprintCallable, BlueprintEvent)
 
-void UUI_Menu_Lobby_C::OnFailure_D1CC000D4466CEB0658C09A04E4AFDF3()
+void UUI_Menu_Lobby_C::OnFailure_FB0C4587422ADF5BF8098BA74A92241B()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("UI_Menu_Lobby_C", "OnFailure_D1CC000D4466CEB0658C09A04E4AFDF3");
+		Func = Class->GetFunction("UI_Menu_Lobby_C", "OnFailure_FB0C4587422ADF5BF8098BA74A92241B");
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -1151,6 +1151,27 @@ void UUI_Menu_Lobby_C::GetLobbyGS(class ALobby_GS_C** LobbyGS_0)
 
 	if (LobbyGS_0 != nullptr)
 		*LobbyGS_0 = Parms.LobbyGS_0;
+}
+
+
+// Function UI_Menu_Lobby.UI_Menu_Lobby_C.IsCurrentMissionValid
+// (Protected, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// bool*                                   IsValid                                                (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UUI_Menu_Lobby_C::IsCurrentMissionValid(bool* IsValid)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Lobby_C", "IsCurrentMissionValid");
+
+	Params::UI_Menu_Lobby_C_IsCurrentMissionValid Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (IsValid != nullptr)
+		*IsValid = Parms.IsValid;
 }
 
 

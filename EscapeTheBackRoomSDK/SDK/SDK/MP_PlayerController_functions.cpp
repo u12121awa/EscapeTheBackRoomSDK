@@ -90,6 +90,20 @@ void AMP_PlayerController_C::ShowNonModalMessage(const class FText& Message)
 }
 
 
+// Function MP_PlayerController.MP_PlayerController_C.ReceiveBeginPlay
+// (Event, Protected, BlueprintEvent)
+
+void AMP_PlayerController_C::ReceiveBeginPlay()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MP_PlayerController_C", "ReceiveBeginPlay");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function MP_PlayerController.MP_PlayerController_C.OC_CompleteMission
 // (Net, NetReliable, NetClient, BlueprintCallable, BlueprintEvent)
 // Parameters:
@@ -854,20 +868,6 @@ void AMP_PlayerController_C::CreateVoipPlayerList()
 
 	if (Func == nullptr)
 		Func = Class->GetFunction("MP_PlayerController_C", "CreateVoipPlayerList");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function MP_PlayerController.MP_PlayerController_C.ReceiveBeginPlay
-// (Event, Protected, BlueprintEvent)
-
-void AMP_PlayerController_C::ReceiveBeginPlay()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MP_PlayerController_C", "ReceiveBeginPlay");
 
 	UObject::ProcessEvent(Func, nullptr);
 }

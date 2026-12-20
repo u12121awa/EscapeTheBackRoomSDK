@@ -15,9 +15,9 @@
 #include "UDS_Season_structs.hpp"
 #include "UDS_SkyMode_structs.hpp"
 #include "UDS_and_UDW_State_structs.hpp"
-#include "Engine_structs.hpp"
 #include "UDS_LensFlareType_structs.hpp"
 #include "UDS_VolRT_Mode_structs.hpp"
+#include "Engine_structs.hpp"
 
 
 SDK_NAMESPACE_START

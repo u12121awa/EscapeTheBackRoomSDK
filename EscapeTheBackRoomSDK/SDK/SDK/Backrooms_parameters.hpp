@@ -10,17 +10,17 @@
 
 #include "Basic.hpp"
 
-#include "InteractiveToolsFramework_structs.hpp"
-#include "Backrooms_structs.hpp"
 #include "MovieScene_structs.hpp"
+#include "Backrooms_structs.hpp"
 #include "AdvancedSessions_structs.hpp"
+#include "OnlineSubsystemUtils_structs.hpp"
+#include "XShip_structs.hpp"
 #include "CoreUObject_structs.hpp"
-#include "InputCore_structs.hpp"
+#include "PlayFab_structs.hpp"
 #include "GameplayTags_structs.hpp"
 #include "Engine_structs.hpp"
-#include "XShip_structs.hpp"
-#include "OnlineSubsystemUtils_structs.hpp"
-#include "PlayFab_structs.hpp"
+#include "InteractiveToolsFramework_structs.hpp"
+#include "InputCore_structs.hpp"
 #include "SlateCore_structs.hpp"
 
 
@@ -93,6 +93,14 @@ public:
 	bool                                          bHide;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 
+// Function /Backrooms/FancyMovementComponent.SetSprinting
+// 0x0001 (0x0001 - 0x0000)
+struct FancyMovementComponent_SetSprinting final
+{
+public:
+	bool                                          Sprint;                                            // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
 // Function /Backrooms/FancyPlayerController.GetObjectScreenRadius
 // 0x0010 (0x0010 - 0x0000)
 struct FancyPlayerController_GetObjectScreenRadius final
@@ -109,1362 +117,6 @@ struct FancyPlayerController_GetInputMode final
 {
 public:
 	EInputMode                                    ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyUserReportingSubsystem.BlockPlayer
-// 0x0038 (0x0038 - 0x0000)
-struct FancyUserReportingSubsystem_BlockPlayer final
-{
-public:
-	struct FBPUniqueNetId                         NetIdToBlock;                                      // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	TDelegate<void(bool bSuccess, const struct FBPUniqueNetId& NetId, const class FString& Name_0)> Done; // 0x0028(0x0010)(Parm, ZeroConstructor, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyUserReportingSubsystem.OnLoginComplete
-// 0x0001 (0x0001 - 0x0000)
-struct FancyUserReportingSubsystem_OnLoginComplete final
-{
-public:
-	bool                                          bSuccess;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyUserReportingSubsystem.SendPlayerReport
-// 0x0050 (0x0050 - 0x0000)
-struct FancyUserReportingSubsystem_SendPlayerReport final
-{
-public:
-	struct FBPUniqueNetId                         NetId;                                             // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	EFancyUserReportCategory                      BehaviorCategory;                                  // 0x0028(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class FString                                 Explanation;                                       // 0x0030(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             Done;                                              // 0x0040(0x0010)(Parm, ZeroConstructor, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyUserReportingSubsystem.UnblockPlayer
-// 0x0038 (0x0038 - 0x0000)
-struct FancyUserReportingSubsystem_UnblockPlayer final
-{
-public:
-	struct FBPUniqueNetId                         NetIdToUnblock;                                    // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	TDelegate<void(bool bSuccess, const struct FBPUniqueNetId& NetId, const class FString& Name_0)> Done; // 0x0028(0x0010)(Parm, ZeroConstructor, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyUserReportingSubsystem.GetAllBlockedPlayers
-// 0x0018 (0x0018 - 0x0000)
-struct FancyUserReportingSubsystem_GetAllBlockedPlayers final
-{
-public:
-	TArray<struct FBPFancyReportingPlayerRecord>  BlockedPlayers;                                    // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0010(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancyUserReportingSubsystem.GetInteractedWithPlayers
-// 0x0020 (0x0020 - 0x0000)
-struct FancyUserReportingSubsystem_GetInteractedWithPlayers final
-{
-public:
-	TArray<struct FBPUniqueNetId>                 Ids;                                               // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<class FString>                         Names;                                             // 0x0010(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyUserReportingSubsystem.GetMaxReportExplanationLength
-// 0x0004 (0x0004 - 0x0000)
-struct FancyUserReportingSubsystem_GetMaxReportExplanationLength final
-{
-public:
-	int32                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyUserReportingSubsystem.IsPlayerBlocked
-// 0x0030 (0x0030 - 0x0000)
-struct FancyUserReportingSubsystem_IsPlayerBlocked final
-{
-public:
-	struct FBPUniqueNetId                         NetId;                                             // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0028(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancyUserReportingSubsystem.IsPlayerReported
-// 0x0030 (0x0030 - 0x0000)
-struct FancyUserReportingSubsystem_IsPlayerReported final
-{
-public:
-	struct FBPUniqueNetId                         NetId;                                             // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	float                                         SecondsAgoLimit;                                   // 0x0028(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x002C(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2D[0x3];                                       // 0x002D(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancySaveIndicatorSubsystem.HandleDiskWritingStateChanged
-// 0x0001 (0x0001 - 0x0000)
-struct FancySaveIndicatorSubsystem_HandleDiskWritingStateChanged final
-{
-public:
-	bool                                          bIsWritingToDisk;                                  // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/AI_ObjectWC.GetWeight
-// 0x0001 (0x0001 - 0x0000)
-struct AI_ObjectWC_GetWeight final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancySaveSubsystem.DeleteGameInSlot
-// 0x0018 (0x0018 - 0x0000)
-struct FancySaveSubsystem_DeleteGameInSlot final
-{
-public:
-	class FString                                 SlotName;                                          // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0010(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancySaveSubsystem.DoesSaveGameExist
-// 0x0018 (0x0018 - 0x0000)
-struct FancySaveSubsystem_DoesSaveGameExist final
-{
-public:
-	class FString                                 SlotName;                                          // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0010(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancySaveSubsystem.LoadGameFromSlot
-// 0x0018 (0x0018 - 0x0000)
-struct FancySaveSubsystem_LoadGameFromSlot final
-{
-public:
-	class FString                                 SlotName;                                          // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class USaveGame*                              ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancySaveSubsystem.SaveGameToCache
-// 0x0018 (0x0018 - 0x0000)
-struct FancySaveSubsystem_SaveGameToCache final
-{
-public:
-	class FString                                 SlotName;                                          // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class USaveGame*                              SaveGame;                                          // 0x0010(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancySaveSubsystem.SaveGameToDisk
-// 0x0020 (0x0020 - 0x0000)
-struct FancySaveSubsystem_SaveGameToDisk final
-{
-public:
-	class FString                                 SlotName;                                          // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class USaveGame*                              SaveGame;                                          // 0x0010(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0018(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/AimAssistComponent.CheckCanMove
-// 0x0001 (0x0001 - 0x0000)
-struct AimAssistComponent_CheckCanMove final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/AimAssistComponent.OnAimAssistDeviceEnabled
-// 0x0001 (0x0001 - 0x0000)
-struct AimAssistComponent_OnAimAssistDeviceEnabled final
-{
-public:
-	bool                                          IsGamepad;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/AimAssistComponent.ProcessAimAssist
-// 0x0010 (0x0010 - 0x0000)
-struct AimAssistComponent_ProcessAimAssist final
-{
-public:
-	float                                         DeltaTime;                                         // 0x0000(0x0004)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FRotator                               ReturnValue;                                       // 0x0004(0x000C)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/AimAssistComponent.GetCurrentTargetOrDefault
-// 0x0038 (0x0038 - 0x0000)
-struct AimAssistComponent_GetCurrentTargetOrDefault final
-{
-public:
-	struct FAimAssistTarget                       ReturnValue;                                       // 0x0000(0x0038)(Parm, OutParm, ReturnParm, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancySessionUtilsLibrary.CreateSessionPropertyKeyPair_BoolVal
-// 0x0030 (0x0030 - 0x0000)
-struct FancySessionUtilsLibrary_CreateSessionPropertyKeyPair_BoolVal final
-{
-public:
-	class FName                                   Name_0;                                            // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          Val;                                               // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FSessionPropertyKeyPair                ReturnValue;                                       // 0x0010(0x0020)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancySessionUtilsLibrary.CreateSessionPropertyKeyPair_IntVal
-// 0x0030 (0x0030 - 0x0000)
-struct FancySessionUtilsLibrary_CreateSessionPropertyKeyPair_IntVal final
-{
-public:
-	class FName                                   Name_0;                                            // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         Val;                                               // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FSessionPropertyKeyPair                ReturnValue;                                       // 0x0010(0x0020)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancySessionUtilsLibrary.CreateSessionPropertyKeyPair_StringVal
-// 0x0038 (0x0038 - 0x0000)
-struct FancySessionUtilsLibrary_CreateSessionPropertyKeyPair_StringVal final
-{
-public:
-	class FName                                   Name_0;                                            // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 Val;                                               // 0x0008(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FSessionPropertyKeyPair                ReturnValue;                                       // 0x0018(0x0020)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancySessionUtilsLibrary.CreateSessionsSearchSetting
-// 0x0050 (0x0050 - 0x0000)
-struct FancySessionUtilsLibrary_CreateSessionsSearchSetting final
-{
-public:
-	EOnlineComparisonOpRedux                      CompareOp;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FSessionPropertyKeyPair                Val;                                               // 0x0008(0x0020)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	struct FSessionsSearchSetting                 ReturnValue;                                       // 0x0028(0x0028)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancySessionUtilsLibrary.GenerateLobbyCode
-// 0x0018 (0x0018 - 0x0000)
-struct FancySessionUtilsLibrary_GenerateLobbyCode final
-{
-public:
-	int32                                         NumCharacters;                                     // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class FString                                 ReturnValue;                                       // 0x0008(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancySessionUtilsLibrary.GetBuildVersionId
-// 0x0004 (0x0004 - 0x0000)
-struct FancySessionUtilsLibrary_GetBuildVersionId final
-{
-public:
-	int32                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancySessionUtilsLibrary.GetMaxPlayersForGameMode
-// 0x0010 (0x0010 - 0x0000)
-struct FancySessionUtilsLibrary_GetMaxPlayersForGameMode final
-{
-public:
-	class AGameModeBase*                          GameMode;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         ReturnValue;                                       // 0x0008(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.AddXP
-// 0x0008 (0x0008 - 0x0000)
-struct BackroomsBPFunctionLibrary_AddXP final
-{
-public:
-	float                                         xpToAdd;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         ReturnValue;                                       // 0x0004(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.CanNavigationReachPoint
-// 0x0028 (0x0028 - 0x0000)
-struct BackroomsBPFunctionLibrary_CanNavigationReachPoint final
-{
-public:
-	class APawn*                                  Pawn;                                              // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                StartLocation;                                     // 0x0008(0x000C)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                EndLocation;                                       // 0x0014(0x000C)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0020(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.ClearCharacterFloor
-// 0x0008 (0x0008 - 0x0000)
-struct BackroomsBPFunctionLibrary_ClearCharacterFloor final
-{
-public:
-	class ACharacter*                             Character;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.GetAllSaveGameSlotNames
-// 0x0010 (0x0010 - 0x0000)
-struct BackroomsBPFunctionLibrary_GetAllSaveGameSlotNames final
-{
-public:
-	TArray<class FString>                         ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.GetDateFromSeconds
-// 0x0010 (0x0010 - 0x0000)
-struct BackroomsBPFunctionLibrary_GetDateFromSeconds final
-{
-public:
-	int32                                         Seconds;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FDateTime                              ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.GetIndexOfClosestSplinePoint
-// 0x0018 (0x0018 - 0x0000)
-struct BackroomsBPFunctionLibrary_GetIndexOfClosestSplinePoint final
-{
-public:
-	class USplineComponent*                       SplineComponent;                                   // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                WorldLocation;                                     // 0x0008(0x000C)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         ReturnValue;                                       // 0x0014(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.GetPlayerStateArray
-// 0x0018 (0x0018 - 0x0000)
-struct BackroomsBPFunctionLibrary_GetPlayerStateArray final
-{
-public:
-	class AGameStateBase*                         GameState;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class APlayerState*>                   ReturnValue;                                       // 0x0008(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.GetSaveGameSlotsByType
-// 0x0020 (0x0020 - 0x0000)
-struct BackroomsBPFunctionLibrary_GetSaveGameSlotsByType final
-{
-public:
-	class FString                                 Prefix;                                            // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class FString>                         ReturnValue;                                       // 0x0010(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.GetSplinePoints
-// 0x0018 (0x0018 - 0x0000)
-struct BackroomsBPFunctionLibrary_GetSplinePoints final
-{
-public:
-	class USplineComponent*                       SplineComponent;                                   // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<struct FVector>                        ReturnValue;                                       // 0x0008(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.GetSystemTimeSeconds
-// 0x0010 (0x0010 - 0x0000)
-struct BackroomsBPFunctionLibrary_GetSystemTimeSeconds final
-{
-public:
-	struct FDateTime                              DateTime;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         ReturnValue;                                       // 0x0008(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.GetViewDistanceScale
-// 0x0004 (0x0004 - 0x0000)
-struct BackroomsBPFunctionLibrary_GetViewDistanceScale final
-{
-public:
-	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.IsNoHMDMode
-// 0x0001 (0x0001 - 0x0000)
-struct BackroomsBPFunctionLibrary_IsNoHMDMode final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.K2_IsTearingDown
-// 0x0010 (0x0010 - 0x0000)
-struct BackroomsBPFunctionLibrary_K2_IsTearingDown final
-{
-public:
-	class UObject*                                caller;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          isTearingDown;                                     // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.LoadXP
-// 0x0004 (0x0004 - 0x0000)
-struct BackroomsBPFunctionLibrary_LoadXP final
-{
-public:
-	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.LogStringWithPlayerId
-// 0x0018 (0x0018 - 0x0000)
-struct BackroomsBPFunctionLibrary_LogStringWithPlayerId final
-{
-public:
-	const class UObject*                          PawnOrComponent;                                   // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 Text;                                              // 0x0008(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.PatchMissingInputActions
-// 0x0010 (0x0010 - 0x0000)
-struct BackroomsBPFunctionLibrary_PatchMissingInputActions final
-{
-public:
-	TArray<struct FInputActionKeyMapping>         NewActions;                                        // 0x0000(0x0010)(Parm, ZeroConstructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.PlayRate
-// 0x0018 (0x0018 - 0x0000)
-struct BackroomsBPFunctionLibrary_PlayRate final
-{
-public:
-	class UTimelineComponent*                     Timeline;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Sec;                                               // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UTimelineComponent*                     ReturnValue;                                       // 0x0010(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.ResetWorldTime
-// 0x0008 (0x0008 - 0x0000)
-struct BackroomsBPFunctionLibrary_ResetWorldTime final
-{
-public:
-	const class AGameMode*                        GameMode;                                          // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.SaveToClipboard
-// 0x0010 (0x0010 - 0x0000)
-struct BackroomsBPFunctionLibrary_SaveToClipboard final
-{
-public:
-	class FString                                 ToClipboard;                                       // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.SetCurrentLevelLogs
-// 0x0010 (0x0010 - 0x0000)
-struct BackroomsBPFunctionLibrary_SetCurrentLevelLogs final
-{
-public:
-	class FString                                 LevelName;                                         // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BackroomsBPFunctionLibrary.SetLogValue
-// 0x0020 (0x0020 - 0x0000)
-struct BackroomsBPFunctionLibrary_SetLogValue final
-{
-public:
-	class FString                                 Key;                                               // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 Value;                                             // 0x0010(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BoatComponent.GetShipBoundsRadius
-// 0x0004 (0x0004 - 0x0000)
-struct BoatComponent_GetShipBoundsRadius final
-{
-public:
-	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BoatComponent.GetXShipPawn
-// 0x0008 (0x0008 - 0x0000)
-struct BoatComponent_GetXShipPawn final
-{
-public:
-	class ABoatPawn*                              ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BoatComponent.IsEngineInWater
-// 0x0001 (0x0001 - 0x0000)
-struct BoatComponent_IsEngineInWater final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BoatComponent.Server_PassMovementInfo
-// 0x0030 (0x0030 - 0x0000)
-struct BoatComponent_Server_PassMovementInfo final
-{
-public:
-	struct FRepXShipMovement                      NewRepXShipMovement;                               // 0x0000(0x0030)(ConstParm, Parm, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BoatPawn.AddRotationInput
-// 0x0004 (0x0004 - 0x0000)
-struct BoatPawn_AddRotationInput final
-{
-public:
-	float                                         ScaleValue;                                        // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BoatPawn.GetWaterDensity
-// 0x000C (0x000C - 0x0000)
-struct BoatPawn_GetWaterDensity final
-{
-public:
-	struct FVector2D                              InLocation;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         ReturnValue;                                       // 0x0008(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BoatPawn.GetWaterNormal
-// 0x0014 (0x0014 - 0x0000)
-struct BoatPawn_GetWaterNormal final
-{
-public:
-	struct FVector2D                              InLocation;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                ReturnValue;                                       // 0x0008(0x000C)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BoatPawn.GetWaterWorldZ
-// 0x000C (0x000C - 0x0000)
-struct BoatPawn_GetWaterWorldZ final
-{
-public:
-	struct FVector2D                              InLocation;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         ReturnValue;                                       // 0x0008(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/BoatPawn.GetXShipComponent
-// 0x0008 (0x0008 - 0x0000)
-struct BoatPawn_GetXShipComponent final
-{
-public:
-	class UBoatComponent*                         ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/Costume.GetCostumeSourceDisplayName
-// 0x0018 (0x0018 - 0x0000)
-struct Costume_GetCostumeSourceDisplayName final
-{
-public:
-	const class UCostume*                         Costume;                                           // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 ReturnValue;                                       // 0x0008(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeCharacter.ApplyCostume
-// 0x0008 (0x0008 - 0x0000)
-struct CostumeCharacter_ApplyCostume final
-{
-public:
-	class UCostume*                               Costume;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToDismembermentMesh
-// 0x0018 (0x0018 - 0x0000)
-struct CostumeCharacterFunctionLibrary_ApplyCostumeToDismembermentMesh final
-{
-public:
-	class UStaticMeshComponent*                   MeshComponent;                                     // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	const class UCostume*                         Costume;                                           // 0x0008(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	ECostumeDismembermentPart                     DismembermentPart;                                 // 0x0010(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToFirstPersonArmsSkeletalMesh
-// 0x0018 (0x0018 - 0x0000)
-struct CostumeCharacterFunctionLibrary_ApplyCostumeToFirstPersonArmsSkeletalMesh final
-{
-public:
-	class USkeletalMeshComponent*                 SkeletalMesh;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UCostume*                               Costume;                                           // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bApplyAnimBP;                                      // 0x0010(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToFirstPersonArmsSkeletalMeshViaLevelSequenceBinding
-// 0x0028 (0x0028 - 0x0000)
-struct CostumeCharacterFunctionLibrary_ApplyCostumeToFirstPersonArmsSkeletalMeshViaLevelSequenceBinding final
-{
-public:
-	class UMovieSceneSequencePlayer*              Player;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FMovieSceneObjectBindingID             BindingID;                                         // 0x0008(0x0018)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UCostume*                               Costume;                                           // 0x0020(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToFirstPersonLegsSkeletalMesh
-// 0x0018 (0x0018 - 0x0000)
-struct CostumeCharacterFunctionLibrary_ApplyCostumeToFirstPersonLegsSkeletalMesh final
-{
-public:
-	class USkeletalMeshComponent*                 SkeletalMesh;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UCostume*                               Costume;                                           // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bApplyAnimBP;                                      // 0x0010(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToFirstPersonLegsSkeletalMeshViaLevelSequenceBinding
-// 0x0028 (0x0028 - 0x0000)
-struct CostumeCharacterFunctionLibrary_ApplyCostumeToFirstPersonLegsSkeletalMeshViaLevelSequenceBinding final
-{
-public:
-	class UMovieSceneSequencePlayer*              Player;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FMovieSceneObjectBindingID             BindingID;                                         // 0x0008(0x0018)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UCostume*                               Costume;                                           // 0x0020(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToThirdPersonSkeletalMesh
-// 0x0018 (0x0018 - 0x0000)
-struct CostumeCharacterFunctionLibrary_ApplyCostumeToThirdPersonSkeletalMesh final
-{
-public:
-	class USkeletalMeshComponent*                 SkeletalMesh;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UCostume*                               Costume;                                           // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bApplyAnimBP;                                      // 0x0010(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToThirdPersonSkeletalMeshViaLevelSequenceBinding
-// 0x0028 (0x0028 - 0x0000)
-struct CostumeCharacterFunctionLibrary_ApplyCostumeToThirdPersonSkeletalMeshViaLevelSequenceBinding final
-{
-public:
-	class UMovieSceneSequencePlayer*              Player;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FMovieSceneObjectBindingID             BindingID;                                         // 0x0008(0x0018)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UCostume*                               Costume;                                           // 0x0020(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeCharacterFunctionLibrary.GetDismembermentPartMeshAndMaterialSet
-// 0x0088 (0x0088 - 0x0000)
-struct CostumeCharacterFunctionLibrary_GetDismembermentPartMeshAndMaterialSet final
-{
-public:
-	const class UCostume*                         Costume;                                           // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	ECostumeDismembermentPart                     DismembermentPart;                                 // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TSoftObjectPtr<class UStaticMesh>             Mesh;                                              // 0x0010(0x0028)(Parm, OutParm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TMap<int32, TSoftObjectPtr<class UMaterialInterface>> MaterialSet;                               // 0x0038(0x0050)(Parm, OutParm, UObjectWrapper, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeLoaderSubsystem.LoadAndApplyCostumeBP
-// 0x0010 (0x0010 - 0x0000)
-struct CostumeLoaderSubsystem_LoadAndApplyCostumeBP final
-{
-public:
-	class UCostume*                               Costume;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class AActor*                                 Actor;                                             // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeLoaderSubsystem.LoadAndApplyCostumeBPWithCallback
-// 0x0020 (0x0020 - 0x0000)
-struct CostumeLoaderSubsystem_LoadAndApplyCostumeBPWithCallback final
-{
-public:
-	class UCostume*                               Costume;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class AActor*                                 Actor;                                             // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TDelegate<void(class AActor* Actor, class UCostume* Costume)> OnAppliedCostume;                  // 0x0010(0x0010)(Parm, ZeroConstructor, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeSelector.SelectCostume
-// 0x0008 (0x0008 - 0x0000)
-struct CostumeSelector_SelectCostume final
-{
-public:
-	class UCostume*                               Costume;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeSelector.ShowLoadedFeedback
-// 0x0010 (0x0010 - 0x0000)
-struct CostumeSelector_ShowLoadedFeedback final
-{
-public:
-	TDelegate<void()>                             FeedbackCompleteCallback;                          // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeSelector.ShowLoadingFeedback
-// 0x0010 (0x0010 - 0x0000)
-struct CostumeSelector_ShowLoadingFeedback final
-{
-public:
-	TDelegate<void()>                             FeedbackCompleteCallback;                          // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeSelector.StartCostumeSelect
-// 0x0008 (0x0008 - 0x0000)
-struct CostumeSelector_StartCostumeSelect final
-{
-public:
-	class UUserWidget*                            CostumeSelectorWidget;                             // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeSelector.TransitionFromCostumeSelector
-// 0x0018 (0x0018 - 0x0000)
-struct CostumeSelector_TransitionFromCostumeSelector final
-{
-public:
-	class AActor*                                 TransitionToViewTarget;                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             FeedbackCompleteCallback;                          // 0x0008(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeSelectorWidget.SetUp
-// 0x0018 (0x0018 - 0x0000)
-struct CostumeSelectorWidget_SetUp final
-{
-public:
-	class ACostumeSelector*                       CostumeSelectorActor;                              // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<struct FCostumeWidgetData>             CostumeList;                                       // 0x0008(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeSubsystem.GetDefaultCostume
-// 0x0008 (0x0008 - 0x0000)
-struct CostumeSubsystem_GetDefaultCostume final
-{
-public:
-	class UCostume*                               ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeSubsystem.GetLocalArmedCostume
-// 0x0008 (0x0008 - 0x0000)
-struct CostumeSubsystem_GetLocalArmedCostume final
-{
-public:
-	class UCostume*                               ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeSubsystem.SetLocalArmedCostume
-// 0x0008 (0x0008 - 0x0000)
-struct CostumeSubsystem_SetLocalArmedCostume final
-{
-public:
-	class UCostume*                               Costume;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeSubsystem.SetLocalArmedCostumeByName
-// 0x0008 (0x0008 - 0x0000)
-struct CostumeSubsystem_SetLocalArmedCostumeByName final
-{
-public:
-	class FName                                   CostumeName;                                       // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CostumeSubsystem.CanApplyCostume
-// 0x0010 (0x0010 - 0x0000)
-struct CostumeSubsystem_CanApplyCostume final
-{
-public:
-	const class UCostume*                         Costume;                                           // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/CustomUserWidget.RefreshInventory
-// 0x0001 (0x0001 - 0x0000)
-struct CustomUserWidget_RefreshInventory final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CustomUserWidget.SetHotbarSlot
-// 0x0004 (0x0004 - 0x0000)
-struct CustomUserWidget_SetHotbarSlot final
-{
-public:
-	int32                                         ItemSlot;                                          // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/CustomUserWidget.ToggleInventory
-// 0x0001 (0x0001 - 0x0000)
-struct CustomUserWidget_ToggleInventory final
-{
-public:
-	bool                                          IsVisible_0;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCarrySystemCarrier.OnRep_CurrentCarryable
-// 0x0008 (0x0008 - 0x0000)
-struct FancyCarrySystemCarrier_OnRep_CurrentCarryable final
-{
-public:
-	class UFancyCarrySystemCarryable*             PreviousCarryable;                                 // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCarrySystemCarrier.StartCarry
-// 0x0008 (0x0008 - 0x0000)
-struct FancyCarrySystemCarrier_StartCarry final
-{
-public:
-	class UFancyCarrySystemCarryable*             Carryable;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCarrySystemCarrier.GetCurrentCarryable
-// 0x0008 (0x0008 - 0x0000)
-struct FancyCarrySystemCarrier_GetCurrentCarryable final
-{
-public:
-	class UFancyCarrySystemCarryable*             ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCarrySystemCarrier.GetCurrentFocusedCarryable
-// 0x0008 (0x0008 - 0x0000)
-struct FancyCarrySystemCarrier_GetCurrentFocusedCarryable final
-{
-public:
-	class UFancyCarrySystemCarryable*             ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCarrySystemCarrier.IsCarrying
-// 0x0001 (0x0001 - 0x0000)
-struct FancyCarrySystemCarrier_IsCarrying final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCarrySystemCarryable.SetCanBeCarried
-// 0x0001 (0x0001 - 0x0000)
-struct FancyCarrySystemCarryable_SetCanBeCarried final
-{
-public:
-	bool                                          CanBeCarried;                                      // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCarrySystemCarryable.CanBeCarried
-// 0x0001 (0x0001 - 0x0000)
-struct FancyCarrySystemCarryable_CanBeCarried final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCarrySystemCarryable.IsBeingCarried
-// 0x0001 (0x0001 - 0x0000)
-struct FancyCarrySystemCarryable_IsBeingCarried final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCharacter.ChangeCrosshairVisibility
-// 0x0001 (0x0001 - 0x0000)
-struct FancyCharacter_ChangeCrosshairVisibility final
-{
-public:
-	bool                                          IsVisible;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCharacter.HideItem
-// 0x0001 (0x0001 - 0x0000)
-struct FancyCharacter_HideItem final
-{
-public:
-	bool                                          IsVisible;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCharacter.Interact
-// 0x0008 (0x0008 - 0x0000)
-struct FancyCharacter_Interact final
-{
-public:
-	class AActor*                                 Actor;                                             // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCharacter.InteractCallBackVR
-// 0x0008 (0x0008 - 0x0000)
-struct FancyCharacter_InteractCallBackVR final
-{
-public:
-	class AActor*                                 Actor;                                             // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCharacter.KillPlayer
-// 0x0001 (0x0001 - 0x0000)
-struct FancyCharacter_KillPlayer final
-{
-public:
-	bool                                          bResetInteractable;                                // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCharacter.OnSanityUpdate
-// 0x0004 (0x0004 - 0x0000)
-struct FancyCharacter_OnSanityUpdate final
-{
-public:
-	float                                         Sanity;                                            // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCharacter.SetCanCollide
-// 0x0001 (0x0001 - 0x0000)
-struct FancyCharacter_SetCanCollide final
-{
-public:
-	bool                                          ShouldCollide;                                     // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCharacter.SetIsOverlapOnly
-// 0x0001 (0x0001 - 0x0000)
-struct FancyCharacter_SetIsOverlapOnly final
-{
-public:
-	bool                                          ShouldOverlapOnly;                                 // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCharacter.ToggleBlur
-// 0x0001 (0x0001 - 0x0000)
-struct FancyCharacter_ToggleBlur final
-{
-public:
-	bool                                          ShouldBlur;                                        // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCharacter.TogglePlayerLegs
-// 0x0001 (0x0001 - 0x0000)
-struct FancyCharacter_TogglePlayerLegs final
-{
-public:
-	bool                                          IsHidden;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCharacter.TogglePlayerVisibility
-// 0x0001 (0x0001 - 0x0000)
-struct FancyCharacter_TogglePlayerVisibility final
-{
-public:
-	bool                                          IsHidden;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCharacter.GetCurrentInteractableActor
-// 0x0008 (0x0008 - 0x0000)
-struct FancyCharacter_GetCurrentInteractableActor final
-{
-public:
-	class AActor*                                 ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCheckPrivilegeProxy.CheckPrivilege
-// 0x0018 (0x0018 - 0x0000)
-struct FancyCheckPrivilegeProxy_CheckPrivilege final
-{
-public:
-	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EFancyUserPrivileges                          PrivilegeToCheck;                                  // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bForceAttemptToResolve;                            // 0x0009(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_A[0x6];                                        // 0x000A(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
-	class UFancyCheckPrivilegeProxy*              ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyConfigOverrideSubsystem.ClearSecondaryScreenPercentageOverride
-// 0x0001 (0x0001 - 0x0000)
-struct FancyConfigOverrideSubsystem_ClearSecondaryScreenPercentageOverride final
-{
-public:
-	uint8                                         Priority;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyConfigOverrideSubsystem.SetSecondaryScreenPercentageOverride
-// 0x0008 (0x0008 - 0x0000)
-struct FancyConfigOverrideSubsystem_SetSecondaryScreenPercentageOverride final
-{
-public:
-	uint8                                         Priority;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         Value;                                             // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyCustomModal.BindCustomModalCompleteCallback
-// 0x0010 (0x0010 - 0x0000)
-struct FancyCustomModal_BindCustomModalCompleteCallback final
-{
-public:
-	TDelegate<void()>                             CompleteCallback;                                  // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyDestroySessionCallbackProxy.FancyDestroySession
-// 0x0018 (0x0018 - 0x0000)
-struct FancyDestroySessionCallbackProxy_FancyDestroySession final
-{
-public:
-	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class APlayerController*                      PlayerController;                                  // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UFancyDestroySessionCallbackProxy*      ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyDLCSubsystem.OnEOSLogin
-// 0x0001 (0x0001 - 0x0000)
-struct FancyDLCSubsystem_OnEOSLogin final
-{
-public:
-	bool                                          bSuccess;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyDLCSubsystem.DoesUserHaveDLC
-// 0x000C (0x000C - 0x0000)
-struct FancyDLCSubsystem_DoesUserHaveDLC final
-{
-public:
-	struct FGameplayTag                           DLCTag;                                            // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancyDLCSubsystem.GetGrantedDLC
-// 0x0020 (0x0020 - 0x0000)
-struct FancyDLCSubsystem_GetGrantedDLC final
-{
-public:
-	struct FGameplayTagContainer                  ReturnValue;                                       // 0x0000(0x0020)(ConstParm, Parm, OutParm, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyDLCSubsystem.GetPreviousGrantedDLC
-// 0x0020 (0x0020 - 0x0000)
-struct FancyDLCSubsystem_GetPreviousGrantedDLC final
-{
-public:
-	struct FGameplayTagContainer                  ReturnValue;                                       // 0x0000(0x0020)(ConstParm, Parm, OutParm, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyDLCSubsystem.InvokeStoreForDLC
-// 0x000C (0x000C - 0x0000)
-struct FancyDLCSubsystem_InvokeStoreForDLC final
-{
-public:
-	struct FGameplayTag                           DLCTag;                                            // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancyDLCSubsystem.WasDLCGrantedOnLastUpdate
-// 0x000C (0x000C - 0x0000)
-struct FancyDLCSubsystem_WasDLCGrantedOnLastUpdate final
-{
-public:
-	struct FGameplayTag                           DLCTag;                                            // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancyEntitySightingManager.OnEntitySighting
-// 0x0008 (0x0008 - 0x0000)
-struct FancyEntitySightingManager_OnEntitySighting final
-{
-public:
-	class UFancyEntitySightingComponent*          Entity;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyEntitySightingManager.GetNumEntitySightings
-// 0x0004 (0x0004 - 0x0000)
-struct FancyEntitySightingManager_GetNumEntitySightings final
-{
-public:
-	int32                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameInstance.CompleteMission
-// 0x0068 (0x0068 - 0x0000)
-struct FancyGameInstance_CompleteMission final
-{
-public:
-	float                                         TimeCompleted;                                     // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FMissionStructure                      ReturnValue;                                       // 0x0008(0x0060)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameInstance.CreateMission
-// 0x0028 (0x0028 - 0x0000)
-struct FancyGameInstance_CreateMission final
-{
-public:
-	class FString                                 TargetEscapeLevel;                                 // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         LevelBaseXP;                                       // 0x0010(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         LevelTimeLimit;                                    // 0x0014(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 MissionStructRowName;                              // 0x0018(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameInstance.HandleSageGameChatActive
-// 0x0001 (0x0001 - 0x0000)
-struct FancyGameInstance_HandleSageGameChatActive final
-{
-public:
-	bool                                          bActive;                                           // 0x0000(0x0001)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameInstance.HandleSeamlessTravelStart
-// 0x0018 (0x0018 - 0x0000)
-struct FancyGameInstance_HandleSeamlessTravelStart final
-{
-public:
-	class UWorld*                                 World;                                             // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 String;                                            // 0x0008(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameInstance.InitializeCPPElements
-// 0x0001 (0x0001 - 0x0000)
-struct FancyGameInstance_InitializeCPPElements final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameInstance.OnInputDeviceChange
-// 0x0004 (0x0004 - 0x0000)
-struct FancyGameInstance_OnInputDeviceChange final
-{
-public:
-	EInputDevices                                 NewInputDevice;                                    // 0x0000(0x0004)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameInstance.OnInputDeviceChangedEvent
-// 0x0001 (0x0001 - 0x0000)
-struct FancyGameInstance_OnInputDeviceChangedEvent final
-{
-public:
-	EFancyInputDevice                             NewInputDevice;                                    // 0x0000(0x0001)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameInstance.OnPreLoadMap
-// 0x0010 (0x0010 - 0x0000)
-struct FancyGameInstance_OnPreLoadMap final
-{
-public:
-	class FString                                 String;                                            // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameInstance.OnSteamOverlayIsActive
-// 0x0001 (0x0001 - 0x0000)
-struct FancyGameInstance_OnSteamOverlayIsActive final
-{
-public:
-	bool                                          isOverlayActive;                                   // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameInstance.ResolveGameplayActivityEndStatusEvent
-// 0x0010 (0x0010 - 0x0000)
-struct FancyGameInstance_ResolveGameplayActivityEndStatusEvent final
-{
-public:
-	class FString                                 PendingMapOptions;                                 // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameInstance.SageGameChatActive
-// 0x0001 (0x0001 - 0x0000)
-struct FancyGameInstance_SageGameChatActive final
-{
-public:
-	bool                                          bActive;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameplayUtilsLibrary.FilterClosestActors
-// 0x0030 (0x0030 - 0x0000)
-struct FancyGameplayUtilsLibrary_FilterClosestActors final
-{
-public:
-	TArray<class AActor*>                         Actors;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
-	struct FVector                                InLocation;                                        // 0x0010(0x000C)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         Num;                                               // 0x001C(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class AActor*>                         ReturnValue;                                       // 0x0020(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameplayUtilsLibrary.FilterFurthestActors
-// 0x0030 (0x0030 - 0x0000)
-struct FancyGameplayUtilsLibrary_FilterFurthestActors final
-{
-public:
-	TArray<class AActor*>                         Actors;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
-	struct FVector                                InLocation;                                        // 0x0010(0x000C)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         Num;                                               // 0x001C(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class AActor*>                         ReturnValue;                                       // 0x0020(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGameplayUtilsLibrary.GetLevelBounds
-// 0x0030 (0x0030 - 0x0000)
-struct FancyGameplayUtilsLibrary_GetLevelBounds final
-{
-public:
-	const class UObject*                          WorldContext;                                      // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	const class ULevel*                           Level;                                             // 0x0008(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FBox                                   ReturnValue;                                       // 0x0010(0x001C)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancyGameplayUtilsLibrary.RebuildNavMesh
-// 0x0028 (0x0028 - 0x0000)
-struct FancyGameplayUtilsLibrary_RebuildNavMesh final
-{
-public:
-	const class UObject*                          WorldContext;                                      // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FBox                                   Bounds;                                            // 0x0008(0x001C)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-	uint8                                         Pad_24[0x4];                                       // 0x0024(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancyGameplayUtilsLibrary.RemoveFoliageBox
-// 0x0028 (0x0028 - 0x0000)
-struct FancyGameplayUtilsLibrary_RemoveFoliageBox final
-{
-public:
-	class UObject*                                WorldContext;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FBox                                   Bounds;                                            // 0x0008(0x001C)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-	uint8                                         Pad_24[0x4];                                       // 0x0024(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancyGameplayUtilsLibrary.RemoveFoliageSphere
-// 0x0018 (0x0018 - 0x0000)
-struct FancyGameplayUtilsLibrary_RemoveFoliageSphere final
-{
-public:
-	class UObject*                                WorldContext;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                Location;                                          // 0x0008(0x000C)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Radius;                                            // 0x0014(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyGDKCalcCannotCommunicateWithProxy.GDKCalcCannotCommunicate
-// 0x0020 (0x0020 - 0x0000)
-struct FancyGDKCalcCannotCommunicateWithProxy_GDKCalcCannotCommunicate final
-{
-public:
-	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class APlayerState*>                   PlayerStates_0;                                    // 0x0008(0x0010)(Parm, ZeroConstructor, NativeAccessSpecifierPublic)
-	class UFancyGDKCalcCannotCommunicateWithProxy* ReturnValue;                                      // 0x0018(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyInputIconWidget.OnInputDeviceChanged
-// 0x0001 (0x0001 - 0x0000)
-struct FancyInputIconWidget_OnInputDeviceChanged final
-{
-public:
-	EFancyInputDevice                             NewInputDevice;                                    // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyInputUIUtils.FindNextVisibleWidget
-// 0x0028 (0x0028 - 0x0000)
-struct FancyInputUIUtils_FindNextVisibleWidget final
-{
-public:
-	TArray<class UUserWidget*>                    OrderedWidgets;                                    // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-	class UUserWidget*                            CurrentWidget;                                     // 0x0010(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bForward;                                          // 0x0018(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UUserWidget*                            ReturnValue;                                       // 0x0020(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyInputUIUtils.GetEnglishInputActionKeyName
-// 0x0020 (0x0020 - 0x0000)
-struct FancyInputUIUtils_GetEnglishInputActionKeyName final
-{
-public:
-	class FName                                   ActionName;                                        // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FText                                   ReturnValue;                                       // 0x0008(0x0018)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyInputUIUtils.IsMatchingKeyInputType
-// 0x0038 (0x0038 - 0x0000)
-struct FancyInputUIUtils_IsMatchingKeyInputType final
-{
-public:
-	struct FKey                                   KeyA;                                              // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FKey                                   KeyB;                                              // 0x0018(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0030(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_31[0x7];                                       // 0x0031(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancyJoinSessionCallbackProxy.FancyJoinSession
-// 0x0130 (0x0130 - 0x0000)
-struct FancyJoinSessionCallbackProxy_FancyJoinSession final
-{
-public:
-	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class APlayerController*                      PlayerController;                                  // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FBlueprintSessionResult                SearchResult;                                      // 0x0010(0x0108)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	class FName                                   SessionName;                                       // 0x0118(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FName                                   OptionalBoolParamToCheck;                          // 0x0120(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UFancyJoinSessionCallbackProxy*         ReturnValue;                                       // 0x0128(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyModal.SetUpChoice
-// 0x0088 (0x0088 - 0x0000)
-struct FancyModal_SetUpChoice final
-{
-public:
-	class FText                                   Message;                                           // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	class FText                                   Title;                                             // 0x0018(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	class FText                                   Header;                                            // 0x0030(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	class FText                                   Button1Label;                                      // 0x0048(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	class FText                                   Button2Label;                                      // 0x0060(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	TDelegate<void(EFancyModalButton ClickedButton)> OnButtonPressed;                                // 0x0078(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyModal.SetUpMessage
-// 0x0070 (0x0070 - 0x0000)
-struct FancyModal_SetUpMessage final
-{
-public:
-	class FText                                   Message;                                           // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	class FText                                   Title;                                             // 0x0018(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	class FText                                   Header;                                            // 0x0030(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	class FText                                   Button1Label;                                      // 0x0048(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	TDelegate<void(EFancyModalButton ClickedButton)> OnButtonPressed;                                // 0x0060(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyModalSubsystem.CloseAllModalsCreatedByObject
-// 0x0008 (0x0008 - 0x0000)
-struct FancyModalSubsystem_CloseAllModalsCreatedByObject final
-{
-public:
-	const class UObject*                          Object;                                            // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyModalSubsystem.IsFancyModalVisible
-// 0x0010 (0x0010 - 0x0000)
-struct FancyModalSubsystem_IsFancyModalVisible final
-{
-public:
-	const class UObject*                          WorldContext;                                      // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancyModalSubsystem.ShowChoiceModalBP
-// 0x00A0 (0x00A0 - 0x0000)
-struct FancyModalSubsystem_ShowChoiceModalBP final
-{
-public:
-	class UObject*                                WorldContext;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FText                                   Message;                                           // 0x0008(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
-	class FText                                   Title;                                             // 0x0020(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
-	class FText                                   Header;                                            // 0x0038(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
-	class FText                                   Button1;                                           // 0x0050(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
-	class FText                                   Button2;                                           // 0x0068(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
-	struct FLatentActionInfo                      LatentInfo;                                        // 0x0080(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
-	EFancyModalButton                             Result;                                            // 0x0098(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_99[0x7];                                       // 0x0099(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancyModalSubsystem.ShowCustomModalBP
-// 0x0058 (0x0058 - 0x0000)
-struct FancyModalSubsystem_ShowCustomModalBP final
-{
-public:
-	class UObject*                                WorldContext;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSoftClassPtr<class UClass>                   CustomModalClass;                                  // 0x0008(0x0028)(ConstParm, Parm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TDelegate<void(class UUserWidget* Modal)>     OnPrepareModal;                                    // 0x0030(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
-	TDelegate<void(class UUserWidget* Modal)>     OnCompleteModal;                                   // 0x0040(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0050(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_51[0x7];                                       // 0x0051(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// Function /Backrooms/FancyModalSubsystem.ShowMessageModalBP
-// 0x0080 (0x0080 - 0x0000)
-struct FancyModalSubsystem_ShowMessageModalBP final
-{
-public:
-	class UObject*                                WorldContext;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FText                                   Message;                                           // 0x0008(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
-	class FText                                   Title;                                             // 0x0020(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
-	class FText                                   Header;                                            // 0x0038(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
-	class FText                                   Button;                                            // 0x0050(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
-	struct FLatentActionInfo                      LatentInfo;                                        // 0x0068(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyModalSubsystem.HandleButtonPressForCurrentModal
-// 0x0001 (0x0001 - 0x0000)
-struct FancyModalSubsystem_HandleButtonPressForCurrentModal final
-{
-public:
-	EFancyModalButton                             PressedButton;                                     // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyMovementComponent.SetSprinting
-// 0x0001 (0x0001 - 0x0000)
-struct FancyMovementComponent_SetSprinting final
-{
-public:
-	bool                                          Sprint;                                            // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 
 // Function /Backrooms/FancyOnlineInteractionsSubsystem.CreatePlayerStateBoundStatusHelper
@@ -1584,119 +236,6 @@ public:
 	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.SubscribeToPlayerState
-// 0x0008 (0x0008 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_SubscribeToPlayerState final
-{
-public:
-	class AFancyPlayerState*                      PlayerState;                                       // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsLocalPlayer
-// 0x0001 (0x0001 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_GetIsLocalPlayer final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsPlayerBlocked
-// 0x0001 (0x0001 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_GetIsPlayerBlocked final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsPlayerChatMuted
-// 0x0001 (0x0001 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_GetIsPlayerChatMuted final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsPlayerReportCooldownActive
-// 0x0001 (0x0001 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_GetIsPlayerReportCooldownActive final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsPlayerReportedThisSession
-// 0x0001 (0x0001 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_GetIsPlayerReportedThisSession final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsPlayerTalking
-// 0x0001 (0x0001 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_GetIsPlayerTalking final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsPlayerVoiceMuted
-// 0x0001 (0x0001 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_GetIsPlayerVoiceMuted final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetPlayerName
-// 0x0010 (0x0010 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_GetPlayerName final
-{
-public:
-	class FString                                 ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetPlayerNetID
-// 0x0028 (0x0028 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_GetPlayerNetID final
-{
-public:
-	struct FBPUniqueNetId                         ReturnValue;                                       // 0x0000(0x0028)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetPlayerPlatform
-// 0x0001 (0x0001 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_GetPlayerPlatform final
-{
-public:
-	EFancyPlatform                                ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetPlayerRichTextNameAndPlatform
-// 0x0020 (0x0020 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_GetPlayerRichTextNameAndPlatform final
-{
-public:
-	class FString                                 TextStyle;                                         // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 ReturnValue;                                       // 0x0010(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetPlayerRichTextPlatform
-// 0x0010 (0x0010 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_GetPlayerRichTextPlatform final
-{
-public:
-	class FString                                 ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetPlayerState
-// 0x0008 (0x0008 - 0x0000)
-struct FancyOnlinePlayerStatusHelper_GetPlayerState final
-{
-public:
-	class AFancyPlayerState*                      ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
 // Function /Backrooms/FancyPlatformActivities.EndActivity
 // 0x0018 (0x0018 - 0x0000)
 struct FancyPlatformActivities_EndActivity final
@@ -1739,6 +278,92 @@ struct FancyPlatformActivities_StartActivity final
 {
 public:
 	class FString                                 ActivityName;                                      // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyUserReportingSubsystem.BlockPlayer
+// 0x0038 (0x0038 - 0x0000)
+struct FancyUserReportingSubsystem_BlockPlayer final
+{
+public:
+	struct FBPUniqueNetId                         NetIdToBlock;                                      // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	TDelegate<void(bool bSuccess, const struct FBPUniqueNetId& NetId, const class FString& Name_0)> Done; // 0x0028(0x0010)(Parm, ZeroConstructor, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyUserReportingSubsystem.OnLoginComplete
+// 0x0001 (0x0001 - 0x0000)
+struct FancyUserReportingSubsystem_OnLoginComplete final
+{
+public:
+	bool                                          bSuccess;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyUserReportingSubsystem.SendPlayerReport
+// 0x0050 (0x0050 - 0x0000)
+struct FancyUserReportingSubsystem_SendPlayerReport final
+{
+public:
+	struct FBPUniqueNetId                         NetId;                                             // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	EFancyUserReportCategory                      BehaviorCategory;                                  // 0x0028(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class FString                                 Explanation;                                       // 0x0030(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             Done;                                              // 0x0040(0x0010)(Parm, ZeroConstructor, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyUserReportingSubsystem.UnblockPlayer
+// 0x0038 (0x0038 - 0x0000)
+struct FancyUserReportingSubsystem_UnblockPlayer final
+{
+public:
+	struct FBPUniqueNetId                         NetIdToUnblock;                                    // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	TDelegate<void(bool bSuccess, const struct FBPUniqueNetId& NetId, const class FString& Name_0)> Done; // 0x0028(0x0010)(Parm, ZeroConstructor, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyUserReportingSubsystem.GetAllBlockedPlayers
+// 0x0018 (0x0018 - 0x0000)
+struct FancyUserReportingSubsystem_GetAllBlockedPlayers final
+{
+public:
+	TArray<struct FBPFancyReportingPlayerRecord>  BlockedPlayers;                                    // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0010(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyUserReportingSubsystem.GetInteractedWithPlayers
+// 0x0020 (0x0020 - 0x0000)
+struct FancyUserReportingSubsystem_GetInteractedWithPlayers final
+{
+public:
+	TArray<struct FBPUniqueNetId>                 Ids;                                               // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<class FString>                         Names;                                             // 0x0010(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyUserReportingSubsystem.GetMaxReportExplanationLength
+// 0x0004 (0x0004 - 0x0000)
+struct FancyUserReportingSubsystem_GetMaxReportExplanationLength final
+{
+public:
+	int32                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyUserReportingSubsystem.IsPlayerBlocked
+// 0x0030 (0x0030 - 0x0000)
+struct FancyUserReportingSubsystem_IsPlayerBlocked final
+{
+public:
+	struct FBPUniqueNetId                         NetId;                                             // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0028(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyUserReportingSubsystem.IsPlayerReported
+// 0x0030 (0x0030 - 0x0000)
+struct FancyUserReportingSubsystem_IsPlayerReported final
+{
+public:
+	struct FBPUniqueNetId                         NetId;                                             // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	float                                         SecondsAgoLimit;                                   // 0x0028(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x002C(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2D[0x3];                                       // 0x002D(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 
 // Function /Backrooms/FancyPlatformUtilsLibrary.AreEOSIDsEqual
@@ -2037,6 +662,14 @@ public:
 	uint8                                         Pad_32[0x6];                                       // 0x0032(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 
+// Function /Backrooms/AI_ObjectWC.GetWeight
+// 0x0001 (0x0001 - 0x0000)
+struct AI_ObjectWC_GetWeight final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
 // Function /Backrooms/FancyPlayerCostumeComponent.AssignCostumeRPC
 // 0x0008 (0x0008 - 0x0000)
 struct FancyPlayerCostumeComponent_AssignCostumeRPC final
@@ -2051,6 +684,1365 @@ struct FancyPlayerCostumeComponent_HandleLocalCostumeChanged final
 {
 public:
 	class UCostume*                               Costume;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/AimAssistComponent.CheckCanMove
+// 0x0001 (0x0001 - 0x0000)
+struct AimAssistComponent_CheckCanMove final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/AimAssistComponent.OnAimAssistDeviceEnabled
+// 0x0001 (0x0001 - 0x0000)
+struct AimAssistComponent_OnAimAssistDeviceEnabled final
+{
+public:
+	bool                                          IsGamepad;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/AimAssistComponent.ProcessAimAssist
+// 0x0010 (0x0010 - 0x0000)
+struct AimAssistComponent_ProcessAimAssist final
+{
+public:
+	float                                         DeltaTime;                                         // 0x0000(0x0004)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FRotator                               ReturnValue;                                       // 0x0004(0x000C)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/AimAssistComponent.GetCurrentTargetOrDefault
+// 0x0038 (0x0038 - 0x0000)
+struct AimAssistComponent_GetCurrentTargetOrDefault final
+{
+public:
+	struct FAimAssistTarget                       ReturnValue;                                       // 0x0000(0x0038)(Parm, OutParm, ReturnParm, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.AddXP
+// 0x0008 (0x0008 - 0x0000)
+struct BackroomsBPFunctionLibrary_AddXP final
+{
+public:
+	float                                         xpToAdd;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         ReturnValue;                                       // 0x0004(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.CanNavigationReachPoint
+// 0x0028 (0x0028 - 0x0000)
+struct BackroomsBPFunctionLibrary_CanNavigationReachPoint final
+{
+public:
+	class APawn*                                  Pawn;                                              // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                StartLocation;                                     // 0x0008(0x000C)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                EndLocation;                                       // 0x0014(0x000C)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0020(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.ClearCharacterFloor
+// 0x0008 (0x0008 - 0x0000)
+struct BackroomsBPFunctionLibrary_ClearCharacterFloor final
+{
+public:
+	class ACharacter*                             Character;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.GetAllSaveGameSlotNames
+// 0x0010 (0x0010 - 0x0000)
+struct BackroomsBPFunctionLibrary_GetAllSaveGameSlotNames final
+{
+public:
+	TArray<class FString>                         ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.GetDateFromSeconds
+// 0x0010 (0x0010 - 0x0000)
+struct BackroomsBPFunctionLibrary_GetDateFromSeconds final
+{
+public:
+	int32                                         Seconds;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FDateTime                              ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.GetIndexOfClosestSplinePoint
+// 0x0018 (0x0018 - 0x0000)
+struct BackroomsBPFunctionLibrary_GetIndexOfClosestSplinePoint final
+{
+public:
+	class USplineComponent*                       SplineComponent;                                   // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                WorldLocation;                                     // 0x0008(0x000C)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         ReturnValue;                                       // 0x0014(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.GetPlayerStateArray
+// 0x0018 (0x0018 - 0x0000)
+struct BackroomsBPFunctionLibrary_GetPlayerStateArray final
+{
+public:
+	class AGameStateBase*                         GameState;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class APlayerState*>                   ReturnValue;                                       // 0x0008(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.GetSaveGameSlotsByType
+// 0x0020 (0x0020 - 0x0000)
+struct BackroomsBPFunctionLibrary_GetSaveGameSlotsByType final
+{
+public:
+	class FString                                 Prefix;                                            // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class FString>                         ReturnValue;                                       // 0x0010(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.GetSplinePoints
+// 0x0018 (0x0018 - 0x0000)
+struct BackroomsBPFunctionLibrary_GetSplinePoints final
+{
+public:
+	class USplineComponent*                       SplineComponent;                                   // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<struct FVector>                        ReturnValue;                                       // 0x0008(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.GetSystemTimeSeconds
+// 0x0010 (0x0010 - 0x0000)
+struct BackroomsBPFunctionLibrary_GetSystemTimeSeconds final
+{
+public:
+	struct FDateTime                              DateTime;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         ReturnValue;                                       // 0x0008(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.GetViewDistanceScale
+// 0x0004 (0x0004 - 0x0000)
+struct BackroomsBPFunctionLibrary_GetViewDistanceScale final
+{
+public:
+	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.IsNoHMDMode
+// 0x0001 (0x0001 - 0x0000)
+struct BackroomsBPFunctionLibrary_IsNoHMDMode final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.K2_IsTearingDown
+// 0x0010 (0x0010 - 0x0000)
+struct BackroomsBPFunctionLibrary_K2_IsTearingDown final
+{
+public:
+	class UObject*                                caller;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          isTearingDown;                                     // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.LoadXP
+// 0x0004 (0x0004 - 0x0000)
+struct BackroomsBPFunctionLibrary_LoadXP final
+{
+public:
+	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.LogStringWithPlayerId
+// 0x0018 (0x0018 - 0x0000)
+struct BackroomsBPFunctionLibrary_LogStringWithPlayerId final
+{
+public:
+	const class UObject*                          PawnOrComponent;                                   // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 Text;                                              // 0x0008(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.PatchMissingInputActions
+// 0x0010 (0x0010 - 0x0000)
+struct BackroomsBPFunctionLibrary_PatchMissingInputActions final
+{
+public:
+	TArray<struct FInputActionKeyMapping>         NewActions;                                        // 0x0000(0x0010)(Parm, ZeroConstructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.PlayRate
+// 0x0018 (0x0018 - 0x0000)
+struct BackroomsBPFunctionLibrary_PlayRate final
+{
+public:
+	class UTimelineComponent*                     Timeline;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Sec;                                               // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UTimelineComponent*                     ReturnValue;                                       // 0x0010(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.ResetWorldTime
+// 0x0008 (0x0008 - 0x0000)
+struct BackroomsBPFunctionLibrary_ResetWorldTime final
+{
+public:
+	const class AGameMode*                        GameMode;                                          // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.SaveToClipboard
+// 0x0010 (0x0010 - 0x0000)
+struct BackroomsBPFunctionLibrary_SaveToClipboard final
+{
+public:
+	class FString                                 ToClipboard;                                       // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.SetCurrentLevelLogs
+// 0x0010 (0x0010 - 0x0000)
+struct BackroomsBPFunctionLibrary_SetCurrentLevelLogs final
+{
+public:
+	class FString                                 LevelName;                                         // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BackroomsBPFunctionLibrary.SetLogValue
+// 0x0020 (0x0020 - 0x0000)
+struct BackroomsBPFunctionLibrary_SetLogValue final
+{
+public:
+	class FString                                 Key;                                               // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 Value;                                             // 0x0010(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BoatComponent.GetShipBoundsRadius
+// 0x0004 (0x0004 - 0x0000)
+struct BoatComponent_GetShipBoundsRadius final
+{
+public:
+	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BoatComponent.GetXShipPawn
+// 0x0008 (0x0008 - 0x0000)
+struct BoatComponent_GetXShipPawn final
+{
+public:
+	class ABoatPawn*                              ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BoatComponent.IsEngineInWater
+// 0x0001 (0x0001 - 0x0000)
+struct BoatComponent_IsEngineInWater final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BoatComponent.Server_PassMovementInfo
+// 0x0030 (0x0030 - 0x0000)
+struct BoatComponent_Server_PassMovementInfo final
+{
+public:
+	struct FRepXShipMovement                      NewRepXShipMovement;                               // 0x0000(0x0030)(ConstParm, Parm, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BoatPawn.AddRotationInput
+// 0x0004 (0x0004 - 0x0000)
+struct BoatPawn_AddRotationInput final
+{
+public:
+	float                                         ScaleValue;                                        // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BoatPawn.GetWaterDensity
+// 0x000C (0x000C - 0x0000)
+struct BoatPawn_GetWaterDensity final
+{
+public:
+	struct FVector2D                              InLocation;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         ReturnValue;                                       // 0x0008(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BoatPawn.GetWaterNormal
+// 0x0014 (0x0014 - 0x0000)
+struct BoatPawn_GetWaterNormal final
+{
+public:
+	struct FVector2D                              InLocation;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                ReturnValue;                                       // 0x0008(0x000C)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BoatPawn.GetWaterWorldZ
+// 0x000C (0x000C - 0x0000)
+struct BoatPawn_GetWaterWorldZ final
+{
+public:
+	struct FVector2D                              InLocation;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         ReturnValue;                                       // 0x0008(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/BoatPawn.GetXShipComponent
+// 0x0008 (0x0008 - 0x0000)
+struct BoatPawn_GetXShipComponent final
+{
+public:
+	class UBoatComponent*                         ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeCharacter.ApplyCostume
+// 0x0008 (0x0008 - 0x0000)
+struct CostumeCharacter_ApplyCostume final
+{
+public:
+	class UCostume*                               Costume;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToDismembermentMesh
+// 0x0018 (0x0018 - 0x0000)
+struct CostumeCharacterFunctionLibrary_ApplyCostumeToDismembermentMesh final
+{
+public:
+	class UStaticMeshComponent*                   MeshComponent;                                     // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	const class UCostume*                         Costume;                                           // 0x0008(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	ECostumeDismembermentPart                     DismembermentPart;                                 // 0x0010(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToFirstPersonArmsSkeletalMesh
+// 0x0018 (0x0018 - 0x0000)
+struct CostumeCharacterFunctionLibrary_ApplyCostumeToFirstPersonArmsSkeletalMesh final
+{
+public:
+	class USkeletalMeshComponent*                 SkeletalMesh;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UCostume*                               Costume;                                           // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bApplyAnimBP;                                      // 0x0010(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToFirstPersonArmsSkeletalMeshViaLevelSequenceBinding
+// 0x0028 (0x0028 - 0x0000)
+struct CostumeCharacterFunctionLibrary_ApplyCostumeToFirstPersonArmsSkeletalMeshViaLevelSequenceBinding final
+{
+public:
+	class UMovieSceneSequencePlayer*              Player;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FMovieSceneObjectBindingID             BindingID;                                         // 0x0008(0x0018)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UCostume*                               Costume;                                           // 0x0020(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToFirstPersonLegsSkeletalMesh
+// 0x0018 (0x0018 - 0x0000)
+struct CostumeCharacterFunctionLibrary_ApplyCostumeToFirstPersonLegsSkeletalMesh final
+{
+public:
+	class USkeletalMeshComponent*                 SkeletalMesh;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UCostume*                               Costume;                                           // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bApplyAnimBP;                                      // 0x0010(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToFirstPersonLegsSkeletalMeshViaLevelSequenceBinding
+// 0x0028 (0x0028 - 0x0000)
+struct CostumeCharacterFunctionLibrary_ApplyCostumeToFirstPersonLegsSkeletalMeshViaLevelSequenceBinding final
+{
+public:
+	class UMovieSceneSequencePlayer*              Player;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FMovieSceneObjectBindingID             BindingID;                                         // 0x0008(0x0018)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UCostume*                               Costume;                                           // 0x0020(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToThirdPersonSkeletalMesh
+// 0x0018 (0x0018 - 0x0000)
+struct CostumeCharacterFunctionLibrary_ApplyCostumeToThirdPersonSkeletalMesh final
+{
+public:
+	class USkeletalMeshComponent*                 SkeletalMesh;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UCostume*                               Costume;                                           // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bApplyAnimBP;                                      // 0x0010(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/CostumeCharacterFunctionLibrary.ApplyCostumeToThirdPersonSkeletalMeshViaLevelSequenceBinding
+// 0x0028 (0x0028 - 0x0000)
+struct CostumeCharacterFunctionLibrary_ApplyCostumeToThirdPersonSkeletalMeshViaLevelSequenceBinding final
+{
+public:
+	class UMovieSceneSequencePlayer*              Player;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FMovieSceneObjectBindingID             BindingID;                                         // 0x0008(0x0018)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UCostume*                               Costume;                                           // 0x0020(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeCharacterFunctionLibrary.GetDismembermentPartMeshAndMaterialSet
+// 0x0088 (0x0088 - 0x0000)
+struct CostumeCharacterFunctionLibrary_GetDismembermentPartMeshAndMaterialSet final
+{
+public:
+	const class UCostume*                         Costume;                                           // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	ECostumeDismembermentPart                     DismembermentPart;                                 // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TSoftObjectPtr<class UStaticMesh>             Mesh;                                              // 0x0010(0x0028)(Parm, OutParm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TMap<int32, TSoftObjectPtr<class UMaterialInterface>> MaterialSet;                               // 0x0038(0x0050)(Parm, OutParm, UObjectWrapper, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeLoaderSubsystem.LoadAndApplyCostumeBP
+// 0x0010 (0x0010 - 0x0000)
+struct CostumeLoaderSubsystem_LoadAndApplyCostumeBP final
+{
+public:
+	class UCostume*                               Costume;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class AActor*                                 Actor;                                             // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeLoaderSubsystem.LoadAndApplyCostumeBPWithCallback
+// 0x0020 (0x0020 - 0x0000)
+struct CostumeLoaderSubsystem_LoadAndApplyCostumeBPWithCallback final
+{
+public:
+	class UCostume*                               Costume;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class AActor*                                 Actor;                                             // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TDelegate<void(class AActor* Actor, class UCostume* Costume)> OnAppliedCostume;                  // 0x0010(0x0010)(Parm, ZeroConstructor, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeSelector.SelectCostume
+// 0x0008 (0x0008 - 0x0000)
+struct CostumeSelector_SelectCostume final
+{
+public:
+	class UCostume*                               Costume;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeSelector.ShowLoadedFeedback
+// 0x0010 (0x0010 - 0x0000)
+struct CostumeSelector_ShowLoadedFeedback final
+{
+public:
+	TDelegate<void()>                             FeedbackCompleteCallback;                          // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeSelector.ShowLoadingFeedback
+// 0x0010 (0x0010 - 0x0000)
+struct CostumeSelector_ShowLoadingFeedback final
+{
+public:
+	TDelegate<void()>                             FeedbackCompleteCallback;                          // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeSelector.StartCostumeSelect
+// 0x0008 (0x0008 - 0x0000)
+struct CostumeSelector_StartCostumeSelect final
+{
+public:
+	class UUserWidget*                            CostumeSelectorWidget;                             // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeSelector.TransitionFromCostumeSelector
+// 0x0018 (0x0018 - 0x0000)
+struct CostumeSelector_TransitionFromCostumeSelector final
+{
+public:
+	class AActor*                                 TransitionToViewTarget;                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             FeedbackCompleteCallback;                          // 0x0008(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeSelectorWidget.SetUp
+// 0x0018 (0x0018 - 0x0000)
+struct CostumeSelectorWidget_SetUp final
+{
+public:
+	class ACostumeSelector*                       CostumeSelectorActor;                              // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<struct FCostumeWidgetData>             CostumeList;                                       // 0x0008(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeSubsystem.GetDefaultCostume
+// 0x0008 (0x0008 - 0x0000)
+struct CostumeSubsystem_GetDefaultCostume final
+{
+public:
+	class UCostume*                               ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeSubsystem.GetLocalArmedCostume
+// 0x0008 (0x0008 - 0x0000)
+struct CostumeSubsystem_GetLocalArmedCostume final
+{
+public:
+	class UCostume*                               ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeSubsystem.SetLocalArmedCostume
+// 0x0008 (0x0008 - 0x0000)
+struct CostumeSubsystem_SetLocalArmedCostume final
+{
+public:
+	class UCostume*                               Costume;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeSubsystem.SetLocalArmedCostumeByName
+// 0x0008 (0x0008 - 0x0000)
+struct CostumeSubsystem_SetLocalArmedCostumeByName final
+{
+public:
+	class FName                                   CostumeName;                                       // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CostumeSubsystem.CanApplyCostume
+// 0x0010 (0x0010 - 0x0000)
+struct CostumeSubsystem_CanApplyCostume final
+{
+public:
+	const class UCostume*                         Costume;                                           // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/CustomUserWidget.RefreshInventory
+// 0x0001 (0x0001 - 0x0000)
+struct CustomUserWidget_RefreshInventory final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CustomUserWidget.SetHotbarSlot
+// 0x0004 (0x0004 - 0x0000)
+struct CustomUserWidget_SetHotbarSlot final
+{
+public:
+	int32                                         ItemSlot;                                          // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/CustomUserWidget.ToggleInventory
+// 0x0001 (0x0001 - 0x0000)
+struct CustomUserWidget_ToggleInventory final
+{
+public:
+	bool                                          IsVisible_0;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/EndlessFridge.GetDoorState
+// 0x0001 (0x0001 - 0x0000)
+struct EndlessFridge_GetDoorState final
+{
+public:
+	EEndlessFridgeDoorState                       ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCarrySystemCarrier.OnRep_CurrentCarryable
+// 0x0008 (0x0008 - 0x0000)
+struct FancyCarrySystemCarrier_OnRep_CurrentCarryable final
+{
+public:
+	class UFancyCarrySystemCarryable*             PreviousCarryable;                                 // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCarrySystemCarrier.StartCarry
+// 0x0008 (0x0008 - 0x0000)
+struct FancyCarrySystemCarrier_StartCarry final
+{
+public:
+	class UFancyCarrySystemCarryable*             Carryable;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCarrySystemCarrier.GetCurrentCarryable
+// 0x0008 (0x0008 - 0x0000)
+struct FancyCarrySystemCarrier_GetCurrentCarryable final
+{
+public:
+	class UFancyCarrySystemCarryable*             ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCarrySystemCarrier.GetCurrentFocusedCarryable
+// 0x0008 (0x0008 - 0x0000)
+struct FancyCarrySystemCarrier_GetCurrentFocusedCarryable final
+{
+public:
+	class UFancyCarrySystemCarryable*             ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCarrySystemCarrier.IsCarrying
+// 0x0001 (0x0001 - 0x0000)
+struct FancyCarrySystemCarrier_IsCarrying final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCarrySystemCarryable.SetCanBeCarried
+// 0x0001 (0x0001 - 0x0000)
+struct FancyCarrySystemCarryable_SetCanBeCarried final
+{
+public:
+	bool                                          CanBeCarried;                                      // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCarrySystemCarryable.CanBeCarried
+// 0x0001 (0x0001 - 0x0000)
+struct FancyCarrySystemCarryable_CanBeCarried final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCarrySystemCarryable.IsBeingCarried
+// 0x0001 (0x0001 - 0x0000)
+struct FancyCarrySystemCarryable_IsBeingCarried final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCharacter.ChangeCrosshairVisibility
+// 0x0001 (0x0001 - 0x0000)
+struct FancyCharacter_ChangeCrosshairVisibility final
+{
+public:
+	bool                                          IsVisible;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCharacter.HideItem
+// 0x0001 (0x0001 - 0x0000)
+struct FancyCharacter_HideItem final
+{
+public:
+	bool                                          bInHidden;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCharacter.Interact
+// 0x0008 (0x0008 - 0x0000)
+struct FancyCharacter_Interact final
+{
+public:
+	class AActor*                                 Actor;                                             // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCharacter.InteractCallBackVR
+// 0x0008 (0x0008 - 0x0000)
+struct FancyCharacter_InteractCallBackVR final
+{
+public:
+	class AActor*                                 Actor;                                             // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCharacter.KillPlayer
+// 0x0001 (0x0001 - 0x0000)
+struct FancyCharacter_KillPlayer final
+{
+public:
+	bool                                          bResetInteractable;                                // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCharacter.OnSanityUpdate
+// 0x0004 (0x0004 - 0x0000)
+struct FancyCharacter_OnSanityUpdate final
+{
+public:
+	float                                         Sanity;                                            // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCharacter.SetCanCollide
+// 0x0001 (0x0001 - 0x0000)
+struct FancyCharacter_SetCanCollide final
+{
+public:
+	bool                                          ShouldCollide;                                     // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCharacter.SetIsOverlapOnly
+// 0x0001 (0x0001 - 0x0000)
+struct FancyCharacter_SetIsOverlapOnly final
+{
+public:
+	bool                                          ShouldOverlapOnly;                                 // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCharacter.ToggleBlur
+// 0x0001 (0x0001 - 0x0000)
+struct FancyCharacter_ToggleBlur final
+{
+public:
+	bool                                          ShouldBlur;                                        // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCharacter.TogglePlayerLegs
+// 0x0001 (0x0001 - 0x0000)
+struct FancyCharacter_TogglePlayerLegs final
+{
+public:
+	bool                                          IsHidden;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCharacter.TogglePlayerVisibility
+// 0x0001 (0x0001 - 0x0000)
+struct FancyCharacter_TogglePlayerVisibility final
+{
+public:
+	bool                                          IsHidden;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCharacter.GetCurrentInteractableActor
+// 0x0008 (0x0008 - 0x0000)
+struct FancyCharacter_GetCurrentInteractableActor final
+{
+public:
+	class AActor*                                 ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCheckPrivilegeProxy.CheckPrivilege
+// 0x0018 (0x0018 - 0x0000)
+struct FancyCheckPrivilegeProxy_CheckPrivilege final
+{
+public:
+	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EFancyUserPrivileges                          PrivilegeToCheck;                                  // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bForceAttemptToResolve;                            // 0x0009(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_A[0x6];                                        // 0x000A(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
+	class UFancyCheckPrivilegeProxy*              ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyConfigOverrideSubsystem.ClearFoliageLODDistanceScaleOverride
+// 0x0001 (0x0001 - 0x0000)
+struct FancyConfigOverrideSubsystem_ClearFoliageLODDistanceScaleOverride final
+{
+public:
+	uint8                                         Priority;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyConfigOverrideSubsystem.ClearSecondaryScreenPercentageOverride
+// 0x0001 (0x0001 - 0x0000)
+struct FancyConfigOverrideSubsystem_ClearSecondaryScreenPercentageOverride final
+{
+public:
+	uint8                                         Priority;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyConfigOverrideSubsystem.SetFoliageLODDistanceScaleOverride
+// 0x0008 (0x0008 - 0x0000)
+struct FancyConfigOverrideSubsystem_SetFoliageLODDistanceScaleOverride final
+{
+public:
+	uint8                                         Priority;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         Value;                                             // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyConfigOverrideSubsystem.SetSecondaryScreenPercentageOverride
+// 0x0008 (0x0008 - 0x0000)
+struct FancyConfigOverrideSubsystem_SetSecondaryScreenPercentageOverride final
+{
+public:
+	uint8                                         Priority;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         Value;                                             // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyCustomModal.BindCustomModalCompleteCallback
+// 0x0010 (0x0010 - 0x0000)
+struct FancyCustomModal_BindCustomModalCompleteCallback final
+{
+public:
+	TDelegate<void()>                             CompleteCallback;                                  // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyDestroySessionCallbackProxy.FancyDestroySession
+// 0x0018 (0x0018 - 0x0000)
+struct FancyDestroySessionCallbackProxy_FancyDestroySession final
+{
+public:
+	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class APlayerController*                      PlayerController;                                  // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UFancyDestroySessionCallbackProxy*      ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyDLCCollectible.HasUnlockedCollectible
+// 0x0001 (0x0001 - 0x0000)
+struct FancyDLCCollectible_HasUnlockedCollectible final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyDLCHubPortalActor.OnPlayerLeftTransitionZone
+// 0x0020 (0x0020 - 0x0000)
+struct FancyDLCHubPortalActor_OnPlayerLeftTransitionZone final
+{
+public:
+	class UPrimitiveComponent*                    OverlappedComponent;                               // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class AActor*                                 OtherActor;                                        // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UPrimitiveComponent*                    OtherComp;                                         // 0x0010(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         OtherBodyIndex;                                    // 0x0018(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyDLCHubPortalActor.OnPlayerWalkedThroughPortal
+// 0x00A8 (0x00A8 - 0x0000)
+struct FancyDLCHubPortalActor_OnPlayerWalkedThroughPortal final
+{
+public:
+	class UPrimitiveComponent*                    OverlappedComponent;                               // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class AActor*                                 OtherActor;                                        // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UPrimitiveComponent*                    OtherComp;                                         // 0x0010(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         OtherBodyIndex;                                    // 0x0018(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bFromSweep;                                        // 0x001C(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1D[0x3];                                       // 0x001D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FHitResult                             SweepResult;                                       // 0x0020(0x0088)(ConstParm, Parm, OutParm, ReferenceParm, IsPlainOldData, NoDestructor, ContainsInstancedReference, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyDLCHubPortalActor.SetCurrentPortalDestination
+// 0x0008 (0x0008 - 0x0000)
+struct FancyDLCHubPortalActor_SetCurrentPortalDestination final
+{
+public:
+	class UFancyDLCLevelConfig*                   NewPortalDestination;                              // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyDLCHubPortalActor.UnloadCurrentStreamedLevel
+// 0x0001 (0x0001 - 0x0000)
+struct FancyDLCHubPortalActor_UnloadCurrentStreamedLevel final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyDLCHubPortalActor.UpdatePortalEffect
+// 0x0001 (0x0001 - 0x0000)
+struct FancyDLCHubPortalActor_UpdatePortalEffect final
+{
+public:
+	bool                                          bShouldActivatePortal;                             // 0x0000(0x0001)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyDLCHubPortalActor.UpdatePortalState
+// 0x0001 (0x0001 - 0x0000)
+struct FancyDLCHubPortalActor_UpdatePortalState final
+{
+public:
+	bool                                          bShouldActivatePortal;                             // 0x0000(0x0001)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyDLCSubsystem.OnEOSLogin
+// 0x0001 (0x0001 - 0x0000)
+struct FancyDLCSubsystem_OnEOSLogin final
+{
+public:
+	bool                                          bSuccess;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyDLCSubsystem.DoesUserHaveDLC
+// 0x000C (0x000C - 0x0000)
+struct FancyDLCSubsystem_DoesUserHaveDLC final
+{
+public:
+	struct FGameplayTag                           DLCTag;                                            // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyDLCSubsystem.GetGrantedDLC
+// 0x0020 (0x0020 - 0x0000)
+struct FancyDLCSubsystem_GetGrantedDLC final
+{
+public:
+	struct FGameplayTagContainer                  ReturnValue;                                       // 0x0000(0x0020)(ConstParm, Parm, OutParm, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyDLCSubsystem.GetPreviousGrantedDLC
+// 0x0020 (0x0020 - 0x0000)
+struct FancyDLCSubsystem_GetPreviousGrantedDLC final
+{
+public:
+	struct FGameplayTagContainer                  ReturnValue;                                       // 0x0000(0x0020)(ConstParm, Parm, OutParm, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyDLCSubsystem.InvokeStoreForBaseProduct
+// 0x0001 (0x0001 - 0x0000)
+struct FancyDLCSubsystem_InvokeStoreForBaseProduct final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyDLCSubsystem.InvokeStoreForDLC
+// 0x000C (0x000C - 0x0000)
+struct FancyDLCSubsystem_InvokeStoreForDLC final
+{
+public:
+	struct FGameplayTag                           DLCTag;                                            // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyDLCSubsystem.WasDLCGrantedOnLastUpdate
+// 0x000C (0x000C - 0x0000)
+struct FancyDLCSubsystem_WasDLCGrantedOnLastUpdate final
+{
+public:
+	struct FGameplayTag                           DLCTag;                                            // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyEntitySightingManager.OnEntitySighting
+// 0x0008 (0x0008 - 0x0000)
+struct FancyEntitySightingManager_OnEntitySighting final
+{
+public:
+	class UFancyEntitySightingComponent*          Entity;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyEntitySightingManager.GetNumEntitySightings
+// 0x0004 (0x0004 - 0x0000)
+struct FancyEntitySightingManager_GetNumEntitySightings final
+{
+public:
+	int32                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameInstance.CompleteMission
+// 0x0068 (0x0068 - 0x0000)
+struct FancyGameInstance_CompleteMission final
+{
+public:
+	float                                         TimeCompleted;                                     // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FMissionStructure                      ReturnValue;                                       // 0x0008(0x0060)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameInstance.CreateMission
+// 0x0028 (0x0028 - 0x0000)
+struct FancyGameInstance_CreateMission final
+{
+public:
+	class FString                                 TargetEscapeLevel;                                 // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         LevelBaseXP;                                       // 0x0010(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         LevelTimeLimit;                                    // 0x0014(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 MissionStructRowName;                              // 0x0018(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameInstance.HandleSageGameChatActive
+// 0x0001 (0x0001 - 0x0000)
+struct FancyGameInstance_HandleSageGameChatActive final
+{
+public:
+	bool                                          bActive;                                           // 0x0000(0x0001)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameInstance.HandleSeamlessTravelStart
+// 0x0018 (0x0018 - 0x0000)
+struct FancyGameInstance_HandleSeamlessTravelStart final
+{
+public:
+	class UWorld*                                 World;                                             // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 String;                                            // 0x0008(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameInstance.InitializeCPPElements
+// 0x0001 (0x0001 - 0x0000)
+struct FancyGameInstance_InitializeCPPElements final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameInstance.OnInputDeviceChange
+// 0x0004 (0x0004 - 0x0000)
+struct FancyGameInstance_OnInputDeviceChange final
+{
+public:
+	EInputDevices                                 NewInputDevice;                                    // 0x0000(0x0004)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameInstance.OnInputDeviceChangedEvent
+// 0x0001 (0x0001 - 0x0000)
+struct FancyGameInstance_OnInputDeviceChangedEvent final
+{
+public:
+	EFancyInputDevice                             NewInputDevice;                                    // 0x0000(0x0001)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameInstance.OnPreLoadMap
+// 0x0010 (0x0010 - 0x0000)
+struct FancyGameInstance_OnPreLoadMap final
+{
+public:
+	class FString                                 String;                                            // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameInstance.OnSteamOverlayIsActive
+// 0x0001 (0x0001 - 0x0000)
+struct FancyGameInstance_OnSteamOverlayIsActive final
+{
+public:
+	bool                                          isOverlayActive;                                   // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameInstance.ResolveGameplayActivityEndStatusEvent
+// 0x0010 (0x0010 - 0x0000)
+struct FancyGameInstance_ResolveGameplayActivityEndStatusEvent final
+{
+public:
+	class FString                                 PendingMapOptions;                                 // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameInstance.SageGameChatActive
+// 0x0001 (0x0001 - 0x0000)
+struct FancyGameInstance_SageGameChatActive final
+{
+public:
+	bool                                          bActive;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameplayUtilsLibrary.FilterClosestActors
+// 0x0030 (0x0030 - 0x0000)
+struct FancyGameplayUtilsLibrary_FilterClosestActors final
+{
+public:
+	TArray<class AActor*>                         Actors;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FVector                                InLocation;                                        // 0x0010(0x000C)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Num;                                               // 0x001C(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class AActor*>                         ReturnValue;                                       // 0x0020(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameplayUtilsLibrary.FilterFurthestActors
+// 0x0030 (0x0030 - 0x0000)
+struct FancyGameplayUtilsLibrary_FilterFurthestActors final
+{
+public:
+	TArray<class AActor*>                         Actors;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FVector                                InLocation;                                        // 0x0010(0x000C)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Num;                                               // 0x001C(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class AActor*>                         ReturnValue;                                       // 0x0020(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameplayUtilsLibrary.GetLevelBounds
+// 0x0030 (0x0030 - 0x0000)
+struct FancyGameplayUtilsLibrary_GetLevelBounds final
+{
+public:
+	const class UObject*                          WorldContext;                                      // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	const class ULevel*                           Level;                                             // 0x0008(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FBox                                   ReturnValue;                                       // 0x0010(0x001C)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyGameplayUtilsLibrary.RebuildNavMesh
+// 0x0028 (0x0028 - 0x0000)
+struct FancyGameplayUtilsLibrary_RebuildNavMesh final
+{
+public:
+	const class UObject*                          WorldContext;                                      // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FBox                                   Bounds;                                            // 0x0008(0x001C)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_24[0x4];                                       // 0x0024(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyGameplayUtilsLibrary.RemoveFoliageBox
+// 0x0028 (0x0028 - 0x0000)
+struct FancyGameplayUtilsLibrary_RemoveFoliageBox final
+{
+public:
+	class UObject*                                WorldContext;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FBox                                   Bounds;                                            // 0x0008(0x001C)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_24[0x4];                                       // 0x0024(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyGameplayUtilsLibrary.RemoveFoliageSphere
+// 0x0018 (0x0018 - 0x0000)
+struct FancyGameplayUtilsLibrary_RemoveFoliageSphere final
+{
+public:
+	class UObject*                                WorldContext;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                Location;                                          // 0x0008(0x000C)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Radius;                                            // 0x0014(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyGameState.DoesHostHaveDLC
+// 0x0018 (0x0018 - 0x0000)
+struct FancyGameState_DoesHostHaveDLC final
+{
+public:
+	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGameplayTag                           DLCTag;                                            // 0x0008(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0010(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyGDKCalcCannotCommunicateWithProxy.GDKCalcCannotCommunicate
+// 0x0020 (0x0020 - 0x0000)
+struct FancyGDKCalcCannotCommunicateWithProxy_GDKCalcCannotCommunicate final
+{
+public:
+	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class APlayerState*>                   PlayerStates_0;                                    // 0x0008(0x0010)(Parm, ZeroConstructor, NativeAccessSpecifierPublic)
+	class UFancyGDKCalcCannotCommunicateWithProxy* ReturnValue;                                      // 0x0018(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyInputIconWidget.OnInputDeviceChanged
+// 0x0001 (0x0001 - 0x0000)
+struct FancyInputIconWidget_OnInputDeviceChanged final
+{
+public:
+	EFancyInputDevice                             NewInputDevice;                                    // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyInputUIUtils.FindNextVisibleWidget
+// 0x0028 (0x0028 - 0x0000)
+struct FancyInputUIUtils_FindNextVisibleWidget final
+{
+public:
+	TArray<class UUserWidget*>                    OrderedWidgets;                                    // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	class UUserWidget*                            CurrentWidget;                                     // 0x0010(0x0008)(Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bForward;                                          // 0x0018(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UUserWidget*                            ReturnValue;                                       // 0x0020(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyInputUIUtils.GetEnglishInputActionKeyName
+// 0x0020 (0x0020 - 0x0000)
+struct FancyInputUIUtils_GetEnglishInputActionKeyName final
+{
+public:
+	class FName                                   ActionName;                                        // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FText                                   ReturnValue;                                       // 0x0008(0x0018)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyInputUIUtils.IsMatchingKeyInputType
+// 0x0038 (0x0038 - 0x0000)
+struct FancyInputUIUtils_IsMatchingKeyInputType final
+{
+public:
+	struct FKey                                   KeyA;                                              // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FKey                                   KeyB;                                              // 0x0018(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0030(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_31[0x7];                                       // 0x0031(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyJoinSessionCallbackProxy.FancyJoinSession
+// 0x0130 (0x0130 - 0x0000)
+struct FancyJoinSessionCallbackProxy_FancyJoinSession final
+{
+public:
+	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class APlayerController*                      PlayerController;                                  // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FBlueprintSessionResult                SearchResult;                                      // 0x0010(0x0108)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class FName                                   SessionName;                                       // 0x0118(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   OptionalBoolParamToCheck;                          // 0x0120(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UFancyJoinSessionCallbackProxy*         ReturnValue;                                       // 0x0128(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyKokoPortal.SwitchLevel
+// 0x0020 (0x0020 - 0x0000)
+struct FancyKokoPortal_SwitchLevel final
+{
+public:
+	TArray<TSoftObjectPtr<class UWorld>>          InToLoad;                                          // 0x0000(0x0010)(ConstParm, Parm, ZeroConstructor, ReferenceParm, UObjectWrapper, NativeAccessSpecifierPublic)
+	TArray<TSoftObjectPtr<class UWorld>>          InToUnLoad;                                        // 0x0010(0x0010)(ConstParm, Parm, ZeroConstructor, ReferenceParm, UObjectWrapper, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyKokoPortal.SwitchLevelsMulticast
+// 0x0020 (0x0020 - 0x0000)
+struct FancyKokoPortal_SwitchLevelsMulticast final
+{
+public:
+	TArray<TSoftObjectPtr<class UWorld>>          InToLoad;                                          // 0x0000(0x0010)(ConstParm, Parm, ZeroConstructor, ReferenceParm, UObjectWrapper, NativeAccessSpecifierPublic)
+	TArray<TSoftObjectPtr<class UWorld>>          InToUnLoad;                                        // 0x0010(0x0010)(ConstParm, Parm, ZeroConstructor, ReferenceParm, UObjectWrapper, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyModal.SetUpChoice
+// 0x0088 (0x0088 - 0x0000)
+struct FancyModal_SetUpChoice final
+{
+public:
+	class FText                                   Message;                                           // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class FText                                   Title;                                             // 0x0018(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class FText                                   Header;                                            // 0x0030(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class FText                                   Button1Label;                                      // 0x0048(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class FText                                   Button2Label;                                      // 0x0060(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	TDelegate<void(EFancyModalButton ClickedButton)> OnButtonPressed;                                // 0x0078(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyModal.SetUpMessage
+// 0x0070 (0x0070 - 0x0000)
+struct FancyModal_SetUpMessage final
+{
+public:
+	class FText                                   Message;                                           // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class FText                                   Title;                                             // 0x0018(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class FText                                   Header;                                            // 0x0030(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class FText                                   Button1Label;                                      // 0x0048(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	TDelegate<void(EFancyModalButton ClickedButton)> OnButtonPressed;                                // 0x0060(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyModalSubsystem.CloseAllModalsCreatedByObject
+// 0x0008 (0x0008 - 0x0000)
+struct FancyModalSubsystem_CloseAllModalsCreatedByObject final
+{
+public:
+	const class UObject*                          Object;                                            // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyModalSubsystem.IsFancyModalVisible
+// 0x0010 (0x0010 - 0x0000)
+struct FancyModalSubsystem_IsFancyModalVisible final
+{
+public:
+	const class UObject*                          WorldContext;                                      // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyModalSubsystem.ShowChoiceModalBP
+// 0x00A0 (0x00A0 - 0x0000)
+struct FancyModalSubsystem_ShowChoiceModalBP final
+{
+public:
+	class UObject*                                WorldContext;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FText                                   Message;                                           // 0x0008(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
+	class FText                                   Title;                                             // 0x0020(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
+	class FText                                   Header;                                            // 0x0038(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
+	class FText                                   Button1;                                           // 0x0050(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
+	class FText                                   Button2;                                           // 0x0068(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
+	struct FLatentActionInfo                      LatentInfo;                                        // 0x0080(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
+	EFancyModalButton                             Result;                                            // 0x0098(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_99[0x7];                                       // 0x0099(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyModalSubsystem.ShowCustomModalBP
+// 0x0058 (0x0058 - 0x0000)
+struct FancyModalSubsystem_ShowCustomModalBP final
+{
+public:
+	class UObject*                                WorldContext;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSoftClassPtr<class UClass>                   CustomModalClass;                                  // 0x0008(0x0028)(ConstParm, Parm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TDelegate<void(class UUserWidget* Modal)>     OnPrepareModal;                                    // 0x0030(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+	TDelegate<void(class UUserWidget* Modal)>     OnCompleteModal;                                   // 0x0040(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0050(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_51[0x7];                                       // 0x0051(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancyModalSubsystem.ShowMessageModalBP
+// 0x0080 (0x0080 - 0x0000)
+struct FancyModalSubsystem_ShowMessageModalBP final
+{
+public:
+	class UObject*                                WorldContext;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FText                                   Message;                                           // 0x0008(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
+	class FText                                   Title;                                             // 0x0020(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
+	class FText                                   Header;                                            // 0x0038(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
+	class FText                                   Button;                                            // 0x0050(0x0018)(ConstParm, Parm, NativeAccessSpecifierPublic)
+	struct FLatentActionInfo                      LatentInfo;                                        // 0x0068(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyModalSubsystem.HandleButtonPressForCurrentModal
+// 0x0001 (0x0001 - 0x0000)
+struct FancyModalSubsystem_HandleButtonPressForCurrentModal final
+{
+public:
+	EFancyModalButton                             PressedButton;                                     // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.SubscribeToPlayerState
+// 0x0008 (0x0008 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_SubscribeToPlayerState final
+{
+public:
+	class AFancyPlayerState*                      PlayerState;                                       // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsLocalPlayer
+// 0x0001 (0x0001 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_GetIsLocalPlayer final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsPlayerBlocked
+// 0x0001 (0x0001 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_GetIsPlayerBlocked final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsPlayerChatMuted
+// 0x0001 (0x0001 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_GetIsPlayerChatMuted final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsPlayerReportCooldownActive
+// 0x0001 (0x0001 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_GetIsPlayerReportCooldownActive final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsPlayerReportedThisSession
+// 0x0001 (0x0001 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_GetIsPlayerReportedThisSession final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsPlayerTalking
+// 0x0001 (0x0001 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_GetIsPlayerTalking final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetIsPlayerVoiceMuted
+// 0x0001 (0x0001 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_GetIsPlayerVoiceMuted final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetPlayerName
+// 0x0010 (0x0010 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_GetPlayerName final
+{
+public:
+	class FString                                 ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetPlayerNetID
+// 0x0028 (0x0028 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_GetPlayerNetID final
+{
+public:
+	struct FBPUniqueNetId                         ReturnValue;                                       // 0x0000(0x0028)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetPlayerPlatform
+// 0x0001 (0x0001 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_GetPlayerPlatform final
+{
+public:
+	EFancyPlatform                                ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetPlayerRichTextNameAndPlatform
+// 0x0020 (0x0020 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_GetPlayerRichTextNameAndPlatform final
+{
+public:
+	class FString                                 TextStyle;                                         // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 ReturnValue;                                       // 0x0010(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetPlayerRichTextPlatform
+// 0x0010 (0x0010 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_GetPlayerRichTextPlatform final
+{
+public:
+	class FString                                 ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyOnlinePlayerStatusHelper.GetPlayerState
+// 0x0008 (0x0008 - 0x0000)
+struct FancyOnlinePlayerStatusHelper_GetPlayerState final
+{
+public:
+	class AFancyPlayerState*                      ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 
 // Function /Backrooms/FancyPlayerState.SubscribeToPlayerArrayChanged
@@ -2108,6 +2100,134 @@ struct FancyPlayerState_SetPlatform final
 {
 public:
 	EFancyPlatform                                InPlatform;                                        // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancySaveIndicatorSubsystem.HandleDiskWritingStateChanged
+// 0x0001 (0x0001 - 0x0000)
+struct FancySaveIndicatorSubsystem_HandleDiskWritingStateChanged final
+{
+public:
+	bool                                          bIsWritingToDisk;                                  // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancySaveSubsystem.DeleteGameInSlot
+// 0x0018 (0x0018 - 0x0000)
+struct FancySaveSubsystem_DeleteGameInSlot final
+{
+public:
+	class FString                                 SlotName;                                          // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0010(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancySaveSubsystem.DoesSaveGameExist
+// 0x0018 (0x0018 - 0x0000)
+struct FancySaveSubsystem_DoesSaveGameExist final
+{
+public:
+	class FString                                 SlotName;                                          // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0010(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancySaveSubsystem.LoadGameFromSlot
+// 0x0018 (0x0018 - 0x0000)
+struct FancySaveSubsystem_LoadGameFromSlot final
+{
+public:
+	class FString                                 SlotName;                                          // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class USaveGame*                              ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancySaveSubsystem.SaveGameToCache
+// 0x0018 (0x0018 - 0x0000)
+struct FancySaveSubsystem_SaveGameToCache final
+{
+public:
+	class FString                                 SlotName;                                          // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class USaveGame*                              SaveGame;                                          // 0x0010(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancySaveSubsystem.SaveGameToDisk
+// 0x0020 (0x0020 - 0x0000)
+struct FancySaveSubsystem_SaveGameToDisk final
+{
+public:
+	class FString                                 SlotName;                                          // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class USaveGame*                              SaveGame;                                          // 0x0010(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0018(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
+// Function /Backrooms/FancySessionUtilsLibrary.CreateSessionPropertyKeyPair_BoolVal
+// 0x0030 (0x0030 - 0x0000)
+struct FancySessionUtilsLibrary_CreateSessionPropertyKeyPair_BoolVal final
+{
+public:
+	class FName                                   Name_0;                                            // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          Val;                                               // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FSessionPropertyKeyPair                ReturnValue;                                       // 0x0010(0x0020)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancySessionUtilsLibrary.CreateSessionPropertyKeyPair_IntVal
+// 0x0030 (0x0030 - 0x0000)
+struct FancySessionUtilsLibrary_CreateSessionPropertyKeyPair_IntVal final
+{
+public:
+	class FName                                   Name_0;                                            // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Val;                                               // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FSessionPropertyKeyPair                ReturnValue;                                       // 0x0010(0x0020)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancySessionUtilsLibrary.CreateSessionPropertyKeyPair_StringVal
+// 0x0038 (0x0038 - 0x0000)
+struct FancySessionUtilsLibrary_CreateSessionPropertyKeyPair_StringVal final
+{
+public:
+	class FName                                   Name_0;                                            // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 Val;                                               // 0x0008(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FSessionPropertyKeyPair                ReturnValue;                                       // 0x0018(0x0020)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancySessionUtilsLibrary.CreateSessionsSearchSetting
+// 0x0050 (0x0050 - 0x0000)
+struct FancySessionUtilsLibrary_CreateSessionsSearchSetting final
+{
+public:
+	EOnlineComparisonOpRedux                      CompareOp;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FSessionPropertyKeyPair                Val;                                               // 0x0008(0x0020)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FSessionsSearchSetting                 ReturnValue;                                       // 0x0028(0x0028)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancySessionUtilsLibrary.GenerateLobbyCode
+// 0x0018 (0x0018 - 0x0000)
+struct FancySessionUtilsLibrary_GenerateLobbyCode final
+{
+public:
+	int32                                         NumCharacters;                                     // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class FString                                 ReturnValue;                                       // 0x0008(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancySessionUtilsLibrary.GetBuildVersionId
+// 0x0004 (0x0004 - 0x0000)
+struct FancySessionUtilsLibrary_GetBuildVersionId final
+{
+public:
+	int32                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancySessionUtilsLibrary.GetMaxPlayersForGameMode
+// 0x0010 (0x0010 - 0x0000)
+struct FancySessionUtilsLibrary_GetMaxPlayersForGameMode final
+{
+public:
+	class AGameModeBase*                          GameMode;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         ReturnValue;                                       // 0x0008(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 
 // Function /Backrooms/FancyTelemetryEventBuilder.AddUniquePlayerIdAndCostume
@@ -2210,6 +2330,26 @@ struct FancyTelemetrySubsystem_SendTelemetryEvent final
 {
 public:
 	class UFancyTelemetryEventBuilder*            EventBuilder;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyUIUtilsLibrary.GetEnumSourceDisplayName
+// 0x0020 (0x0020 - 0x0000)
+struct FancyUIUtilsLibrary_GetEnumSourceDisplayName final
+{
+public:
+	const class UEnum*                            Enum;                                              // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Value;                                             // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class FString                                 ReturnValue;                                       // 0x0010(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyUIUtilsLibrary.GetOriginalString
+// 0x0028 (0x0028 - 0x0000)
+struct FancyUIUtilsLibrary_GetOriginalString final
+{
+public:
+	class FText                                   Text;                                              // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class FString                                 ReturnValue;                                       // 0x0018(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 
 // Function /Backrooms/FancyUserControllerSystem.GetActiveUserIcon
@@ -2527,6 +2667,39 @@ struct FancyVotingComponent_IsVotingActive final
 {
 public:
 	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyZoneRandomizationLibrary.PickAcrossZones
+// 0x00B0 (0x00B0 - 0x0000)
+struct FancyZoneRandomizationLibrary_PickAcrossZones final
+{
+public:
+	TArray<class AActor*>                         Candidates;                                        // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+	int32                                         DesiredCount;                                      // 0x0010(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         DefaultMaxPerZone;                                 // 0x0014(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TMap<class FName, int32>                      MaxPerZoneOverrides;                               // 0x0018(0x0050)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class FName                                   ZoneTagPrefix;                                     // 0x0068(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   SubGroupTagPrefix;                                 // 0x0070(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Seed;                                              // 0x0078(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bReportToScreen;                                   // 0x007C(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_7D[0x3];                                       // 0x007D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FFancyZonePickResult                   ReturnValue;                                       // 0x0080(0x0030)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+
+// Function /Backrooms/FancyZoneRandomizationLibrary.RollUniqueInts
+// 0x0038 (0x0038 - 0x0000)
+struct FancyZoneRandomizationLibrary_RollUniqueInts final
+{
+public:
+	int32                                         Count;                                             // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Min;                                               // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Max;                                               // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<int32>                                 Exclude;                                           // 0x0010(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+	int32                                         Seed;                                              // 0x0020(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bReportToScreen;                                   // 0x0024(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_25[0x3];                                       // 0x0025(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<int32>                                 ReturnValue;                                       // 0x0028(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
 };
 
 // Function /Backrooms/GripMotionControllerComponent.BP_IsLocallyControlled

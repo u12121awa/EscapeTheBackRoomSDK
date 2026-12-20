@@ -11,8 +11,8 @@
 #include "Basic.hpp"
 
 #include "CoreUObject_structs.hpp"
-#include "ProceduralValues_structs.hpp"
 #include "Engine_structs.hpp"
+#include "ProceduralValues_structs.hpp"
 
 
 SDK_NAMESPACE_START

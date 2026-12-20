@@ -11,13 +11,14 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
+#include "CoreUObject_structs.hpp"
 #include "BP_Item_classes.hpp"
 
 
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass /BP_item_VestLight.BP_Item_VestLight_C
-// 0x0068 (0x02C8 - 0x0260)
+// 0x00C0 (0x0320 - 0x0260)
 class ABP_Item_VestLight_C final : public ABP_Item_C
 {
 public:
@@ -39,11 +40,14 @@ public:
 	uint8                                         Pad_2B4[0x4];                                      // 0x02B4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
 	struct FTimerHandle                           TimerToTurnLightOn;                                // 0x02B8(0x0008)(Edit, BlueprintVisible, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash)
 	float                                         CurrentRepIntensity;                               // 0x02C0(0x0004)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, RepNotify, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_2C4[0x4];                                      // 0x02C4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class ABPCharacter_Demo_C*                    BPCharacter_Demo;                                  // 0x02C8(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnTemplate, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	TMap<class UCostume*, struct FTransform>      VestLightTransformPerCostume;                      // 0x02D0(0x0050)(Edit, BlueprintVisible, DisableEditOnInstance)
 
 public:
 	void ExecuteUbergraph_BP_Item_VestLight(int32 EntryPoint);
-	void AttachVestLightToPlayerCLIENT();
-	void AttachVestLightToPlayerSRV();
+	void ReceiveTick(float DeltaSeconds);
+	void OnVestLightAttachedCLIENT();
 	void ResetStartPointingAtEntity();
 	void TurnLightOn();
 	void StartFlickering();
@@ -51,11 +55,10 @@ public:
 	void StartPointingAtEntity();
 	void TurnLightOff();
 	void Flicker();
-	void SetLightLookAt();
-	void OnRep_IsVestLightOn();
-	void OnRep_CurrentRepIntensity();
 	void UseItem();
 	void ReceiveBeginPlay();
+	void OnRep_IsVestLightOn();
+	void OnRep_CurrentRepIntensity();
 
 public:
 	static class UClass* StaticClass()

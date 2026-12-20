@@ -184,6 +184,14 @@ public:
 	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 
+// ScriptStruct /AdvancedSteamSessions.BPSteamWorkshopID
+// 0x0008 (0x0008 - 0x0000)
+struct alignas(0x08) FBPSteamWorkshopID final
+{
+public:
+	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
 // ScriptStruct /AdvancedSteamSessions.BPSteamWorkshopItemDetails
 // 0x0060 (0x0060 - 0x0000)
 struct FBPSteamWorkshopItemDetails final
@@ -220,14 +228,6 @@ public:
 	int32                                         numInGame;                                         // 0x004C(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	int32                                         numChatting;                                       // 0x0050(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	uint8                                         Pad_54[0x4];                                       // 0x0054(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// ScriptStruct /AdvancedSteamSessions.BPSteamWorkshopID
-// 0x0008 (0x0008 - 0x0000)
-struct alignas(0x08) FBPSteamWorkshopID final
-{
-public:
-	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 
 SDK_NAMESPACE_END

@@ -175,7 +175,7 @@ public:
 	uint8                                         Pad_8E0[0x20];                                     // 0x08E0(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void ApplyKinematicField(float Radius, const struct FVector& Position);
+	void ApplyKinematicField(float Radius, const struct FVector& position);
 	void ApplyPhysicsField(bool Enabled, EGeometryCollectionPhysicsTypeEnum Target, class UFieldSystemMetaData* MetaData, class UFieldNodeBase* Field);
 	void NetAbandonCluster(int32 TransformIndex);
 	void OnRep_RepData(const struct FGeometryCollectionRepData& OldData);

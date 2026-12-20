@@ -12,11 +12,11 @@
 
 #include "E_Difficulty_structs.hpp"
 #include "Engine_structs.hpp"
-#include "E_GameMode_structs.hpp"
-#include "SlateCore_structs.hpp"
+#include "Backrooms_structs.hpp"
 #include "UMG_structs.hpp"
 #include "UMG_classes.hpp"
-#include "Backrooms_structs.hpp"
+#include "E_GameMode_structs.hpp"
+#include "SlateCore_structs.hpp"
 #include "AdvancedSessions_structs.hpp"
 
 
@@ -111,7 +111,7 @@ public:
 	void UpdateSelectedLevel(const struct FST_UI_Mission& MissionData);
 	void BndEvt__UI_Menu_Lobby_UI_Menu_Lobby_Button_C_0_K2Node_ComponentBoundEvent_6_OnClick__DelegateSignature();
 	void SetupMode();
-	void BackToMainMenu();
+	void CloseLobby();
 	void GatherPlayerFocusArray();
 	void Tick(const struct FGeometry& MyGeometry, float InDeltaTime);
 	void InitialFocus();
@@ -134,8 +134,8 @@ public:
 	void Construct();
 	void ToggleEnabled(bool IsEnabled);
 	void ToggleHover(bool IsHovered_0);
-	void OnSuccess_D1CC000D4466CEB0658C09A04E4AFDF3();
-	void OnFailure_D1CC000D4466CEB0658C09A04E4AFDF3();
+	void OnSuccess_FB0C4587422ADF5BF8098BA74A92241B();
+	void OnFailure_FB0C4587422ADF5BF8098BA74A92241B();
 	bool AllPlayersAreReady();
 	void UpdateReadyButton(const class FText& Text, bool WarningState_, bool HideButton_, bool LockButton_);
 	void InitializeReadyButton();
@@ -164,6 +164,7 @@ public:
 	void HideInviteOnSwitch();
 	void ResetNewGameIndexAvoidInput();
 	void GetLobbyGS(class ALobby_GS_C** LobbyGS_0);
+	void IsCurrentMissionValid(bool* IsValid);
 
 public:
 	static class UClass* StaticClass()

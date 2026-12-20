@@ -2327,4 +2327,46 @@ void UBPFL_SaveSystem_C::SetB25Checkpoint(int32 Checkpoint, class UObject* __Wor
 }
 
 
+// Function BPFL_SaveSystem.BPFL_SaveSystem_C.SetAfterPartyBodyCollected
+// (Static, Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   BodyPosition                                           (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// class UObject*                          __WorldContext                                         (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void UBPFL_SaveSystem_C::SetAfterPartyBodyCollected(int32 BodyPosition, class UObject* __WorldContext)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("BPFL_SaveSystem_C", "SetAfterPartyBodyCollected");
+
+	Params::BPFL_SaveSystem_C_SetAfterPartyBodyCollected Parms{};
+
+	Parms.BodyPosition = BodyPosition;
+	Parms.__WorldContext = __WorldContext;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPFL_SaveSystem.BPFL_SaveSystem_C.SetFoundKeyCardAfterparty
+// (Static, Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class UObject*                          __WorldContext                                         (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void UBPFL_SaveSystem_C::SetFoundKeyCardAfterparty(class UObject* __WorldContext)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("BPFL_SaveSystem_C", "SetFoundKeyCardAfterparty");
+
+	Params::BPFL_SaveSystem_C_SetFoundKeyCardAfterparty Parms{};
+
+	Parms.__WorldContext = __WorldContext;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+}
+
+
 SDK_NAMESPACE_END

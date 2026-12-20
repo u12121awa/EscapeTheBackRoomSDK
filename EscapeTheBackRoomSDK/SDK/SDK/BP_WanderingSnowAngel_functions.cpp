@@ -36,15 +36,97 @@ void ABP_WanderingSnowAngel_C::ExecuteUbergraph_BP_WanderingSnowAngel(int32 Entr
 }
 
 
-// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.OnFlashlightRemoved
-// (BlueprintCallable, BlueprintEvent)
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.MC_TurnOffAmbientSound
+// (Net, NetReliable, NetMulticast, BlueprintCallable, BlueprintEvent)
 
-void ABP_WanderingSnowAngel_C::OnFlashlightRemoved()
+void ABP_WanderingSnowAngel_C::MC_TurnOffAmbientSound()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "OnFlashlightRemoved");
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "MC_TurnOffAmbientSound");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.MC_TurnOnAmbientSound
+// (Net, NetReliable, NetMulticast, BlueprintCallable, BlueprintEvent)
+
+void ABP_WanderingSnowAngel_C::MC_TurnOnAmbientSound()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "MC_TurnOnAmbientSound");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.PlayKillSFX
+// (Net, NetReliable, NetMulticast, BlueprintCallable, BlueprintEvent)
+
+void ABP_WanderingSnowAngel_C::PlayKillSFX()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "PlayKillSFX");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.PlayAnimation
+// (Net, NetReliable, NetMulticast, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class ABPCharacter_Demo_C*              Player                                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_WanderingSnowAngel_C::PlayAnimation(class ABPCharacter_Demo_C* Player)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "PlayAnimation");
+
+	Params::BP_WanderingSnowAngel_C_PlayAnimation Parms{};
+
+	Parms.Player = Player;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.SwitchPlayerToKillMaterials
+// (Net, NetReliable, NetMulticast, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class ABPCharacter_Demo_C*              PlayerToKill_0                                         (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_WanderingSnowAngel_C::SwitchPlayerToKillMaterials(class ABPCharacter_Demo_C* PlayerToKill_0)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "SwitchPlayerToKillMaterials");
+
+	Params::BP_WanderingSnowAngel_C_SwitchPlayerToKillMaterials Parms{};
+
+	Parms.PlayerToKill_0 = PlayerToKill_0;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.Levitate
+// (BlueprintCallable, BlueprintEvent)
+
+void ABP_WanderingSnowAngel_C::Levitate()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "Levitate");
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -91,6 +173,104 @@ void ABP_WanderingSnowAngel_C::BndEvt__BP_WanderingSnowAngel_KillVolume_K2Node_C
 	Parms.SweepResult = std::move(SweepResult);
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.MC_EndFlicker
+// (Net, NetReliable, NetMulticast, BlueprintCallable, BlueprintEvent)
+
+void ABP_WanderingSnowAngel_C::MC_EndFlicker()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "MC_EndFlicker");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.MC_BeginFlicker
+// (Net, NetReliable, NetMulticast, BlueprintCallable, BlueprintEvent)
+
+void ABP_WanderingSnowAngel_C::MC_BeginFlicker()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "MC_BeginFlicker");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.PulsateEntityOpacity
+// (BlueprintCallable, BlueprintEvent)
+
+void ABP_WanderingSnowAngel_C::PulsateEntityOpacity()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "PulsateEntityOpacity");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.SnowballRevealEntity
+// (BlueprintCallable, BlueprintEvent)
+
+void ABP_WanderingSnowAngel_C::SnowballRevealEntity()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "SnowballRevealEntity");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.SnowBallStunEntity
+// (BlueprintCallable, BlueprintEvent)
+
+void ABP_WanderingSnowAngel_C::SnowBallStunEntity()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "SnowBallStunEntity");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.OnSnowballHitEntity
+// (BlueprintCallable, BlueprintEvent)
+
+void ABP_WanderingSnowAngel_C::OnSnowballHitEntity()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "OnSnowballHitEntity");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.OnFlashlightRemoved
+// (BlueprintCallable, BlueprintEvent)
+
+void ABP_WanderingSnowAngel_C::OnFlashlightRemoved()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "OnFlashlightRemoved");
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 
@@ -176,42 +356,6 @@ void ABP_WanderingSnowAngel_C::ReceiveBeginPlay()
 }
 
 
-// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.OnRequestFailed_73EBAB574AE052749E6862AEE1B8C448
-// (BlueprintCallable, BlueprintEvent)
-
-void ABP_WanderingSnowAngel_C::OnRequestFailed_73EBAB574AE052749E6862AEE1B8C448()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "OnRequestFailed_73EBAB574AE052749E6862AEE1B8C448");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.OnMoveFinished_73EBAB574AE052749E6862AEE1B8C448
-// (BlueprintCallable, BlueprintEvent)
-// Parameters:
-// EPathFollowingResult                    Result                                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-// class AAIController*                    AIController                                           (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void ABP_WanderingSnowAngel_C::OnMoveFinished_73EBAB574AE052749E6862AEE1B8C448(EPathFollowingResult Result, class AAIController* AIController)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "OnMoveFinished_73EBAB574AE052749E6862AEE1B8C448");
-
-	Params::BP_WanderingSnowAngel_C_OnMoveFinished_73EBAB574AE052749E6862AEE1B8C448 Parms{};
-
-	Parms.Result = Result;
-	Parms.AIController = AIController;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
 // Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.OnRequestFailed_B79E2B054E1366FACEEAB28B2DEE636B
 // (BlueprintCallable, BlueprintEvent)
 
@@ -281,6 +425,87 @@ void ABP_WanderingSnowAngel_C::OnMoveFinished_B79E2B054E1366FACEEAB28BA7B26E7E(E
 	Parms.AIController = AIController;
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.SetAllMaterialsOpacity
+// (Public, BlueprintCallable, BlueprintEvent)
+
+void ABP_WanderingSnowAngel_C::SetAllMaterialsOpacity()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "SetAllMaterialsOpacity");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.LookAtPlayer
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class ABPCharacter_Demo_C*              PlayerToLookAt                                         (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_WanderingSnowAngel_C::LookAtPlayer(class ABPCharacter_Demo_C* PlayerToLookAt)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "LookAtPlayer");
+
+	Params::BP_WanderingSnowAngel_C_LookAtPlayer Parms{};
+
+	Parms.PlayerToLookAt = PlayerToLookAt;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.TeleportBehindPlayer
+// (Public, HasDefaults, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// float                                   Distance                                               (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_WanderingSnowAngel_C::TeleportBehindPlayer(float Distance)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "TeleportBehindPlayer");
+
+	Params::BP_WanderingSnowAngel_C_TeleportBehindPlayer Parms{};
+
+	Parms.Distance = Distance;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_WanderingSnowAngel.BP_WanderingSnowAngel_C.GetPointBehindPlayer
+// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// float                                   Distance                                               (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// struct FVector*                         ProjectedLocation                                      (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor)
+
+bool ABP_WanderingSnowAngel_C::GetPointBehindPlayer(float Distance, struct FVector* ProjectedLocation)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_WanderingSnowAngel_C", "GetPointBehindPlayer");
+
+	Params::BP_WanderingSnowAngel_C_GetPointBehindPlayer Parms{};
+
+	Parms.Distance = Distance;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (ProjectedLocation != nullptr)
+		*ProjectedLocation = std::move(Parms.ProjectedLocation);
+
+	return Parms.ReturnValue;
 }
 
 

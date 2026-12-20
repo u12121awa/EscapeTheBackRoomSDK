@@ -19,7 +19,7 @@ enum class E_Ceiling_6x6_broken::E_Ceiling_6x6_broken : uint8
 {
 	NewEnumerator19                          = 0,
 	NewEnumerator25                          = 1,
-	E_Ceiling_6x6_MAX                        = 2,
+	E_Ceiling_6x6_1_MAX                      = 2,
 };
 
 SDK_NAMESPACE_END

@@ -110,4 +110,32 @@ void AGM_MainMenu_C::ReceiveBeginPlay()
 }
 
 
+// Function GM_MainMenu.GM_MainMenu_C.RefreshSaveFieldsForLevels
+// (Public, HasDefaults, BlueprintCallable, BlueprintEvent)
+
+void AGM_MainMenu_C::RefreshSaveFieldsForLevels()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GM_MainMenu_C", "RefreshSaveFieldsForLevels");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function GM_MainMenu.GM_MainMenu_C.UpdateHasHubDLCAccess
+// (Public, HasDefaults, BlueprintCallable, BlueprintEvent)
+
+void AGM_MainMenu_C::UpdateHasHubDLCAccess()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GM_MainMenu_C", "UpdateHasHubDLCAccess");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 SDK_NAMESPACE_END

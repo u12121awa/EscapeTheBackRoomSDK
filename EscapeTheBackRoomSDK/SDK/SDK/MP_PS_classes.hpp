@@ -11,9 +11,9 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
-#include "AdvancedSessions_structs.hpp"
-#include "E_HeadsetType_structs.hpp"
 #include "Team_structs.hpp"
+#include "E_HeadsetType_structs.hpp"
+#include "AdvancedSessions_structs.hpp"
 #include "S_PlayerConnectionInfo_structs.hpp"
 #include "S_UserProfile_structs.hpp"
 #include "Backrooms_structs.hpp"
@@ -23,7 +23,7 @@
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass /MP_PS.MP_PS_C
-// 0x0070 (0x03C8 - 0x0358)
+// 0x0090 (0x03E8 - 0x0358)
 class AMP_PS_C final : public AFancyPlayerState
 {
 public:
@@ -36,13 +36,15 @@ public:
 	struct FS_UserProfile                         UserInfo;                                          // 0x0378(0x0018)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, RepNotify, ContainsInstancedReference, HasGetValueTypeHash)
 	bool                                          HasFlashlight;                                     // 0x0390(0x0001)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
 	uint8                                         Pad_391[0x7];                                      // 0x0391(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<class FName>                           Items_Rep;                                         // 0x0398(0x0010)(Edit, BlueprintVisible, Net, DisableEditOnInstance)
-	float                                         LastSave;                                          // 0x03A8(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	E_HeadsetType                                 HeadsetType;                                       // 0x03AC(0x0001)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	uint8                                         Pad_3AD[0x3];                                      // 0x03AD(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         Level;                                             // 0x03B0(0x0004)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, RepNotify, NoDestructor, HasGetValueTypeHash)
-	uint8                                         Pad_3B4[0x4];                                      // 0x03B4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TMulticastInlineDelegate<void(int32 NewLevel)> OnLevelUpdated;                                   // 0x03B8(0x0010)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable)
+	TArray<class FName>                           Items_Rep;                                         // 0x0398(0x0010)(Edit, BlueprintVisible, Net, DisableEditOnInstance, RepNotify)
+	TArray<class FName>                           PreviousInventoryItems;                            // 0x03A8(0x0010)(Edit, BlueprintVisible, DisableEditOnInstance)
+	float                                         LastSave;                                          // 0x03B8(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	E_HeadsetType                                 HeadsetType;                                       // 0x03BC(0x0001)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_3BD[0x3];                                      // 0x03BD(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         Level;                                             // 0x03C0(0x0004)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, RepNotify, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_3C4[0x4];                                      // 0x03C4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TMulticastInlineDelegate<void(int32 NewLevel)> OnLevelUpdated;                                   // 0x03C8(0x0010)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable)
+	TMulticastInlineDelegate<void()>              OnInventoryItemsUpdated;                           // 0x03D8(0x0010)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable)
 
 public:
 	void ExecuteUbergraph_MP_PS(int32 EntryPoint);
@@ -72,6 +74,9 @@ public:
 	void SavePlayer(bool ForceSave);
 	void LoadPlayer();
 	void OnRep_Level();
+	void OnRep_Items_Rep();
+	void HasVestLightItem(TArray<class FName>& Items, bool* HasVestLight);
+	void ResetCurrentEquipSlotWithVestLight(class ABPCharacter_Demo_C* PlayerCharacter);
 
 public:
 	static class UClass* StaticClass()

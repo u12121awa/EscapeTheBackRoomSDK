@@ -10,11 +10,11 @@
 
 #include "Basic.hpp"
 
-#include "CoreUObject_structs.hpp"
-#include "Engine_structs.hpp"
 #include "Backrooms_structs.hpp"
 #include "Backrooms_classes.hpp"
+#include "Engine_structs.hpp"
 #include "E_HeadsetType_structs.hpp"
+#include "CoreUObject_structs.hpp"
 #include "AdvancedSessions_structs.hpp"
 
 
@@ -47,6 +47,8 @@ public:
 
 public:
 	void ExecuteUbergraph_MP_GameMode(int32 EntryPoint);
+	void ReceiveEndPlay(EEndPlayReason EndPlayReason);
+	void LeaveMatch();
 	void DisconnectAllPlayers();
 	void UnlockHUBForAllPlayers();
 	void CheckNetworkDisconnect();
@@ -62,14 +64,16 @@ public:
 	void K2_OnRestartPlayer(class AController* NewPlayer);
 	void OnPlayerSpawn(class ABPCharacter_Demo_C* Player);
 	void OnPlayerDestroyed(bool HasBeenKilled);
-	void LoadLevel(class FName Map, bool IsFromHub, const bool IsExit_0);
+	void LoadLevel(class FName Map, bool IsFromHub, const bool IsExit_0, const class FString& Options);
 	void UpdateAllScoreboards();
 	void ReceiveBeginPlay();
+	void OnSuccess_F3D8208D4B1DEC80A20E8497C9D2F0FD();
+	void OnFailure_F3D8208D4B1DEC80A20E8497C9D2F0FD();
 	void OnSuccess_04D54AD34C4B45BD0B6D9DB54C537A29();
 	void OnFailure_04D54AD34C4B45BD0B6D9DB54C537A29();
-	void AddToZone(class FName Level, bool IsFromHub, bool IsAnExit, bool* DidFinish);
+	void AddToZone(class FName Level, bool IsFromHub, bool IsAnExit, const class FString& Options, bool* DidFinish);
 	void RemoveFromZone();
-	void CheckZone(class FName Level, bool IsFromHub, bool IsAnExit, bool* DidFinish);
+	void CheckZone(class FName Level, bool IsFromHub, bool IsAnExit, const class FString& Options, bool* DidFinish);
 	void IsSingleplayer(bool* Singleplayer);
 	void KickPlayer(class APlayerState* PlayerState);
 	void CheckAchievements();
@@ -90,6 +94,7 @@ public:
 	void UpdateActivityCompletion(EActivityCompletionStatus Status);
 	void StartActivityForPlayer(class AMP_PlayerController_C* PlayerController);
 	void EndActivityForPlayer(class AMP_PlayerController_C* PlayerController, const class FString& ActivityName, EActivityCompletionStatus Status);
+	void OnDLCStateChanged();
 
 public:
 	static class UClass* StaticClass()

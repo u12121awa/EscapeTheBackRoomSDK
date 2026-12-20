@@ -28,10 +28,10 @@ public:
 	class UTimelineComponent*                     Flicker;                                           // 0x0248(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
 public:
-	void ExecuteUbergraph_BP_MenuFlickering(int32 EntryPoint);
-	void ReceiveBeginPlay();
-	void Flicker__UpdateFunc();
 	void Flicker__FinishedFunc();
+	void Flicker__UpdateFunc();
+	void ReceiveBeginPlay();
+	void ExecuteUbergraph_BP_MenuFlickering(int32 EntryPoint);
 
 public:
 	static class UClass* StaticClass()

@@ -42,4 +42,54 @@ void UBPFL_UIUtilities_C::CheckVisibilityRecursive(class UWidget* Widget, class 
 }
 
 
+// Function BPFL_UIUtilities.BPFL_UIUtilities_C.IsLevelTagOwnedByLobby
+// (Static, Public, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// const struct FGameplayTag&              RequiredDLC                                            (BlueprintVisible, BlueprintReadOnly, Parm, NoDestructor, HasGetValueTypeHash)
+// class UObject*                          __WorldContext                                         (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// bool*                                   IsOwned                                                (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UBPFL_UIUtilities_C::IsLevelTagOwnedByLobby(const struct FGameplayTag& RequiredDLC, class UObject* __WorldContext, bool* IsOwned)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("BPFL_UIUtilities_C", "IsLevelTagOwnedByLobby");
+
+	Params::BPFL_UIUtilities_C_IsLevelTagOwnedByLobby Parms{};
+
+	Parms.RequiredDLC = std::move(RequiredDLC);
+	Parms.__WorldContext = __WorldContext;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	if (IsOwned != nullptr)
+		*IsOwned = Parms.IsOwned;
+}
+
+
+// Function BPFL_UIUtilities.BPFL_UIUtilities_C.GetPlatformDLCName
+// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// class UObject*                          __WorldContext                                         (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// class FText*                            DLCName                                                (Parm, OutParm)
+
+void UBPFL_UIUtilities_C::GetPlatformDLCName(class UObject* __WorldContext, class FText* DLCName)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPFL_UIUtilities_C", "GetPlatformDLCName");
+
+	Params::BPFL_UIUtilities_C_GetPlatformDLCName Parms{};
+
+	Parms.__WorldContext = __WorldContext;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (DLCName != nullptr)
+		*DLCName = std::move(Parms.DLCName);
+}
+
+
 SDK_NAMESPACE_END

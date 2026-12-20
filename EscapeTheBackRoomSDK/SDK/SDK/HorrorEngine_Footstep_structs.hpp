@@ -14,7 +14,7 @@
 SDK_NAMESPACE_START
 
 // UserDefinedStruct /HorrorEngine_Footstep.HorrorEngine_Footstep
-// 0x00A0 (0x00A0 - 0x0000)
+// 0x00B0 (0x00B0 - 0x0000)
 struct FHorrorEngine_Footstep final
 {
 public:
@@ -28,16 +28,18 @@ public:
 	class USoundBase*                             Water_37_B06FBDBB448E67AEF3FECDA5CA6D9453;         // 0x0038(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	class USoundBase*                             Pool_46_9E9CC55B4EABB94EFD8E92BE1337089F;          // 0x0040(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	class USoundBase*                             Wood_56_89FC1AE84E44EAB817860E8C9B8D28DF;          // 0x0048(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	class USoundBase*                             DefaultJump_24_53767A594F254CCA0A19F39349E47AE2;   // 0x0050(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	class USoundBase*                             CarpetJump_25_0B851FF84FDF6EF0299B518EFB91C6FB;    // 0x0058(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	class USoundBase*                             DirtJump_26_4A65275F452CAA9F2AD8FEB1A9F05F54;      // 0x0060(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	class USoundBase*                             GrassJump_27_8CEF696A467AAA9B640F06A587148008;     // 0x0068(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	class USoundBase*                             MetalJump_28_6FCBF39340AC825002E0CDA691174E11;     // 0x0070(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	class USoundBase*                             RockJump_33_DE3D75F04E59E209137BACBA489617AA;      // 0x0078(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	class USoundBase*                             TileJump_34_3190DA5E4652277987C8B1A9D07D8B82;      // 0x0080(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	class USoundBase*                             WaterJump_41_5C865EAF41C078701291F59FAA91BCC1;     // 0x0088(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	class USoundBase*                             PoolJump_48_ACE1D73C46978045A4DB3E958D139FD2;      // 0x0090(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	class USoundBase*                             WoodJump_57_0B49DDCD4CC5856B17D524BF9E28121B;      // 0x0098(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class USoundBase*                             Snow_62_C7215F0A4463EE4F5CE27CA011DE5301;          // 0x0050(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class USoundBase*                             DefaultJump_24_53767A594F254CCA0A19F39349E47AE2;   // 0x0058(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class USoundBase*                             CarpetJump_25_0B851FF84FDF6EF0299B518EFB91C6FB;    // 0x0060(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class USoundBase*                             DirtJump_26_4A65275F452CAA9F2AD8FEB1A9F05F54;      // 0x0068(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class USoundBase*                             GrassJump_27_8CEF696A467AAA9B640F06A587148008;     // 0x0070(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class USoundBase*                             MetalJump_28_6FCBF39340AC825002E0CDA691174E11;     // 0x0078(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class USoundBase*                             RockJump_33_DE3D75F04E59E209137BACBA489617AA;      // 0x0080(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class USoundBase*                             TileJump_34_3190DA5E4652277987C8B1A9D07D8B82;      // 0x0088(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class USoundBase*                             WaterJump_41_5C865EAF41C078701291F59FAA91BCC1;     // 0x0090(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class USoundBase*                             PoolJump_48_ACE1D73C46978045A4DB3E958D139FD2;      // 0x0098(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class USoundBase*                             WoodJump_57_0B49DDCD4CC5856B17D524BF9E28121B;      // 0x00A0(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class USoundBase*                             SnowJump_64_285748794568DD354B55AA8545DF2560;      // 0x00A8(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 };
 
 SDK_NAMESPACE_END

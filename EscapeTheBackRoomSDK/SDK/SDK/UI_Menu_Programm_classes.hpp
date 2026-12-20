@@ -11,15 +11,15 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
+#include "UMG_classes.hpp"
 #include "ST_UI_Mission_structs.hpp"
 #include "SlateCore_structs.hpp"
-#include "UMG_classes.hpp"
 
 
 SDK_NAMESPACE_START
 
 // WidgetBlueprintGeneratedClass /UI_Menu_Programm.UI_Menu_Programm_C
-// 0x00C8 (0x0338 - 0x0270)
+// 0x00D0 (0x0340 - 0x0270)
 class UUI_Menu_Programm_C final : public UUserWidget
 {
 public:
@@ -33,7 +33,7 @@ public:
 	class UImage*                                 Img_Display_Icon;                                  // 0x02A8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, RepSkip, NoDestructor, PersistentInstance, HasGetValueTypeHash)
 	class UImage*                                 Img_VariatorsBG01;                                 // 0x02B0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, RepSkip, NoDestructor, PersistentInstance, HasGetValueTypeHash)
 	class UScrollBox*                             SC_MissionList;                                    // 0x02B8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, RepSkip, NoDestructor, PersistentInstance, HasGetValueTypeHash)
-	class UUI_Menu_Button_C*                      SelectButton;                                      // 0x02C0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, RepSkip, NoDestructor, PersistentInstance, HasGetValueTypeHash)
+	class UUI_Menu_Button_C*                      SelectMissionButton;                               // 0x02C0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, RepSkip, NoDestructor, PersistentInstance, HasGetValueTypeHash)
 	class UTextBlock*                             Txt_Description;                                   // 0x02C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, RepSkip, NoDestructor, PersistentInstance, HasGetValueTypeHash)
 	class UTextBlock*                             Txt_Variators;                                     // 0x02D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, RepSkip, NoDestructor, PersistentInstance, HasGetValueTypeHash)
 	class UTextBlock*                             Txt_WindowName;                                    // 0x02D8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, RepSkip, NoDestructor, PersistentInstance, HasGetValueTypeHash)
@@ -45,28 +45,40 @@ public:
 	class UVerticalBox*                           VB_MissionList;                                    // 0x0308(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, RepSkip, NoDestructor, PersistentInstance, HasGetValueTypeHash)
 	TArray<class UUI_Menu_Programm_Mission_C*>    UI_Missions;                                       // 0x0310(0x0010)(Edit, BlueprintVisible, DisableEditOnInstance, ContainsInstancedReference)
 	TArray<struct FST_UI_Mission>                 Missions;                                          // 0x0320(0x0010)(Edit, BlueprintVisible, DisableEditOnInstance)
-	int32                                         CurrentMissionIndex;                               // 0x0330(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	int32                                         CurrentSelectedIndex;                              // 0x0330(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	int32                                         CurrentAssignedIndex;                              // 0x0334(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	bool                                          IsDisplayingStoreModal;                            // 0x0338(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
 
 public:
 	void ExecuteUbergraph_UI_Menu_Programm(int32 EntryPoint);
+	void Destruct();
+	void OnMissionAssigned();
 	void Tick(const struct FGeometry& MyGeometry, float InDeltaTime);
 	void ToggleFocus(bool IsFocused);
-	void SelectMission();
 	void CloseMenu();
 	void BndEvt__UI_Menu_Programm_UI_Menu_Button_1_K2Node_ComponentBoundEvent_1_OnClick__DelegateSignature();
 	void Init(const class FText& Assignment);
 	void PreConstruct(bool IsDesignTime);
 	void BndEvt__UI_Menu_Programm_UI_Menu_Button_K2Node_ComponentBoundEvent_0_OnClick__DelegateSignature();
-	void UpdateMissionList();
+	void InitMissionList();
 	void UpdateDescription(const struct FST_UI_Mission& Mission);
-	void Select(const int32 Index_0, const struct FST_UI_Mission& Mission);
 	void Construct();
 	void ToggleEnabled(bool IsEnabled);
 	void ToggleHover(bool IsHovered_0);
 	struct FEventReply OnKeyDown(const struct FGeometry& MyGeometry, const struct FKeyEvent& InKeyEvent);
-	class UWidget* CustomNavigation(EUINavigation Navigation_0);
+	void CustomNavigation(EUINavigation Navigation_0);
 	struct FEventReply OnPreviewKeyDown(const struct FGeometry& MyGeometry, const struct FKeyEvent& InKeyEvent);
-	class FText Get_Txt_Description_Text_0();
+	void SelectMission(int32 Index_0);
+	void SetIsSelected(int32 Index_0, bool NewIsSelected);
+	void HandleAssignAttempt();
+	void AssignMission(int32 Index_0);
+	void SetIsAssigned(int32 Index_0, bool NewIsAssigned);
+	void GetCurrentSelectedWidget(class UUI_Menu_Programm_Mission_C** SelectedWidget);
+	void GetCurrentAssignedWidget(class UUI_Menu_Programm_Mission_C** SelectedWidget);
+	void GetInitialAssignedMissionIndex(int32* MissionIndex);
+	void GetInitialSelectedMissionIndex(int32* MissionIndex);
+	void OnStoreModalCompleted(bool StoreInvoked);
+	void RefreshLevelOwnership();
 
 public:
 	static class UClass* StaticClass()

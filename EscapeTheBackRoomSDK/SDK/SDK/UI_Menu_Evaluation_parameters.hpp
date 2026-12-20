@@ -10,11 +10,11 @@
 
 #include "Basic.hpp"
 
-#include "Engine_structs.hpp"
-#include "ST_UI_Mission_structs.hpp"
-#include "SlateCore_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "Backrooms_structs.hpp"
+#include "ST_UI_Mission_structs.hpp"
+#include "SlateCore_structs.hpp"
+#include "Engine_structs.hpp"
 
 
 SDK_NAMESPACE_START
@@ -203,35 +203,35 @@ public:
 };
 
 // Function /UI_Menu_Evaluation/UI_Menu_Evaluation_C.SetMissionData
-// 0x0108 (0x0108 - 0x0000)
+// 0x0118 (0x0118 - 0x0000)
 struct UI_Menu_Evaluation_C_SetMissionData final
 {
 public:
 	struct FMissionStructure                      MissionData_0;                                     // 0x0000(0x0060)(BlueprintVisible, BlueprintReadOnly, Parm)
 	class FName                                   CallFunc_Conv_StringToName_ReturnValue;            // 0x0060(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FST_UI_Mission                         CallFunc_GetDataTableRowFromName_OutRow;           // 0x0068(0x0098)(HasGetValueTypeHash)
-	bool                                          CallFunc_GetDataTableRowFromName_ReturnValue;      // 0x0100(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor)
+	struct FST_UI_Mission                         CallFunc_GetDataTableRowFromName_OutRow;           // 0x0068(0x00A8)(HasGetValueTypeHash)
+	bool                                          CallFunc_GetDataTableRowFromName_ReturnValue;      // 0x0110(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor)
 };
 
 // Function /UI_Menu_Evaluation/UI_Menu_Evaluation_C.Get Text Color
-// 0x01F8 (0x01F8 - 0x0000)
+// 0x0208 (0x0208 - 0x0000)
 struct UI_Menu_Evaluation_C_Get_Text_Color final
 {
 public:
-	struct FST_UI_Mission                         Mission;                                           // 0x0000(0x0098)(BlueprintVisible, BlueprintReadOnly, Parm, HasGetValueTypeHash)
-	struct FSlateColor                            SlateColor;                                        // 0x0098(0x0028)(Parm, OutParm)
-	struct FLinearColor                           SlateColor_SpecifiedColor;                         // 0x00C0(0x0010)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	ESlateColorStylingMode                        SlateColor_ColorUseRule;                           // 0x00D0(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	uint8                                         Pad_D1[0x7];                                       // 0x00D1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FSlateColor                            K2Node_MakeStruct_SlateColor;                      // 0x00D8(0x0028)()
-	bool                                          K2Node_SwitchInteger_CmpSuccess;                   // 0x0100(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor)
-	uint8                                         Pad_101[0x7];                                      // 0x0101(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FSlateColor                            K2Node_MakeStruct_SlateColor_1;                    // 0x0108(0x0028)()
-	struct FSlateColor                            K2Node_MakeStruct_SlateColor_2;                    // 0x0130(0x0028)()
-	struct FSlateColor                            K2Node_MakeStruct_SlateColor_3;                    // 0x0158(0x0028)()
-	struct FSlateColor                            K2Node_MakeStruct_SlateColor_4;                    // 0x0180(0x0028)()
-	struct FSlateColor                            K2Node_MakeStruct_SlateColor_5;                    // 0x01A8(0x0028)()
-	struct FSlateColor                            K2Node_MakeStruct_SlateColor_6;                    // 0x01D0(0x0028)()
+	struct FST_UI_Mission                         Mission;                                           // 0x0000(0x00A8)(BlueprintVisible, BlueprintReadOnly, Parm, HasGetValueTypeHash)
+	struct FSlateColor                            SlateColor;                                        // 0x00A8(0x0028)(Parm, OutParm)
+	struct FLinearColor                           SlateColor_SpecifiedColor;                         // 0x00D0(0x0010)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	ESlateColorStylingMode                        SlateColor_ColorUseRule;                           // 0x00E0(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_E1[0x7];                                       // 0x00E1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FSlateColor                            K2Node_MakeStruct_SlateColor;                      // 0x00E8(0x0028)()
+	bool                                          K2Node_SwitchInteger_CmpSuccess;                   // 0x0110(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor)
+	uint8                                         Pad_111[0x7];                                      // 0x0111(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FSlateColor                            K2Node_MakeStruct_SlateColor_1;                    // 0x0118(0x0028)()
+	struct FSlateColor                            K2Node_MakeStruct_SlateColor_2;                    // 0x0140(0x0028)()
+	struct FSlateColor                            K2Node_MakeStruct_SlateColor_3;                    // 0x0168(0x0028)()
+	struct FSlateColor                            K2Node_MakeStruct_SlateColor_4;                    // 0x0190(0x0028)()
+	struct FSlateColor                            K2Node_MakeStruct_SlateColor_5;                    // 0x01B8(0x0028)()
+	struct FSlateColor                            K2Node_MakeStruct_SlateColor_6;                    // 0x01E0(0x0028)()
 };
 
 // Function /UI_Menu_Evaluation/UI_Menu_Evaluation_C.AddStat

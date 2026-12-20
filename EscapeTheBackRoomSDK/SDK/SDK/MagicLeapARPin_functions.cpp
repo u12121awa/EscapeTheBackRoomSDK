@@ -507,12 +507,12 @@ EMagicLeapPassableWorldError UMagicLeapARPinFunctionLibrary::DestroyTracker()
 // (Final, Native, Static, Public, HasOutParams, HasDefaults, BlueprintCallable)
 // Parameters:
 // const struct FGuid&                     PinId                                                  (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FVector*                         Position                                               (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FVector*                         position                                               (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 // struct FRotator*                        Orientation                                            (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
 // bool*                                   PinFoundInEnvironment                                  (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 // bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-bool UMagicLeapARPinFunctionLibrary::GetARPinPositionAndOrientation(const struct FGuid& PinId, struct FVector* Position, struct FRotator* Orientation, bool* PinFoundInEnvironment)
+bool UMagicLeapARPinFunctionLibrary::GetARPinPositionAndOrientation(const struct FGuid& PinId, struct FVector* position, struct FRotator* Orientation, bool* PinFoundInEnvironment)
 {
 	static class UFunction* Func = nullptr;
 
@@ -530,8 +530,8 @@ bool UMagicLeapARPinFunctionLibrary::GetARPinPositionAndOrientation(const struct
 
 	Func->FunctionFlags = Flgs;
 
-	if (Position != nullptr)
-		*Position = std::move(Parms.Position);
+	if (position != nullptr)
+		*position = std::move(Parms.position);
 
 	if (Orientation != nullptr)
 		*Orientation = std::move(Parms.Orientation);
@@ -547,12 +547,12 @@ bool UMagicLeapARPinFunctionLibrary::GetARPinPositionAndOrientation(const struct
 // (Final, Native, Static, Public, HasOutParams, HasDefaults, BlueprintCallable)
 // Parameters:
 // const struct FGuid&                     PinId                                                  (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FVector*                         Position                                               (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FVector*                         position                                               (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 // struct FRotator*                        Orientation                                            (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
 // bool*                                   PinFoundInEnvironment                                  (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 // bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-bool UMagicLeapARPinFunctionLibrary::GetARPinPositionAndOrientation_TrackingSpace(const struct FGuid& PinId, struct FVector* Position, struct FRotator* Orientation, bool* PinFoundInEnvironment)
+bool UMagicLeapARPinFunctionLibrary::GetARPinPositionAndOrientation_TrackingSpace(const struct FGuid& PinId, struct FVector* position, struct FRotator* Orientation, bool* PinFoundInEnvironment)
 {
 	static class UFunction* Func = nullptr;
 
@@ -570,8 +570,8 @@ bool UMagicLeapARPinFunctionLibrary::GetARPinPositionAndOrientation_TrackingSpac
 
 	Func->FunctionFlags = Flgs;
 
-	if (Position != nullptr)
-		*Position = std::move(Parms.Position);
+	if (position != nullptr)
+		*position = std::move(Parms.position);
 
 	if (Orientation != nullptr)
 		*Orientation = std::move(Parms.Orientation);

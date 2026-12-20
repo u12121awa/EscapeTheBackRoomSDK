@@ -12,6 +12,7 @@
 
 #include "GameplayTags_structs.hpp"
 #include "Engine_structs.hpp"
+#include "E_FirstPartyStoreModalType_structs.hpp"
 #include "Backrooms_structs.hpp"
 #include "Backrooms_classes.hpp"
 
@@ -27,7 +28,8 @@ public:
 	class UWidget*                                PreviousFocusedWidget;                             // 0x00B0(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	struct FGameplayTag                           DLCTag;                                            // 0x00B8(0x0008)(Edit, BlueprintVisible, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash)
 	TMulticastInlineDelegate<void(bool StoreInvoked_0)> OnModalCompleted;                            // 0x00C0(0x0010)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable)
-	bool                                          StoreInvoked;                                      // 0x00D0(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	E_FirstPartyStoreModalType                    ModalType;                                         // 0x00D0(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash)
+	bool                                          StoreInvoked;                                      // 0x00D1(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
 
 public:
 	void ExecuteUbergraph_BP_OpenFirstPartyStoreFlow(int32 EntryPoint);
@@ -35,7 +37,9 @@ public:
 	void PrepareModal(class UUserWidget* Modal);
 	void Run();
 	void GetFirstPartyStoreName(class FString* StoreName);
-	void GetPlatformModalMessage(class FText* ModalMessage);
+	void GetPlatformMessage(class FText* PlatformMessage);
+	void GetModalTitle(class FText* ModalTitle);
+	void GetModalMessage(class FText* ModalMessage);
 
 public:
 	static class UClass* StaticClass()

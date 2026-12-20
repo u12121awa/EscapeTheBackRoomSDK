@@ -16,22 +16,6 @@
 SDK_NAMESPACE_START
 SDK_PARAM_NAMESPACE_START
 
-// Function /InteractiveToolsFramework/GizmoBaseComponent.UpdateHoverState
-// 0x0001 (0x0001 - 0x0000)
-struct GizmoBaseComponent_UpdateHoverState final
-{
-public:
-	bool                                          bHoveringIn;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// Function /InteractiveToolsFramework/GizmoBaseComponent.UpdateWorldLocalState
-// 0x0001 (0x0001 - 0x0000)
-struct GizmoBaseComponent_UpdateWorldLocalState final
-{
-public:
-	bool                                          bWorldIn;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
 // Function /InteractiveToolsFramework/GizmoTransformSource.SetTransform
 // 0x0030 (0x0030 - 0x0000)
 struct GizmoTransformSource_SetTransform final
@@ -46,6 +30,22 @@ struct GizmoTransformSource_GetTransform final
 {
 public:
 	struct FTransform                             ReturnValue;                                       // 0x0000(0x0030)(Parm, OutParm, ReturnParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+};
+
+// Function /InteractiveToolsFramework/GizmoBaseComponent.UpdateHoverState
+// 0x0001 (0x0001 - 0x0000)
+struct GizmoBaseComponent_UpdateHoverState final
+{
+public:
+	bool                                          bHoveringIn;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// Function /InteractiveToolsFramework/GizmoBaseComponent.UpdateWorldLocalState
+// 0x0001 (0x0001 - 0x0000)
+struct GizmoBaseComponent_UpdateWorldLocalState final
+{
+public:
+	bool                                          bWorldIn;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 
 // Function /InteractiveToolsFramework/GizmoAxisSource.GetDirection

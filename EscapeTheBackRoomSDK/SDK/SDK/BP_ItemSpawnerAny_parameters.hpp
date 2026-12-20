@@ -10,9 +10,9 @@
 
 #include "Basic.hpp"
 
-#include "ST_Item_structs.hpp"
 #include "ST_ItemSpawnDT_structs.hpp"
 #include "CoreUObject_structs.hpp"
+#include "ST_Item_structs.hpp"
 
 
 SDK_NAMESPACE_START

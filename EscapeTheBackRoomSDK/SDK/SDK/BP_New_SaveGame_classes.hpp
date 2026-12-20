@@ -10,14 +10,14 @@
 
 #include "Basic.hpp"
 
-#include "S_Glowstick_Data_structs.hpp"
 #include "S_LevelStats_structs.hpp"
-#include "CoreUObject_structs.hpp"
-#include "S_TV_Data_structs.hpp"
-#include "E_Difficulty_structs.hpp"
-#include "S_UploadStatus_structs.hpp"
 #include "S_PlayerData_structs.hpp"
 #include "E_Mailbox_structs.hpp"
+#include "E_Difficulty_structs.hpp"
+#include "CoreUObject_structs.hpp"
+#include "S_UploadStatus_structs.hpp"
+#include "S_TV_Data_structs.hpp"
+#include "S_Glowstick_Data_structs.hpp"
 #include "ST_FlowerRoomSaveData_structs.hpp"
 #include "Engine_classes.hpp"
 
@@ -25,7 +25,7 @@
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass /BP_New_SaveGame.BP_New_SaveGame_C
-// 0x0490 (0x04B8 - 0x0028)
+// 0x04E8 (0x0510 - 0x0028)
 class UBP_New_SaveGame_C final : public USaveGame
 {
 public:
@@ -156,6 +156,13 @@ public:
 	int32                                         AfterPartyCheckpoint;                              // 0x04AC(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	int32                                         DLCHubCheckpoint;                                  // 0x04B0(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	int32                                         B25Checkpoint;                                     // 0x04B4(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	TMap<int32, bool>                             BodiesPlacedInChairs;                              // 0x04B8(0x0050)(Edit, BlueprintVisible, DisableEditOnInstance)
+	bool                                          Afterparty_KeyCardFound;                           // 0x0508(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	bool                                          bHasCompletedWinterPlaypark;                       // 0x0509(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	bool                                          bHasCompletedB25;                                  // 0x050A(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	bool                                          BunkerHasBeenVisited;                              // 0x050B(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	bool                                          TheHubHasBeenVisited;                              // 0x050C(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	bool                                          bHasCompletedAfterparty;                           // 0x050D(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
 
 public:
 	static class UClass* StaticClass()

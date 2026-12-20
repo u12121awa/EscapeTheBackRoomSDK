@@ -16,35 +16,15 @@
 
 SDK_NAMESPACE_START
 
-// Function BP_MenuFlickering.BP_MenuFlickering_C.ExecuteUbergraph_BP_MenuFlickering
-// (Final, UbergraphFunction)
-// Parameters:
-// int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// Function BP_MenuFlickering.BP_MenuFlickering_C.Flicker__FinishedFunc
+// (BlueprintEvent)
 
-void ABP_MenuFlickering_C::ExecuteUbergraph_BP_MenuFlickering(int32 EntryPoint)
+void ABP_MenuFlickering_C::Flicker__FinishedFunc()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("BP_MenuFlickering_C", "ExecuteUbergraph_BP_MenuFlickering");
-
-	Params::BP_MenuFlickering_C_ExecuteUbergraph_BP_MenuFlickering Parms{};
-
-	Parms.EntryPoint = EntryPoint;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function BP_MenuFlickering.BP_MenuFlickering_C.ReceiveBeginPlay
-// (Event, Protected, BlueprintEvent)
-
-void ABP_MenuFlickering_C::ReceiveBeginPlay()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_MenuFlickering_C", "ReceiveBeginPlay");
+		Func = Class->GetFunction("BP_MenuFlickering_C", "Flicker__FinishedFunc");
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -64,17 +44,37 @@ void ABP_MenuFlickering_C::Flicker__UpdateFunc()
 }
 
 
-// Function BP_MenuFlickering.BP_MenuFlickering_C.Flicker__FinishedFunc
-// (BlueprintEvent)
+// Function BP_MenuFlickering.BP_MenuFlickering_C.ReceiveBeginPlay
+// (Event, Protected, BlueprintEvent)
 
-void ABP_MenuFlickering_C::Flicker__FinishedFunc()
+void ABP_MenuFlickering_C::ReceiveBeginPlay()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("BP_MenuFlickering_C", "Flicker__FinishedFunc");
+		Func = Class->GetFunction("BP_MenuFlickering_C", "ReceiveBeginPlay");
 
 	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_MenuFlickering.BP_MenuFlickering_C.ExecuteUbergraph_BP_MenuFlickering
+// (Final, UbergraphFunction)
+// Parameters:
+// int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_MenuFlickering_C::ExecuteUbergraph_BP_MenuFlickering(int32 EntryPoint)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_MenuFlickering_C", "ExecuteUbergraph_BP_MenuFlickering");
+
+	Params::BP_MenuFlickering_C_ExecuteUbergraph_BP_MenuFlickering Parms{};
+
+	Parms.EntryPoint = EntryPoint;
+
+	UObject::ProcessEvent(Func, &Parms);
 }
 
 

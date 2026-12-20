@@ -11,12 +11,13 @@
 #include "Basic.hpp"
 
 #include "EN_UI_MissionState_structs.hpp"
+#include "GameplayTags_structs.hpp"
 
 
 SDK_NAMESPACE_START
 
 // UserDefinedStruct /ST_UI_Mission.ST_UI_Mission
-// 0x0098 (0x0098 - 0x0000)
+// 0x00A8 (0x00A8 - 0x0000)
 struct FST_UI_Mission final
 {
 public:
@@ -33,6 +34,8 @@ public:
 	class UTexture2D*                             DisplayIcon_17_7084FE5D4FF704FD0AC8069D26BEBC37;   // 0x0078(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	class UObject*                                Object_13_4F639B584A09DBD00F6EEDA566AEBF09;        // 0x0080(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	class FString                                 RowNameRef_35_81C88AB44FF4070FD409C386422D0A28;    // 0x0088(0x0010)(Edit, BlueprintVisible, ZeroConstructor, HasGetValueTypeHash)
+	struct FGameplayTag                           OptionalRequiredDLC_44_3B3A299B4DB0BB8580A30099C2A59076; // 0x0098(0x0008)(Edit, BlueprintVisible, NoDestructor, HasGetValueTypeHash)
+	bool                                          bIsVisibleInHubMode_47_372A98584513419891C8088F29EC314E; // 0x00A0(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor)
 };
 
 SDK_NAMESPACE_END

@@ -11,17 +11,17 @@
 #include "Basic.hpp"
 
 #include "HorrorEngineSettings_structs.hpp"
-#include "AnimGraphRuntime_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
-#include "PhysicsCore_structs.hpp"
+#include "AnimGraphRuntime_structs.hpp"
 #include "FootstepActionsEnum_structs.hpp"
+#include "PhysicsCore_structs.hpp"
 
 
 SDK_NAMESPACE_START
 
 // AnimBlueprintGeneratedClass /Disguised_AnimBP.Disguised_AnimBP_C
-// 0x03C0 (0x0680 - 0x02C0)
+// 0x03D0 (0x0690 - 0x02C0)
 class UDisguised_AnimBP_C final : public UAnimInstance
 {
 public:
@@ -42,8 +42,8 @@ public:
 	bool                                          Jumping;                                           // 0x05CD(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
 	bool                                          Crouching;                                         // 0x05CE(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
 	uint8                                         Pad_5CF[0x1];                                      // 0x05CF(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FHorrorEngineSettings                  GameSettings;                                      // 0x05D0(0x00A0)(Edit, BlueprintVisible, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	bool                                          Flashlight;                                        // 0x0670(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	struct FHorrorEngineSettings                  GameSettings;                                      // 0x05D0(0x00B0)(Edit, BlueprintVisible, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	bool                                          Flashlight;                                        // 0x0680(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
 
 public:
 	void ExecuteUbergraph_Disguised_AnimBP(int32 EntryPoint);

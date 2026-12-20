@@ -34,10 +34,10 @@ void ABP_Candle_C::UserConstructionScript()
 // (Public, BlueprintCallable, BlueprintEvent)
 // Parameters:
 // class ULightComponent*                  Light_Component                                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-// float                                   Light_Intensity_0                                      (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// float                                   light_Intensity_0                                      (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 // const struct FColor&                    Light_Color_0                                          (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
-void ABP_Candle_C::LightProperties(class ULightComponent* Light_Component, float Light_Intensity_0, const struct FColor& Light_Color_0)
+void ABP_Candle_C::LightProperties(class ULightComponent* Light_Component, float light_Intensity_0, const struct FColor& Light_Color_0)
 {
 	static class UFunction* Func = nullptr;
 
@@ -47,7 +47,7 @@ void ABP_Candle_C::LightProperties(class ULightComponent* Light_Component, float
 	Params::BP_Candle_C_LightProperties Parms{};
 
 	Parms.Light_Component = Light_Component;
-	Parms.Light_Intensity_0 = Light_Intensity_0;
+	Parms.light_Intensity_0 = light_Intensity_0;
 	Parms.Light_Color_0 = std::move(Light_Color_0);
 
 	UObject::ProcessEvent(Func, &Parms);
@@ -58,11 +58,11 @@ void ABP_Candle_C::LightProperties(class ULightComponent* Light_Component, float
 // (Public, BlueprintCallable, BlueprintEvent)
 // Parameters:
 // class UStaticMeshComponent*             Mesh                                                   (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-// float                                   Light_Intensity_0                                      (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// float                                   light_Intensity_0                                      (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 // const struct FColor&                    Light_Color_0                                          (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 // bool                                    isLight                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
 
-void ABP_Candle_C::MaterialProperties(class UStaticMeshComponent* Mesh, float Light_Intensity_0, const struct FColor& Light_Color_0, bool isLight)
+void ABP_Candle_C::MaterialProperties(class UStaticMeshComponent* Mesh, float light_Intensity_0, const struct FColor& Light_Color_0, bool isLight)
 {
 	static class UFunction* Func = nullptr;
 
@@ -72,7 +72,7 @@ void ABP_Candle_C::MaterialProperties(class UStaticMeshComponent* Mesh, float Li
 	Params::BP_Candle_C_MaterialProperties Parms{};
 
 	Parms.Mesh = Mesh;
-	Parms.Light_Intensity_0 = Light_Intensity_0;
+	Parms.light_Intensity_0 = light_Intensity_0;
 	Parms.Light_Color_0 = std::move(Light_Color_0);
 	Parms.isLight = isLight;
 

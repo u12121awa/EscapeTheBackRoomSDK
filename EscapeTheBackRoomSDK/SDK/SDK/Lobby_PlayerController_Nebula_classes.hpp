@@ -14,6 +14,7 @@
 #include "S_ConnectedPlayer_structs.hpp"
 #include "BP_BasePlayerController_classes.hpp"
 #include "UMG_structs.hpp"
+#include "AdvancedSessions_structs.hpp"
 
 
 SDK_NAMESPACE_START
@@ -60,11 +61,13 @@ public:
 	void ResetInputModeToDefault(class UWidget* PreviousFocusedWidget);
 	void OC_Create_MapTravel_Loadingscreen(class FName Map);
 	void OC_KickedFromLobby();
+	void ReceiveEndPlay(EEndPlayReason EndPlayReason);
 	void OC_Update_ConnectedPlayersList(const TArray<struct FS_ConnectedPlayer>& ConnectedPlayers_0);
 	void OC_Update_ServerName(const class FText& ServerName_0);
 	void OC_Launchevent(bool IsLaunchingGame_0);
 	void OC_Update_ReadyUpButton(const class FText& Text, bool WarningState_, bool HideButton_);
 	void OC_Update_LobbyStatusIndicator(ESlateVisibility CircularThrobber_Visibility, const class FText& LobbyStatus_Text);
+	void ReceiveBeginPlay();
 	void Client_RecieveVoiceData(const TArray<uint8>& Voice, const struct FBPUniqueNetId& Sender);
 	void SRV_SendVoiceData(const TArray<uint8>& CompressedVoiceData, const struct FBPUniqueNetId& Sender);
 	void BndEvt__Lobby_PlayerController_Nebula_FancyVoipManager_K2Node_ComponentBoundEvent_4_VoiceGenerated__DelegateSignature(const TArray<uint8>& VoiceData, const float MicLevel);
@@ -89,8 +92,6 @@ public:
 	void Update_Player_Speaking(bool IsSpeaking, const struct FBPUniqueNetId& UniqueId);
 	void IsMissionSelectOpen(bool* Yes);
 	void GetAudioComponentForRemoteSpeaker(const class FString& RemoteId, class UVoipAudioComponent** Component);
-	void ReceiveEndPlay(EEndPlayReason EndPlayReason);
-	void ReceiveBeginPlay();
 	void OnInteractDoublePressed();
 
 public:

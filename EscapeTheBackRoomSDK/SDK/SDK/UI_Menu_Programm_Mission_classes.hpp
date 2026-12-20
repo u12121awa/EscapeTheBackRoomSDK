@@ -11,14 +11,14 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
-#include "ST_UI_Mission_structs.hpp"
 #include "UMG_classes.hpp"
+#include "ST_UI_Mission_structs.hpp"
 
 
 SDK_NAMESPACE_START
 
 // WidgetBlueprintGeneratedClass /UI_Menu_Programm_Mission.UI_Menu_Programm_Mission_C
-// 0x00F0 (0x0360 - 0x0270)
+// 0x0100 (0x0370 - 0x0270)
 class UUI_Menu_Programm_Mission_C final : public UUserWidget
 {
 public:
@@ -30,24 +30,27 @@ public:
 	class UTextBlock*                             Txt_Name;                                          // 0x0298(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, RepSkip, NoDestructor, PersistentInstance, HasGetValueTypeHash)
 	class UTextBlock*                             Txt_Trial;                                         // 0x02A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, RepSkip, NoDestructor, PersistentInstance, HasGetValueTypeHash)
 	class UMaterialInstanceDynamic*               M_TrialLevel;                                      // 0x02A8(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FST_UI_Mission                         Mission;                                           // 0x02B0(0x0098)(Edit, BlueprintVisible, ExposeOnSpawn, HasGetValueTypeHash)
-	int32                                         Index_0;                                           // 0x0348(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash)
-	uint8                                         Pad_34C[0x4];                                      // 0x034C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UUI_Menu_Programm_C*                    UI_Menu_Programm;                                  // 0x0350(0x0008)(Edit, BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash)
-	bool                                          bSelected;                                         // 0x0358(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	struct FST_UI_Mission                         Mission;                                           // 0x02B0(0x00A8)(Edit, BlueprintVisible, ExposeOnSpawn, HasGetValueTypeHash)
+	int32                                         Index_0;                                           // 0x0358(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash)
+	uint8                                         Pad_35C[0x4];                                      // 0x035C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UUI_Menu_Programm_C*                    UI_Menu_Programm;                                  // 0x0360(0x0008)(Edit, BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash)
+	bool                                          IsSelected;                                        // 0x0368(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	bool                                          IsAssigned;                                        // 0x0369(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	bool                                          IsOwned;                                           // 0x036A(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, ExposeOnSpawn)
 
 public:
 	void ExecuteUbergraph_UI_Menu_Programm_Mission(int32 EntryPoint);
-	void ToggleFocus(bool IsFocused);
-	void Select();
-	void OnMouseLeave(const struct FPointerEvent& MouseEvent);
 	void OnMouseEnter(const struct FGeometry& MyGeometry, const struct FPointerEvent& MouseEvent);
-	void UpdateSelect(bool bSelected_0);
 	void Construct();
 	void ToggleEnabled(bool IsEnabled);
 	void ToggleHover(bool IsHovered_0);
+	void ToggleFocus(bool IsFocused);
 	struct FEventReply OnMouseButtonDown(const struct FGeometry& MyGeometry, const struct FPointerEvent& MouseEvent);
 	void Get_Text_Color(struct FSlateColor* SlateColor);
+	void RefreshSelectionState();
+	void RefreshBackgroundWidget();
+	void RefreshTextColor();
+	void RefreshMarkerImage();
 
 public:
 	static class UClass* StaticClass()

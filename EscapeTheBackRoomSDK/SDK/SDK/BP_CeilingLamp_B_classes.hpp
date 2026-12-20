@@ -25,7 +25,7 @@ public:
 	class UStaticMeshComponent*                   SM_CeilingLamp_B;                                  // 0x0228(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
 	bool                                          Light;                                             // 0x0230(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor)
 	uint8                                         Pad_231[0x3];                                      // 0x0231(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         Light_Intensity;                                   // 0x0234(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         light_Intensity;                                   // 0x0234(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	struct FColor                                 Light_Color;                                       // 0x0238(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	uint8                                         Pad_23C[0x4];                                      // 0x023C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
 	TArray<class UMaterialInterface*>             Override_Materials;                                // 0x0240(0x0010)(Edit, BlueprintVisible)
@@ -33,8 +33,8 @@ public:
 
 public:
 	void UserConstructionScript();
-	void LightProperties(class ULightComponent* Light_Component, float Light_Intensity_0, const struct FColor& Light_Color_0);
-	void MaterialProperties(class UStaticMeshComponent* Mesh, float Light_Intensity_0, const struct FColor& Light_Color_0, bool isLight);
+	void LightProperties(class ULightComponent* Light_Component, float light_Intensity_0, const struct FColor& Light_Color_0);
+	void MaterialProperties(class UStaticMeshComponent* Mesh, float light_Intensity_0, const struct FColor& Light_Color_0, bool isLight);
 	void OverrideMeshMaterials(class UStaticMeshComponent* Mesh, TArray<class UMaterialInterface*>& Materials, TArray<class UMaterialInterface*>* InitMaterials);
 
 public:

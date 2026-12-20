@@ -10,8 +10,8 @@
 
 #include "Basic.hpp"
 
-#include "BP_ExitZone_GameEnding_classes.hpp"
 #include "Engine_structs.hpp"
+#include "BP_ExitZone_GameEnding_classes.hpp"
 
 
 SDK_NAMESPACE_START

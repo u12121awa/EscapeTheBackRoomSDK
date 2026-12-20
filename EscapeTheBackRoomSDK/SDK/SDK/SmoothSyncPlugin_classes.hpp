@@ -78,8 +78,8 @@ public:
 	void setSceneComponentToSync(class USceneComponent* theComponent);
 	void SmoothSyncEnableClientToServer(bool Enable);
 	void SmoothSyncEnableServerToClients(bool Enable);
-	void SmoothSyncTeleportClientToServer(const struct FVector& Position, const struct FVector& Rotation, const struct FVector& Scale, float tempOwnerTime);
-	void SmoothSyncTeleportServerToClients(const struct FVector& Position, const struct FVector& Rotation, const struct FVector& Scale, float tempOwnerTime);
+	void SmoothSyncTeleportClientToServer(const struct FVector& position, const struct FVector& Rotation, const struct FVector& Scale, float tempOwnerTime);
+	void SmoothSyncTeleportServerToClients(const struct FVector& position, const struct FVector& Rotation, const struct FVector& Scale, float tempOwnerTime);
 	void teleport();
 
 public:

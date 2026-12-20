@@ -36,60 +36,6 @@ void UUI_Menu_Programm_Mission_C::ExecuteUbergraph_UI_Menu_Programm_Mission(int3
 }
 
 
-// Function UI_Menu_Programm_Mission.UI_Menu_Programm_Mission_C.ToggleFocus
-// (Public, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// bool                                    IsFocused                                              (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
-
-void UUI_Menu_Programm_Mission_C::ToggleFocus(bool IsFocused)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("UI_Menu_Programm_Mission_C", "ToggleFocus");
-
-	Params::UI_Menu_Programm_Mission_C_ToggleFocus Parms{};
-
-	Parms.IsFocused = IsFocused;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function UI_Menu_Programm_Mission.UI_Menu_Programm_Mission_C.Select
-// (BlueprintCallable, BlueprintEvent)
-
-void UUI_Menu_Programm_Mission_C::Select()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("UI_Menu_Programm_Mission_C", "Select");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function UI_Menu_Programm_Mission.UI_Menu_Programm_Mission_C.OnMouseLeave
-// (BlueprintCosmetic, Event, Public, HasOutParams, BlueprintEvent)
-// Parameters:
-// const struct FPointerEvent&             MouseEvent                                             (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm)
-
-void UUI_Menu_Programm_Mission_C::OnMouseLeave(const struct FPointerEvent& MouseEvent)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("UI_Menu_Programm_Mission_C", "OnMouseLeave");
-
-	Params::UI_Menu_Programm_Mission_C_OnMouseLeave Parms{};
-
-	Parms.MouseEvent = std::move(MouseEvent);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
 // Function UI_Menu_Programm_Mission.UI_Menu_Programm_Mission_C.OnMouseEnter
 // (BlueprintCosmetic, Event, Public, HasOutParams, BlueprintEvent)
 // Parameters:
@@ -107,26 +53,6 @@ void UUI_Menu_Programm_Mission_C::OnMouseEnter(const struct FGeometry& MyGeometr
 
 	Parms.MyGeometry = std::move(MyGeometry);
 	Parms.MouseEvent = std::move(MouseEvent);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function UI_Menu_Programm_Mission.UI_Menu_Programm_Mission_C.UpdateSelect
-// (BlueprintCallable, BlueprintEvent)
-// Parameters:
-// bool                                    bSelected_0                                            (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
-
-void UUI_Menu_Programm_Mission_C::UpdateSelect(bool bSelected_0)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("UI_Menu_Programm_Mission_C", "UpdateSelect");
-
-	Params::UI_Menu_Programm_Mission_C_UpdateSelect Parms{};
-
-	Parms.bSelected_0 = bSelected_0;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -186,6 +112,26 @@ void UUI_Menu_Programm_Mission_C::ToggleHover(bool IsHovered_0)
 }
 
 
+// Function UI_Menu_Programm_Mission.UI_Menu_Programm_Mission_C.ToggleFocus
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    IsFocused                                              (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UUI_Menu_Programm_Mission_C::ToggleFocus(bool IsFocused)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_Mission_C", "ToggleFocus");
+
+	Params::UI_Menu_Programm_Mission_C_ToggleFocus Parms{};
+
+	Parms.IsFocused = IsFocused;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 // Function UI_Menu_Programm_Mission.UI_Menu_Programm_Mission_C.OnMouseButtonDown
 // (BlueprintCosmetic, Event, Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent)
 // Parameters:
@@ -229,6 +175,62 @@ void UUI_Menu_Programm_Mission_C::Get_Text_Color(struct FSlateColor* SlateColor)
 
 	if (SlateColor != nullptr)
 		*SlateColor = std::move(Parms.SlateColor);
+}
+
+
+// Function UI_Menu_Programm_Mission.UI_Menu_Programm_Mission_C.RefreshSelectionState
+// (Public, BlueprintCallable, BlueprintEvent)
+
+void UUI_Menu_Programm_Mission_C::RefreshSelectionState()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_Mission_C", "RefreshSelectionState");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function UI_Menu_Programm_Mission.UI_Menu_Programm_Mission_C.RefreshBackgroundWidget
+// (Protected, BlueprintCallable, BlueprintEvent)
+
+void UUI_Menu_Programm_Mission_C::RefreshBackgroundWidget()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_Mission_C", "RefreshBackgroundWidget");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function UI_Menu_Programm_Mission.UI_Menu_Programm_Mission_C.RefreshTextColor
+// (Protected, HasDefaults, BlueprintCallable, BlueprintEvent)
+
+void UUI_Menu_Programm_Mission_C::RefreshTextColor()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_Mission_C", "RefreshTextColor");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function UI_Menu_Programm_Mission.UI_Menu_Programm_Mission_C.RefreshMarkerImage
+// (Protected, BlueprintCallable, BlueprintEvent)
+
+void UUI_Menu_Programm_Mission_C::RefreshMarkerImage()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_Mission_C", "RefreshMarkerImage");
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 

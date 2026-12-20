@@ -36,6 +36,20 @@ void AMP_Bunker_C::ExecuteUbergraph_MP_Bunker(int32 EntryPoint)
 }
 
 
+// Function MP_Bunker.MP_Bunker_C.ReceiveBeginPlay
+// (Event, Protected, BlueprintEvent)
+
+void AMP_Bunker_C::ReceiveBeginPlay()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MP_Bunker_C", "ReceiveBeginPlay");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function MP_Bunker.MP_Bunker_C.InitializeHUDForPlayer
 // (Event, Protected, BlueprintEvent)
 // Parameters:

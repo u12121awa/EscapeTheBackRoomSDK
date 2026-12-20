@@ -11,12 +11,12 @@
 #include "Basic.hpp"
 
 #include "Backrooms_structs.hpp"
-#include "E_GameMode_structs.hpp"
-#include "E_Difficulty_structs.hpp"
 #include "Engine_structs.hpp"
+#include "E_Difficulty_structs.hpp"
+#include "E_GameMode_structs.hpp"
 #include "AdvancedSessions_structs.hpp"
-#include "OnlineSubsystemUtils_structs.hpp"
 #include "CoreUObject_structs.hpp"
+#include "OnlineSubsystemUtils_structs.hpp"
 
 
 SDK_NAMESPACE_START
@@ -931,11 +931,10 @@ public:
 	class UFancyTelemetrySubsystem*               CallFunc_GetGameInstanceSubsystem_ReturnValue;     // 0x0010(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	bool                                          CallFunc_IsValid_ReturnValue;                      // 0x0018(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor)
 	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class FString                                 CallFunc_GetEnumeratorUserFriendlyName_ReturnValue; // 0x0020(0x0010)(ZeroConstructor, HasGetValueTypeHash)
-	class FString                                 CallFunc_GetEnumeratorUserFriendlyName_ReturnValue_1; // 0x0030(0x0010)(ZeroConstructor, HasGetValueTypeHash)
-	bool                                          CallFunc_IsValid_ReturnValue_1;                    // 0x0040(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor)
-	uint8                                         Pad_41[0x7];                                       // 0x0041(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UFancyTelemetrySubsystem*               CallFunc_GetGameInstanceSubsystem_ReturnValue_1;   // 0x0048(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class FString                                 CallFunc_GetEnumSourceDisplayName_ReturnValue;     // 0x0020(0x0010)(ZeroConstructor, HasGetValueTypeHash)
+	class FString                                 CallFunc_GetEnumSourceDisplayName_ReturnValue_1;   // 0x0030(0x0010)(ZeroConstructor, HasGetValueTypeHash)
+	class UFancyTelemetrySubsystem*               CallFunc_GetGameInstanceSubsystem_ReturnValue_1;   // 0x0040(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	bool                                          CallFunc_IsValid_ReturnValue_1;                    // 0x0048(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor)
 };
 
 // Function /BP_MyGameInstance/BP_MyGameInstance_C.SendPlayerDisconnectEvent

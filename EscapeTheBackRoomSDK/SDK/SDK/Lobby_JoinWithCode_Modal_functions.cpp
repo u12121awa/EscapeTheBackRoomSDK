@@ -173,7 +173,7 @@ void ULobby_JoinWithCode_Modal_C::CreateFilters(TArray<struct FSessionsSearchSet
 
 
 // Function Lobby_JoinWithCode_Modal.Lobby_JoinWithCode_Modal_C.RefreshMessageAndJoinButton
-// (Public, BlueprintCallable, BlueprintEvent)
+// (Public, HasDefaults, BlueprintCallable, BlueprintEvent)
 // Parameters:
 // class UBP_FindSessionFlow_C*            FindSessionResults                                     (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 

@@ -10,9 +10,9 @@
 
 #include "Basic.hpp"
 
+#include "HE_Subtitle_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
-#include "HE_Subtitle_structs.hpp"
 
 
 SDK_NAMESPACE_START

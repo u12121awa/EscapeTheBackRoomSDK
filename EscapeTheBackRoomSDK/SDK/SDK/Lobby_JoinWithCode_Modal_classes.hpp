@@ -12,8 +12,9 @@
 
 #include "Engine_structs.hpp"
 #include "OnlineSubsystemUtils_structs.hpp"
-#include "SlateCore_structs.hpp"
 #include "UMG_classes.hpp"
+#include "SlateCore_structs.hpp"
+#include "AdvancedSessions_structs.hpp"
 
 
 SDK_NAMESPACE_START

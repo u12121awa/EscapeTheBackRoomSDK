@@ -116,12 +116,46 @@ enum class EBPLoginStatus : uint8
 	EBPLoginStatus_MAX                       = 3,
 };
 
+// ScriptStruct /AdvancedSessions.BPUserOnlineAccount
+// 0x0010 (0x0010 - 0x0000)
+struct alignas(0x08) FBPUserOnlineAccount final
+{
+public:
+	uint8                                         Pad_0[0x10];                                       // 0x0000(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+
 // ScriptStruct /AdvancedSessions.BPUniqueNetId
 // 0x0028 (0x0028 - 0x0000)
 struct FBPUniqueNetId final
 {
 public:
 	struct FUniqueNetIdRepl                       ReplicatedId;                                      // 0x0000(0x0028)(HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// ScriptStruct /AdvancedSessions.BPOnlineUser
+// 0x0048 (0x0048 - 0x0000)
+struct FBPOnlineUser
+{
+public:
+	struct FBPUniqueNetId                         UniqueNetId;                                       // 0x0000(0x0028)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
+	class FString                                 DisplayName;                                       // 0x0028(0x0010)(Edit, BlueprintVisible, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 RealName;                                          // 0x0038(0x0010)(Edit, BlueprintVisible, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// ScriptStruct /AdvancedSessions.BPOnlineRecentPlayer
+// 0x0010 (0x0058 - 0x0048)
+struct FBPOnlineRecentPlayer final : public FBPOnlineUser
+{
+public:
+	class FString                                 LastSeen;                                          // 0x0048(0x0010)(Edit, BlueprintVisible, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+
+// ScriptStruct /AdvancedSessions.SessionPropertyKeyPair
+// 0x0020 (0x0020 - 0x0000)
+struct alignas(0x08) FSessionPropertyKeyPair final
+{
+public:
+	uint8                                         Pad_0[0x20];                                       // 0x0000(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 
 // ScriptStruct /AdvancedSessions.BPFriendPresenceInfo
@@ -160,40 +194,6 @@ struct alignas(0x08) FSessionsSearchSetting final
 {
 public:
 	uint8                                         Pad_0[0x28];                                       // 0x0000(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// ScriptStruct /AdvancedSessions.BPOnlineUser
-// 0x0048 (0x0048 - 0x0000)
-struct FBPOnlineUser
-{
-public:
-	struct FBPUniqueNetId                         UniqueNetId;                                       // 0x0000(0x0028)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
-	class FString                                 DisplayName;                                       // 0x0028(0x0010)(Edit, BlueprintVisible, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 RealName;                                          // 0x0038(0x0010)(Edit, BlueprintVisible, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// ScriptStruct /AdvancedSessions.BPOnlineRecentPlayer
-// 0x0010 (0x0058 - 0x0048)
-struct FBPOnlineRecentPlayer final : public FBPOnlineUser
-{
-public:
-	class FString                                 LastSeen;                                          // 0x0048(0x0010)(Edit, BlueprintVisible, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-
-// ScriptStruct /AdvancedSessions.SessionPropertyKeyPair
-// 0x0020 (0x0020 - 0x0000)
-struct alignas(0x08) FSessionPropertyKeyPair final
-{
-public:
-	uint8                                         Pad_0[0x20];                                       // 0x0000(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-
-// ScriptStruct /AdvancedSessions.BPUserOnlineAccount
-// 0x0010 (0x0010 - 0x0000)
-struct alignas(0x08) FBPUserOnlineAccount final
-{
-public:
-	uint8                                         Pad_0[0x10];                                       // 0x0000(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 
 SDK_NAMESPACE_END

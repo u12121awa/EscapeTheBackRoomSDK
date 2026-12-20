@@ -36,6 +36,40 @@ void AMP_GameMode_C::ExecuteUbergraph_MP_GameMode(int32 EntryPoint)
 }
 
 
+// Function MP_GameMode.MP_GameMode_C.ReceiveEndPlay
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// EEndPlayReason                          EndPlayReason                                          (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void AMP_GameMode_C::ReceiveEndPlay(EEndPlayReason EndPlayReason)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MP_GameMode_C", "ReceiveEndPlay");
+
+	Params::MP_GameMode_C_ReceiveEndPlay Parms{};
+
+	Parms.EndPlayReason = EndPlayReason;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function MP_GameMode.MP_GameMode_C.LeaveMatch
+// (BlueprintCallable, BlueprintEvent)
+
+void AMP_GameMode_C::LeaveMatch()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MP_GameMode_C", "LeaveMatch");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function MP_GameMode.MP_GameMode_C.DisconnectAllPlayers
 // (Net, NetReliable, NetServer, BlueprintCallable, BlueprintEvent)
 
@@ -300,8 +334,9 @@ void AMP_GameMode_C::OnPlayerDestroyed(bool HasBeenKilled)
 // class FName                             Map                                                    (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 // bool                                    IsFromHub                                              (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
 // const bool                              IsExit_0                                               (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+// const class FString&                    Options                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, HasGetValueTypeHash)
 
-void AMP_GameMode_C::LoadLevel(class FName Map, bool IsFromHub, const bool IsExit_0)
+void AMP_GameMode_C::LoadLevel(class FName Map, bool IsFromHub, const bool IsExit_0, const class FString& Options)
 {
 	static class UFunction* Func = nullptr;
 
@@ -313,6 +348,7 @@ void AMP_GameMode_C::LoadLevel(class FName Map, bool IsFromHub, const bool IsExi
 	Parms.Map = Map;
 	Parms.IsFromHub = IsFromHub;
 	Parms.IsExit_0 = IsExit_0;
+	Parms.Options = std::move(Options);
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -341,6 +377,34 @@ void AMP_GameMode_C::ReceiveBeginPlay()
 
 	if (Func == nullptr)
 		Func = Class->GetFunction("MP_GameMode_C", "ReceiveBeginPlay");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function MP_GameMode.MP_GameMode_C.OnSuccess_F3D8208D4B1DEC80A20E8497C9D2F0FD
+// (BlueprintCallable, BlueprintEvent)
+
+void AMP_GameMode_C::OnSuccess_F3D8208D4B1DEC80A20E8497C9D2F0FD()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MP_GameMode_C", "OnSuccess_F3D8208D4B1DEC80A20E8497C9D2F0FD");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function MP_GameMode.MP_GameMode_C.OnFailure_F3D8208D4B1DEC80A20E8497C9D2F0FD
+// (BlueprintCallable, BlueprintEvent)
+
+void AMP_GameMode_C::OnFailure_F3D8208D4B1DEC80A20E8497C9D2F0FD()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MP_GameMode_C", "OnFailure_F3D8208D4B1DEC80A20E8497C9D2F0FD");
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -380,9 +444,10 @@ void AMP_GameMode_C::OnFailure_04D54AD34C4B45BD0B6D9DB54C537A29()
 // class FName                             Level                                                  (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 // bool                                    IsFromHub                                              (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
 // bool                                    IsAnExit                                               (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+// const class FString&                    Options                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, HasGetValueTypeHash)
 // bool*                                   DidFinish                                              (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
 
-void AMP_GameMode_C::AddToZone(class FName Level, bool IsFromHub, bool IsAnExit, bool* DidFinish)
+void AMP_GameMode_C::AddToZone(class FName Level, bool IsFromHub, bool IsAnExit, const class FString& Options, bool* DidFinish)
 {
 	static class UFunction* Func = nullptr;
 
@@ -394,6 +459,7 @@ void AMP_GameMode_C::AddToZone(class FName Level, bool IsFromHub, bool IsAnExit,
 	Parms.Level = Level;
 	Parms.IsFromHub = IsFromHub;
 	Parms.IsAnExit = IsAnExit;
+	Parms.Options = std::move(Options);
 
 	UObject::ProcessEvent(Func, &Parms);
 
@@ -422,9 +488,10 @@ void AMP_GameMode_C::RemoveFromZone()
 // class FName                             Level                                                  (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 // bool                                    IsFromHub                                              (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
 // bool                                    IsAnExit                                               (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+// const class FString&                    Options                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, HasGetValueTypeHash)
 // bool*                                   DidFinish                                              (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
 
-void AMP_GameMode_C::CheckZone(class FName Level, bool IsFromHub, bool IsAnExit, bool* DidFinish)
+void AMP_GameMode_C::CheckZone(class FName Level, bool IsFromHub, bool IsAnExit, const class FString& Options, bool* DidFinish)
 {
 	static class UFunction* Func = nullptr;
 
@@ -436,6 +503,7 @@ void AMP_GameMode_C::CheckZone(class FName Level, bool IsFromHub, bool IsAnExit,
 	Parms.Level = Level;
 	Parms.IsFromHub = IsFromHub;
 	Parms.IsAnExit = IsAnExit;
+	Parms.Options = std::move(Options);
 
 	UObject::ProcessEvent(Func, &Parms);
 
@@ -811,6 +879,20 @@ void AMP_GameMode_C::EndActivityForPlayer(class AMP_PlayerController_C* PlayerCo
 	Parms.Status = Status;
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function MP_GameMode.MP_GameMode_C.OnDLCStateChanged
+// (Public, HasDefaults, BlueprintCallable, BlueprintEvent)
+
+void AMP_GameMode_C::OnDLCStateChanged()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MP_GameMode_C", "OnDLCStateChanged");
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 

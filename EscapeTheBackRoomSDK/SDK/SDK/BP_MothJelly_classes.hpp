@@ -10,8 +10,8 @@
 
 #include "Basic.hpp"
 
-#include "BP_Item_classes.hpp"
 #include "Engine_structs.hpp"
+#include "BP_Item_classes.hpp"
 
 
 SDK_NAMESPACE_START
@@ -29,9 +29,11 @@ public:
 
 public:
 	void ExecuteUbergraph_BP_MothJelly(int32 EntryPoint);
+	void OnEventLoaded(uint8 EventType);
 	void ToggleEvent(bool Enable);
 	void SRV_FinishEat();
 	void PlayAnimation();
+	void UseItem();
 	void OnCompleted_1CCDCF174099237E391B5AA1C23BF140(class FName NotifyName);
 	void OnBlendOut_1CCDCF174099237E391B5AA1C23BF140(class FName NotifyName);
 	void OnInterrupted_1CCDCF174099237E391B5AA1C23BF140(class FName NotifyName);
@@ -39,8 +41,6 @@ public:
 	void OnNotifyEnd_1CCDCF174099237E391B5AA1C23BF140(class FName NotifyName);
 	void HoverDown__UpdateFunc();
 	void HoverDown__FinishedFunc();
-	void OnEventLoaded(uint8 EventType);
-	void UseItem();
 
 public:
 	static class UClass* StaticClass()

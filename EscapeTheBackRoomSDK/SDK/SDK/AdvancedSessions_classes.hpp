@@ -13,8 +13,8 @@
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
 #include "AdvancedSessions_structs.hpp"
-#include "CoreUObject_classes.hpp"
 #include "OnlineSubsystemUtils_structs.hpp"
+#include "CoreUObject_classes.hpp"
 
 
 SDK_NAMESPACE_START

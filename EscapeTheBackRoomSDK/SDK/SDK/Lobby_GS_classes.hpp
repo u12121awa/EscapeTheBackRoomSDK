@@ -11,36 +11,40 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
-#include "Engine_classes.hpp"
-#include "ST_UI_Mission_structs.hpp"
-#include "AdvancedSessions_structs.hpp"
 #include "S_ConnectedPlayer_structs.hpp"
 #include "UMG_structs.hpp"
+#include "Backrooms_classes.hpp"
+#include "ST_UI_Mission_structs.hpp"
+#include "AdvancedSessions_structs.hpp"
 
 
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass /Lobby_GS.Lobby_GS_C
-// 0x0110 (0x03A0 - 0x0290)
-class ALobby_GS_C final : public AGameState
+// 0x01D8 (0x0498 - 0x02C0)
+class ALobby_GS_C final : public AFancyGameState
 {
 public:
-	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x0290(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
-	class USceneComponent*                        DefaultSceneRoot;                                  // 0x0298(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
-	class FText                                   CurrentGameMode;                                   // 0x02A0(0x0018)(Edit, BlueprintVisible, Net, DisableEditOnInstance)
-	TArray<struct FS_ConnectedPlayer>             PlayersConnected;                                  // 0x02B8(0x0010)(Edit, BlueprintVisible, Net, DisableEditOnInstance, RepNotify, ContainsInstancedReference)
-	class FText                                   ServerName;                                        // 0x02C8(0x0018)(Edit, BlueprintVisible, Net, DisableEditOnInstance, RepNotify)
-	bool                                          ReadyForLaunch_;                                   // 0x02E0(0x0001)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, RepNotify, NoDestructor)
-	bool                                          Launching_;                                        // 0x02E1(0x0001)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, RepNotify, NoDestructor)
-	uint8                                         Pad_2E2[0x2];                                      // 0x02E2(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	class FName                                   CurrentLevel;                                      // 0x02E4(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	uint8                                         Pad_2EC[0x4];                                      // 0x02EC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FST_UI_Mission                         CurrentMissionData;                                // 0x02F0(0x0098)(Edit, BlueprintVisible, Net, DisableEditOnInstance, RepNotify, HasGetValueTypeHash)
-	class FString                                 LobbyCode;                                         // 0x0388(0x0010)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, HasGetValueTypeHash)
-	int32                                         MaxPlayers;                                        // 0x0398(0x0004)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, RepNotify, NoDestructor, HasGetValueTypeHash)
+	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x02C0(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
+	class USceneComponent*                        DefaultSceneRoot;                                  // 0x02C8(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
+	class FText                                   CurrentGameMode;                                   // 0x02D0(0x0018)(Edit, BlueprintVisible, Net, DisableEditOnInstance)
+	TArray<struct FS_ConnectedPlayer>             PlayersConnected;                                  // 0x02E8(0x0010)(Edit, BlueprintVisible, Net, DisableEditOnInstance, RepNotify, ContainsInstancedReference)
+	class FText                                   ServerName;                                        // 0x02F8(0x0018)(Edit, BlueprintVisible, Net, DisableEditOnInstance, RepNotify)
+	bool                                          ReadyForLaunch_;                                   // 0x0310(0x0001)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, RepNotify, NoDestructor)
+	bool                                          Launching_;                                        // 0x0311(0x0001)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, RepNotify, NoDestructor)
+	uint8                                         Pad_312[0x2];                                      // 0x0312(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	class FName                                   CurrentLevel;                                      // 0x0314(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_31C[0x4];                                      // 0x031C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FST_UI_Mission                         CurrentMissionData;                                // 0x0320(0x00A8)(Edit, BlueprintVisible, Net, DisableEditOnInstance, RepNotify, HasGetValueTypeHash)
+	struct FST_UI_Mission                         DefaultMissionData;                                // 0x03C8(0x00A8)(Edit, BlueprintVisible, DisableEditOnInstance, HasGetValueTypeHash)
+	class FString                                 LobbyCode;                                         // 0x0470(0x0010)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, HasGetValueTypeHash)
+	int32                                         MaxPlayers;                                        // 0x0480(0x0004)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, RepNotify, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_484[0x4];                                      // 0x0484(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TMulticastInlineDelegate<void()>              OnChangedDLC;                                      // 0x0488(0x0010)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable)
 
 public:
 	void ExecuteUbergraph_Lobby_GS(int32 EntryPoint);
+	void ReceiveEndPlay(EEndPlayReason EndPlayReason);
 	void ReceiveBeginPlay();
 	void UpdateCanJoin(bool CanJoin);
 	void OnSuccess_BAB015064C915C7C1CCCA3AAB0A02F3B();
@@ -63,6 +67,11 @@ public:
 	void Update_Lobby_VoiceChat(bool CanTalk);
 	void OnRep_CurrentMissionData();
 	void OnRep_MaxPlayers();
+	void ResetToDefaultMission();
+	void ResolveDefaultMissionData();
+	void OnGameStateChangedDLC();
+	void IsValidDefaultLevel(const struct FST_UI_Mission& MissionData, bool* IsValid);
+	void CloseLobby();
 
 public:
 	static class UClass* StaticClass()

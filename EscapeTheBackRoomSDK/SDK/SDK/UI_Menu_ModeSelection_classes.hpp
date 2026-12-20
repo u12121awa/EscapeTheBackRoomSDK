@@ -11,11 +11,11 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
-#include "SlateCore_structs.hpp"
+#include "Backrooms_structs.hpp"
 #include "UMG_structs.hpp"
 #include "UMG_classes.hpp"
 #include "AdvancedSessions_structs.hpp"
-#include "Backrooms_structs.hpp"
+#include "SlateCore_structs.hpp"
 
 
 SDK_NAMESPACE_START
@@ -51,6 +51,7 @@ public:
 
 public:
 	void ExecuteUbergraph_UI_Menu_ModeSelection(int32 EntryPoint);
+	void Destruct();
 	void BndEvt__UI_Menu_ModeSelection_UI_Menu_TheHub_K2Node_ComponentBoundEvent_6_OnHovered__DelegateSignature();
 	void BndEvt__UI_Menu_ModeSelection_UI_Menu_StoryMode_K2Node_ComponentBoundEvent_5_OnHovered__DelegateSignature();
 	void AdjustForNetworkConnectivity();
@@ -79,6 +80,8 @@ public:
 	ESlateVisibility GetVisibilityPremiumFeatureErrorXSX();
 	ESlateVisibility CanPlayOnlineVisbility();
 	void FocusElement(class UUI_Menu_ModeSelection_Element_C* Element);
+	void UpdateHubSelection(bool HasHubDLCAccess);
+	void GetHasHubDLCAccess(bool* HasHubDLCAccess);
 
 public:
 	static class UClass* StaticClass()

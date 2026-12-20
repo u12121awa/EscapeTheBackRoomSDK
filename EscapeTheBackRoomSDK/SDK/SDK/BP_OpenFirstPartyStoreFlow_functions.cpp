@@ -111,19 +111,61 @@ void UBP_OpenFirstPartyStoreFlow_C::GetFirstPartyStoreName(class FString* StoreN
 }
 
 
-// Function BP_OpenFirstPartyStoreFlow.BP_OpenFirstPartyStoreFlow_C.GetPlatformModalMessage
+// Function BP_OpenFirstPartyStoreFlow.BP_OpenFirstPartyStoreFlow_C.GetPlatformMessage
 // (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent, BlueprintPure)
 // Parameters:
-// class FText*                            ModalMessage                                           (Parm, OutParm)
+// class FText*                            PlatformMessage                                        (Parm, OutParm)
 
-void UBP_OpenFirstPartyStoreFlow_C::GetPlatformModalMessage(class FText* ModalMessage)
+void UBP_OpenFirstPartyStoreFlow_C::GetPlatformMessage(class FText* PlatformMessage)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("BP_OpenFirstPartyStoreFlow_C", "GetPlatformModalMessage");
+		Func = Class->GetFunction("BP_OpenFirstPartyStoreFlow_C", "GetPlatformMessage");
 
-	Params::BP_OpenFirstPartyStoreFlow_C_GetPlatformModalMessage Parms{};
+	Params::BP_OpenFirstPartyStoreFlow_C_GetPlatformMessage Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (PlatformMessage != nullptr)
+		*PlatformMessage = std::move(Parms.PlatformMessage);
+}
+
+
+// Function BP_OpenFirstPartyStoreFlow.BP_OpenFirstPartyStoreFlow_C.GetModalTitle
+// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// class FText*                            ModalTitle                                             (Parm, OutParm)
+
+void UBP_OpenFirstPartyStoreFlow_C::GetModalTitle(class FText* ModalTitle)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_OpenFirstPartyStoreFlow_C", "GetModalTitle");
+
+	Params::BP_OpenFirstPartyStoreFlow_C_GetModalTitle Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (ModalTitle != nullptr)
+		*ModalTitle = std::move(Parms.ModalTitle);
+}
+
+
+// Function BP_OpenFirstPartyStoreFlow.BP_OpenFirstPartyStoreFlow_C.GetModalMessage
+// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// class FText*                            ModalMessage                                           (Parm, OutParm)
+
+void UBP_OpenFirstPartyStoreFlow_C::GetModalMessage(class FText* ModalMessage)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_OpenFirstPartyStoreFlow_C", "GetModalMessage");
+
+	Params::BP_OpenFirstPartyStoreFlow_C_GetModalMessage Parms{};
 
 	UObject::ProcessEvent(Func, &Parms);
 

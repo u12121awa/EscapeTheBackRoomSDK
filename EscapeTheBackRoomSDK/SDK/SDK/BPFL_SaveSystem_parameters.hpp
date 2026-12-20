@@ -10,15 +10,15 @@
 
 #include "Basic.hpp"
 
-#include "S_WorldCommon_structs.hpp"
-#include "S_LevelStats_structs.hpp"
-#include "CoreUObject_structs.hpp"
 #include "ST_FlowerRoomSaveData_structs.hpp"
 #include "E_Difficulty_structs.hpp"
+#include "S_LevelStats_structs.hpp"
 #include "S_UploadStatus_structs.hpp"
+#include "CoreUObject_structs.hpp"
 #include "S_Glowstick_Data_structs.hpp"
 #include "S_TV_Data_structs.hpp"
 #include "S_DroppedItem_structs.hpp"
+#include "S_WorldCommon_structs.hpp"
 #include "S_PlayerData_structs.hpp"
 #include "E_Mailbox_structs.hpp"
 
@@ -1265,6 +1265,28 @@ public:
 	class UBP_New_SaveGame_C*                     CallFunc_Load_Game_SaveGame;                       // 0x0010(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	bool                                          CallFunc_Greater_IntInt_ReturnValue;               // 0x0018(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor)
 	bool                                          CallFunc_IsShippingBuild_ReturnValue;              // 0x0019(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor)
+};
+
+// Function /BPFL_SaveSystem/BPFL_SaveSystem_C.SetAfterPartyBodyCollected
+// 0x0020 (0x0020 - 0x0000)
+struct BPFL_SaveSystem_C_SetAfterPartyBodyCollected final
+{
+public:
+	int32                                         BodyPosition;                                      // 0x0000(0x0004)(BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UObject*                                __WorldContext;                                    // 0x0008(0x0008)(BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	bool                                          Temp_bool_Variable;                                // 0x0010(0x0001)(ConstParm, ZeroConstructor, IsPlainOldData, NoDestructor)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UBP_New_SaveGame_C*                     CallFunc_Load_Game_SaveGame;                       // 0x0018(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+};
+
+// Function /BPFL_SaveSystem/BPFL_SaveSystem_C.SetFoundKeyCardAfterparty
+// 0x0010 (0x0010 - 0x0000)
+struct BPFL_SaveSystem_C_SetFoundKeyCardAfterparty final
+{
+public:
+	class UObject*                                __WorldContext;                                    // 0x0000(0x0008)(BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class UBP_New_SaveGame_C*                     CallFunc_Load_Game_SaveGame;                       // 0x0008(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 };
 
 SDK_PARAM_NAMESPACE_END

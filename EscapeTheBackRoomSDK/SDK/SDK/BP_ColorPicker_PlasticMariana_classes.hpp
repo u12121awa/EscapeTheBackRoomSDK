@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
-#include "BP_ColorPicker_classes.hpp"
 #include "Engine_structs.hpp"
 #include "E_GarageColor_structs.hpp"
 #include "SlateCore_structs.hpp"
+#include "BP_ColorPicker_classes.hpp"
 
 
 SDK_NAMESPACE_START

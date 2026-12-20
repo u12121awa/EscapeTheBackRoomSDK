@@ -17,7 +17,7 @@
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass /BP_188_Door.BP_188_Door_C
-// 0x0020 (0x0268 - 0x0248)
+// 0x0030 (0x0278 - 0x0248)
 class ABP_188_Door_C final : public AInteractableActor
 {
 public:
@@ -29,6 +29,8 @@ public:
 	bool                                          IsLocked;                                          // 0x0260(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor)
 	bool                                          IsElectricalCloset;                                // 0x0261(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor)
 	bool                                          IsLaundryRoom;                                     // 0x0262(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor)
+	uint8                                         Pad_263[0x5];                                      // 0x0263(0x0005)(Fixing Size After Last Property [ Dumper-7 ])
+	TMulticastInlineDelegate<void()>              OnDoorOpenedDispatcher;                            // 0x0268(0x0010)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable)
 
 public:
 	void ExecuteUbergraph_BP_188_Door(int32 EntryPoint);

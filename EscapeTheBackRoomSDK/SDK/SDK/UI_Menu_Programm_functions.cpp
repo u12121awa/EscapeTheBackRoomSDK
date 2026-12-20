@@ -36,6 +36,34 @@ void UUI_Menu_Programm_C::ExecuteUbergraph_UI_Menu_Programm(int32 EntryPoint)
 }
 
 
+// Function UI_Menu_Programm.UI_Menu_Programm_C.Destruct
+// (BlueprintCosmetic, Event, Public, BlueprintEvent)
+
+void UUI_Menu_Programm_C::Destruct()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_C", "Destruct");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function UI_Menu_Programm.UI_Menu_Programm_C.OnMissionAssigned
+// (BlueprintCallable, BlueprintEvent)
+
+void UUI_Menu_Programm_C::OnMissionAssigned()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_C", "OnMissionAssigned");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function UI_Menu_Programm.UI_Menu_Programm_C.Tick
 // (BlueprintCosmetic, Event, Public, BlueprintEvent)
 // Parameters:
@@ -75,20 +103,6 @@ void UUI_Menu_Programm_C::ToggleFocus(bool IsFocused)
 	Parms.IsFocused = IsFocused;
 
 	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function UI_Menu_Programm.UI_Menu_Programm_C.SelectMission
-// (BlueprintCallable, BlueprintEvent)
-
-void UUI_Menu_Programm_C::SelectMission()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("UI_Menu_Programm_C", "SelectMission");
-
-	UObject::ProcessEvent(Func, nullptr);
 }
 
 
@@ -174,15 +188,15 @@ void UUI_Menu_Programm_C::BndEvt__UI_Menu_Programm_UI_Menu_Button_K2Node_Compone
 }
 
 
-// Function UI_Menu_Programm.UI_Menu_Programm_C.UpdateMissionList
+// Function UI_Menu_Programm.UI_Menu_Programm_C.InitMissionList
 // (BlueprintCallable, BlueprintEvent)
 
-void UUI_Menu_Programm_C::UpdateMissionList()
+void UUI_Menu_Programm_C::InitMissionList()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("UI_Menu_Programm_C", "UpdateMissionList");
+		Func = Class->GetFunction("UI_Menu_Programm_C", "InitMissionList");
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -202,28 +216,6 @@ void UUI_Menu_Programm_C::UpdateDescription(const struct FST_UI_Mission& Mission
 
 	Params::UI_Menu_Programm_C_UpdateDescription Parms{};
 
-	Parms.Mission = std::move(Mission);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function UI_Menu_Programm.UI_Menu_Programm_C.Select
-// (BlueprintCallable, BlueprintEvent)
-// Parameters:
-// const int32                             Index_0                                                (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-// const struct FST_UI_Mission&            Mission                                                (BlueprintVisible, BlueprintReadOnly, Parm, HasGetValueTypeHash)
-
-void UUI_Menu_Programm_C::Select(const int32 Index_0, const struct FST_UI_Mission& Mission)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("UI_Menu_Programm_C", "Select");
-
-	Params::UI_Menu_Programm_C_Select Parms{};
-
-	Parms.Index_0 = Index_0;
 	Parms.Mission = std::move(Mission);
 
 	UObject::ProcessEvent(Func, &Parms);
@@ -310,12 +302,11 @@ struct FEventReply UUI_Menu_Programm_C::OnKeyDown(const struct FGeometry& MyGeom
 
 
 // Function UI_Menu_Programm.UI_Menu_Programm_C.CustomNavigation
-// (Public, HasOutParams, BlueprintCallable, BlueprintEvent)
+// (Public, BlueprintCallable, BlueprintEvent)
 // Parameters:
 // EUINavigation                           Navigation_0                                           (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-// class UWidget*                          ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
-class UWidget* UUI_Menu_Programm_C::CustomNavigation(EUINavigation Navigation_0)
+void UUI_Menu_Programm_C::CustomNavigation(EUINavigation Navigation_0)
 {
 	static class UFunction* Func = nullptr;
 
@@ -327,8 +318,6 @@ class UWidget* UUI_Menu_Programm_C::CustomNavigation(EUINavigation Navigation_0)
 	Parms.Navigation_0 = Navigation_0;
 
 	UObject::ProcessEvent(Func, &Parms);
-
-	return Parms.ReturnValue;
 }
 
 
@@ -357,23 +346,219 @@ struct FEventReply UUI_Menu_Programm_C::OnPreviewKeyDown(const struct FGeometry&
 }
 
 
-// Function UI_Menu_Programm.UI_Menu_Programm_C.Get_Txt_Description_Text_0
-// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Function UI_Menu_Programm.UI_Menu_Programm_C.SelectMission
+// (Public, BlueprintCallable, BlueprintEvent)
 // Parameters:
-// class FText                             ReturnValue                                            (Parm, OutParm, ReturnParm)
+// int32                                   Index_0                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
-class FText UUI_Menu_Programm_C::Get_Txt_Description_Text_0()
+void UUI_Menu_Programm_C::SelectMission(int32 Index_0)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("UI_Menu_Programm_C", "Get_Txt_Description_Text_0");
+		Func = Class->GetFunction("UI_Menu_Programm_C", "SelectMission");
 
-	Params::UI_Menu_Programm_C_Get_Txt_Description_Text_0 Parms{};
+	Params::UI_Menu_Programm_C_SelectMission Parms{};
+
+	Parms.Index_0 = Index_0;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function UI_Menu_Programm.UI_Menu_Programm_C.SetIsSelected
+// (Protected, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   Index_0                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// bool                                    NewIsSelected                                          (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UUI_Menu_Programm_C::SetIsSelected(int32 Index_0, bool NewIsSelected)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_C", "SetIsSelected");
+
+	Params::UI_Menu_Programm_C_SetIsSelected Parms{};
+
+	Parms.Index_0 = Index_0;
+	Parms.NewIsSelected = NewIsSelected;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function UI_Menu_Programm.UI_Menu_Programm_C.HandleAssignAttempt
+// (Public, BlueprintCallable, BlueprintEvent)
+
+void UUI_Menu_Programm_C::HandleAssignAttempt()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_C", "HandleAssignAttempt");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function UI_Menu_Programm.UI_Menu_Programm_C.AssignMission
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   Index_0                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void UUI_Menu_Programm_C::AssignMission(int32 Index_0)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_C", "AssignMission");
+
+	Params::UI_Menu_Programm_C_AssignMission Parms{};
+
+	Parms.Index_0 = Index_0;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function UI_Menu_Programm.UI_Menu_Programm_C.SetIsAssigned
+// (Protected, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   Index_0                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// bool                                    NewIsAssigned                                          (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UUI_Menu_Programm_C::SetIsAssigned(int32 Index_0, bool NewIsAssigned)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_C", "SetIsAssigned");
+
+	Params::UI_Menu_Programm_C_SetIsAssigned Parms{};
+
+	Parms.Index_0 = Index_0;
+	Parms.NewIsAssigned = NewIsAssigned;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function UI_Menu_Programm.UI_Menu_Programm_C.GetCurrentSelectedWidget
+// (Protected, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// class UUI_Menu_Programm_Mission_C**     SelectedWidget                                         (Parm, OutParm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void UUI_Menu_Programm_C::GetCurrentSelectedWidget(class UUI_Menu_Programm_Mission_C** SelectedWidget)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_C", "GetCurrentSelectedWidget");
+
+	Params::UI_Menu_Programm_C_GetCurrentSelectedWidget Parms{};
 
 	UObject::ProcessEvent(Func, &Parms);
 
-	return Parms.ReturnValue;
+	if (SelectedWidget != nullptr)
+		*SelectedWidget = Parms.SelectedWidget;
+}
+
+
+// Function UI_Menu_Programm.UI_Menu_Programm_C.GetCurrentAssignedWidget
+// (Protected, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// class UUI_Menu_Programm_Mission_C**     SelectedWidget                                         (Parm, OutParm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void UUI_Menu_Programm_C::GetCurrentAssignedWidget(class UUI_Menu_Programm_Mission_C** SelectedWidget)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_C", "GetCurrentAssignedWidget");
+
+	Params::UI_Menu_Programm_C_GetCurrentAssignedWidget Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (SelectedWidget != nullptr)
+		*SelectedWidget = Parms.SelectedWidget;
+}
+
+
+// Function UI_Menu_Programm.UI_Menu_Programm_C.GetInitialAssignedMissionIndex
+// (Protected, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// int32*                                  MissionIndex                                           (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void UUI_Menu_Programm_C::GetInitialAssignedMissionIndex(int32* MissionIndex)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_C", "GetInitialAssignedMissionIndex");
+
+	Params::UI_Menu_Programm_C_GetInitialAssignedMissionIndex Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (MissionIndex != nullptr)
+		*MissionIndex = Parms.MissionIndex;
+}
+
+
+// Function UI_Menu_Programm.UI_Menu_Programm_C.GetInitialSelectedMissionIndex
+// (Protected, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// int32*                                  MissionIndex                                           (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void UUI_Menu_Programm_C::GetInitialSelectedMissionIndex(int32* MissionIndex)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_C", "GetInitialSelectedMissionIndex");
+
+	Params::UI_Menu_Programm_C_GetInitialSelectedMissionIndex Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (MissionIndex != nullptr)
+		*MissionIndex = Parms.MissionIndex;
+}
+
+
+// Function UI_Menu_Programm.UI_Menu_Programm_C.OnStoreModalCompleted
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    StoreInvoked                                           (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UUI_Menu_Programm_C::OnStoreModalCompleted(bool StoreInvoked)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_C", "OnStoreModalCompleted");
+
+	Params::UI_Menu_Programm_C_OnStoreModalCompleted Parms{};
+
+	Parms.StoreInvoked = StoreInvoked;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function UI_Menu_Programm.UI_Menu_Programm_C.RefreshLevelOwnership
+// (Public, BlueprintCallable, BlueprintEvent)
+
+void UUI_Menu_Programm_C::RefreshLevelOwnership()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_Programm_C", "RefreshLevelOwnership");
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 

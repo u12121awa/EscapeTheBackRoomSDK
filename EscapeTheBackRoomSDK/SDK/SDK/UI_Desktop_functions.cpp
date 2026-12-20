@@ -36,6 +36,40 @@ void UUI_Desktop_C::ExecuteUbergraph_UI_Desktop(int32 EntryPoint)
 }
 
 
+// Function UI_Desktop.UI_Desktop_C.ClearAllShortcuts
+// (BlueprintCallable, BlueprintEvent)
+
+void UUI_Desktop_C::ClearAllShortcuts()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Desktop_C", "ClearAllShortcuts");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function UI_Desktop.UI_Desktop_C.SetHostComputer
+// (BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class ABP_Computer_C*                   Computer                                               (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void UUI_Desktop_C::SetHostComputer(class ABP_Computer_C* Computer)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Desktop_C", "SetHostComputer");
+
+	Params::UI_Desktop_C_SetHostComputer Parms{};
+
+	Parms.Computer = Computer;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 // Function UI_Desktop.UI_Desktop_C.PlayClick
 // (BlueprintCallable, BlueprintEvent)
 

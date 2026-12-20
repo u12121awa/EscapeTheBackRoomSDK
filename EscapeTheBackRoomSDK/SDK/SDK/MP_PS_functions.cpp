@@ -470,4 +470,64 @@ void AMP_PS_C::OnRep_Level()
 }
 
 
+// Function MP_PS.MP_PS_C.OnRep_Items_Rep
+// (BlueprintCallable, BlueprintEvent)
+
+void AMP_PS_C::OnRep_Items_Rep()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MP_PS_C", "OnRep_Items_Rep");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function MP_PS.MP_PS_C.HasVestLightItem
+// (Public, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// TArray<class FName>&                    Items                                                  (BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm)
+// bool*                                   HasVestLight                                           (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void AMP_PS_C::HasVestLightItem(TArray<class FName>& Items, bool* HasVestLight)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MP_PS_C", "HasVestLightItem");
+
+	Params::MP_PS_C_HasVestLightItem Parms{};
+
+	Parms.Items = std::move(Items);
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Items = std::move(Parms.Items);
+
+	if (HasVestLight != nullptr)
+		*HasVestLight = Parms.HasVestLight;
+}
+
+
+// Function MP_PS.MP_PS_C.ResetCurrentEquipSlotWithVestLight
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class ABPCharacter_Demo_C*              PlayerCharacter                                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void AMP_PS_C::ResetCurrentEquipSlotWithVestLight(class ABPCharacter_Demo_C* PlayerCharacter)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MP_PS_C", "ResetCurrentEquipSlotWithVestLight");
+
+	Params::MP_PS_C_ResetCurrentEquipSlotWithVestLight Parms{};
+
+	Parms.PlayerCharacter = PlayerCharacter;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 SDK_NAMESPACE_END

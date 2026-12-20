@@ -12,8 +12,8 @@
 
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
-#include "UMG_structs.hpp"
 #include "E_CameraSetting_structs.hpp"
+#include "UMG_structs.hpp"
 
 
 SDK_NAMESPACE_START

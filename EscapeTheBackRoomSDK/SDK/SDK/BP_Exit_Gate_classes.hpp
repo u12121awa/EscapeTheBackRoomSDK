@@ -17,7 +17,7 @@
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass /BP_Exit_Gate.BP_Exit_Gate_C
-// 0x0048 (0x0268 - 0x0220)
+// 0x0050 (0x0270 - 0x0220)
 class ABP_Exit_Gate_C final : public AActor
 {
 public:
@@ -30,6 +30,8 @@ public:
 	class USkeletalMeshComponent*                 SkeletalMesh5;                                     // 0x0250(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
 	class USceneComponent*                        SharedRoot;                                        // 0x0258(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
 	bool                                          IsOpen;                                            // 0x0260(0x0001)(Edit, BlueprintVisible, Net, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	uint8                                         Pad_261[0x7];                                      // 0x0261(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class ALampost_Winter_ForestMaze_C*           LampPost;                                          // 0x0268(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnTemplate, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
 public:
 	void ExecuteUbergraph_BP_Exit_Gate(int32 EntryPoint);

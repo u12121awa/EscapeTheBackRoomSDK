@@ -11,61 +11,36 @@
 #include "Basic.hpp"
 
 #include "Water_structs.hpp"
-#include "AIModule_classes.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
+#include "AIModule_classes.hpp"
+#include "DeveloperSettings_classes.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
 #include "Niagara_classes.hpp"
-#include "DeveloperSettings_classes.hpp"
 
 
 SDK_NAMESPACE_START
 
-// Class /Water.EnvQueryTest_InsideWaterBody
-// 0x0008 (0x0200 - 0x01F8)
-class UEnvQueryTest_InsideWaterBody final : public UEnvQueryTest
+// Class /Water.GerstnerWaterWaveGeneratorBase
+// 0x0000 (0x0028 - 0x0028)
+class UGerstnerWaterWaveGeneratorBase : public UObject
 {
 public:
-	bool                                          bIncludeWaves;                                     // 0x01F8(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bSimpleWaves;                                      // 0x01F9(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIgnoreExclusionVolumes;                           // 0x01FA(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1FB[0x5];                                      // 0x01FB(0x0005)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	void GenerateGerstnerWaves(TArray<struct FGerstnerWave>* OutWaves) const;
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("EnvQueryTest_InsideWaterBody")
+		STATIC_CLASS_IMPL("GerstnerWaterWaveGeneratorBase")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"EnvQueryTest_InsideWaterBody")
+		STATIC_NAME_IMPL(L"GerstnerWaterWaveGeneratorBase")
 	}
-	static class UEnvQueryTest_InsideWaterBody* GetDefaultObj()
+	static class UGerstnerWaterWaveGeneratorBase* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UEnvQueryTest_InsideWaterBody>();
-	}
-};
-
-// Class /Water.WaterWavesAsset
-// 0x0008 (0x0030 - 0x0028)
-class UWaterWavesAsset final : public UObject
-{
-public:
-	class UWaterWaves*                            WaterWaves;                                        // 0x0028(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, PersistentInstance, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("WaterWavesAsset")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"WaterWavesAsset")
-	}
-	static class UWaterWavesAsset* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UWaterWavesAsset>();
+		return GetDefaultObjImpl<UGerstnerWaterWaveGeneratorBase>();
 	}
 };
 
@@ -101,28 +76,6 @@ public:
 	static class UBuoyancyComponent* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UBuoyancyComponent>();
-	}
-};
-
-// Class /Water.GerstnerWaterWaveGeneratorBase
-// 0x0000 (0x0028 - 0x0028)
-class UGerstnerWaterWaveGeneratorBase : public UObject
-{
-public:
-	void GenerateGerstnerWaves(TArray<struct FGerstnerWave>* OutWaves) const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GerstnerWaterWaveGeneratorBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GerstnerWaterWaveGeneratorBase")
-	}
-	static class UGerstnerWaterWaveGeneratorBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGerstnerWaterWaveGeneratorBase>();
 	}
 };
 
@@ -223,6 +176,31 @@ public:
 	static class UConvertWaterBodyActorsCommandlet* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UConvertWaterBodyActorsCommandlet>();
+	}
+};
+
+// Class /Water.EnvQueryTest_InsideWaterBody
+// 0x0008 (0x0200 - 0x01F8)
+class UEnvQueryTest_InsideWaterBody final : public UEnvQueryTest
+{
+public:
+	bool                                          bIncludeWaves;                                     // 0x01F8(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bSimpleWaves;                                      // 0x01F9(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIgnoreExclusionVolumes;                           // 0x01FA(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1FB[0x5];                                      // 0x01FB(0x0005)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("EnvQueryTest_InsideWaterBody")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"EnvQueryTest_InsideWaterBody")
+	}
+	static class UEnvQueryTest_InsideWaterBody* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UEnvQueryTest_InsideWaterBody>();
 	}
 };
 
@@ -961,6 +939,28 @@ public:
 	static class UWaterSubsystem* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UWaterSubsystem>();
+	}
+};
+
+// Class /Water.WaterWavesAsset
+// 0x0008 (0x0030 - 0x0028)
+class UWaterWavesAsset final : public UObject
+{
+public:
+	class UWaterWaves*                            WaterWaves;                                        // 0x0028(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, PersistentInstance, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("WaterWavesAsset")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"WaterWavesAsset")
+	}
+	static class UWaterWavesAsset* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UWaterWavesAsset>();
 	}
 };
 

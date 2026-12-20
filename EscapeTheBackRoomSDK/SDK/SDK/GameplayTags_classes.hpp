@@ -12,9 +12,9 @@
 
 #include "GameplayTags_structs.hpp"
 #include "Engine_classes.hpp"
+#include "DeveloperSettings_classes.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
-#include "DeveloperSettings_classes.hpp"
 
 
 SDK_NAMESPACE_START
@@ -67,6 +67,47 @@ public:
 	static class UBlueprintGameplayTagLibrary* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UBlueprintGameplayTagLibrary>();
+	}
+};
+
+// Class /GameplayTags.EditableGameplayTagQueryExpression
+// 0x0000 (0x0028 - 0x0028)
+class UEditableGameplayTagQueryExpression : public UObject
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("EditableGameplayTagQueryExpression")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"EditableGameplayTagQueryExpression")
+	}
+	static class UEditableGameplayTagQueryExpression* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UEditableGameplayTagQueryExpression>();
+	}
+};
+
+// Class /GameplayTags.EditableGameplayTagQueryExpression_AllExprMatch
+// 0x0010 (0x0038 - 0x0028)
+class UEditableGameplayTagQueryExpression_AllExprMatch final : public UEditableGameplayTagQueryExpression
+{
+public:
+	TArray<class UEditableGameplayTagQueryExpression*> Expressions;                                  // 0x0028(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("EditableGameplayTagQueryExpression_AllExprMatch")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"EditableGameplayTagQueryExpression_AllExprMatch")
+	}
+	static class UEditableGameplayTagQueryExpression_AllExprMatch* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UEditableGameplayTagQueryExpression_AllExprMatch>();
 	}
 };
 
@@ -126,25 +167,6 @@ public:
 	static class UEditableGameplayTagQuery* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UEditableGameplayTagQuery>();
-	}
-};
-
-// Class /GameplayTags.EditableGameplayTagQueryExpression
-// 0x0000 (0x0028 - 0x0028)
-class UEditableGameplayTagQueryExpression : public UObject
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("EditableGameplayTagQueryExpression")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"EditableGameplayTagQueryExpression")
-	}
-	static class UEditableGameplayTagQueryExpression* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UEditableGameplayTagQueryExpression>();
 	}
 };
 
@@ -233,28 +255,6 @@ public:
 	static class UEditableGameplayTagQueryExpression_AnyExprMatch* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UEditableGameplayTagQueryExpression_AnyExprMatch>();
-	}
-};
-
-// Class /GameplayTags.EditableGameplayTagQueryExpression_AllExprMatch
-// 0x0010 (0x0038 - 0x0028)
-class UEditableGameplayTagQueryExpression_AllExprMatch final : public UEditableGameplayTagQueryExpression
-{
-public:
-	TArray<class UEditableGameplayTagQueryExpression*> Expressions;                                  // 0x0028(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("EditableGameplayTagQueryExpression_AllExprMatch")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"EditableGameplayTagQueryExpression_AllExprMatch")
-	}
-	static class UEditableGameplayTagQueryExpression_AllExprMatch* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UEditableGameplayTagQueryExpression_AllExprMatch>();
 	}
 };
 

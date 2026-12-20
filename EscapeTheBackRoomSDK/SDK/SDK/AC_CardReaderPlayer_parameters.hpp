@@ -10,8 +10,8 @@
 
 #include "Basic.hpp"
 
-#include "F_CardInfo_structs.hpp"
 #include "CoreUObject_structs.hpp"
+#include "F_CardInfo_structs.hpp"
 #include "Engine_structs.hpp"
 
 

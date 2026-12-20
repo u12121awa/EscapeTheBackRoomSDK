@@ -36,6 +36,20 @@ void UUI_Menu_ModeSelection_C::ExecuteUbergraph_UI_Menu_ModeSelection(int32 Entr
 }
 
 
+// Function UI_Menu_ModeSelection.UI_Menu_ModeSelection_C.Destruct
+// (BlueprintCosmetic, Event, Public, BlueprintEvent)
+
+void UUI_Menu_ModeSelection_C::Destruct()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_ModeSelection_C", "Destruct");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function UI_Menu_ModeSelection.UI_Menu_ModeSelection_C.BndEvt__UI_Menu_ModeSelection_UI_Menu_TheHub_K2Node_ComponentBoundEvent_6_OnHovered__DelegateSignature
 // (BlueprintEvent)
 
@@ -528,6 +542,47 @@ void UUI_Menu_ModeSelection_C::FocusElement(class UUI_Menu_ModeSelection_Element
 	Parms.Element = Element;
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function UI_Menu_ModeSelection.UI_Menu_ModeSelection_C.UpdateHubSelection
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    HasHubDLCAccess                                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UUI_Menu_ModeSelection_C::UpdateHubSelection(bool HasHubDLCAccess)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_ModeSelection_C", "UpdateHubSelection");
+
+	Params::UI_Menu_ModeSelection_C_UpdateHubSelection Parms{};
+
+	Parms.HasHubDLCAccess = HasHubDLCAccess;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function UI_Menu_ModeSelection.UI_Menu_ModeSelection_C.GetHasHubDLCAccess
+// (Private, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// bool*                                   HasHubDLCAccess                                        (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UUI_Menu_ModeSelection_C::GetHasHubDLCAccess(bool* HasHubDLCAccess)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UI_Menu_ModeSelection_C", "GetHasHubDLCAccess");
+
+	Params::UI_Menu_ModeSelection_C_GetHasHubDLCAccess Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (HasHubDLCAccess != nullptr)
+		*HasHubDLCAccess = Parms.HasHubDLCAccess;
 }
 
 

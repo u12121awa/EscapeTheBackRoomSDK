@@ -10,17 +10,17 @@
 
 #include "Basic.hpp"
 
-#include "Engine_structs.hpp"
 #include "CoreUObject_structs.hpp"
-#include "SlateCore_structs.hpp"
+#include "Engine_structs.hpp"
 #include "UMG_classes.hpp"
+#include "SlateCore_structs.hpp"
 
 
 SDK_NAMESPACE_START
 
 // WidgetBlueprintGeneratedClass /UI_Desktop.UI_Desktop_C
-// 0x0080 (0x02F0 - 0x0270)
-class UUI_Desktop_C final : public UUserWidget
+// 0x0088 (0x02F8 - 0x0270)
+class UUI_Desktop_C : public UUserWidget
 {
 public:
 	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x0270(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
@@ -40,9 +40,12 @@ public:
 	struct FVector2D                              LocalScreenPosition;                               // 0x02DC(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	int32                                         MaxColumns;                                        // 0x02E4(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	class UWidget*                                LastFocusedWidget;                                 // 0x02E8(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class ABP_Computer_C*                         HostComputer;                                      // 0x02F0(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnTemplate, IsPlainOldData, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash)
 
 public:
 	void ExecuteUbergraph_UI_Desktop(int32 EntryPoint);
+	void ClearAllShortcuts();
+	void SetHostComputer(class ABP_Computer_C* Computer);
 	void PlayClick();
 	void RestoreFocus();
 	void InitialFocus();

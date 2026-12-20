@@ -10,20 +10,20 @@
 
 #include "Basic.hpp"
 
-#include "Engine_structs.hpp"
 #include "E_HeadsetType_structs.hpp"
-#include "AdvancedSessions_structs.hpp"
+#include "CoreUObject_structs.hpp"
 #include "E_Difficulty_structs.hpp"
+#include "Engine_structs.hpp"
+#include "E_GameMode_structs.hpp"
 #include "Backrooms_structs.hpp"
 #include "Backrooms_classes.hpp"
-#include "E_GameMode_structs.hpp"
-#include "CoreUObject_structs.hpp"
+#include "AdvancedSessions_structs.hpp"
 
 
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass /BP_MyGameInstance.BP_MyGameInstance_C
-// 0x0208 (0x0480 - 0x0278)
+// 0x0210 (0x0488 - 0x0278)
 class UBP_MyGameInstance_C final : public UFancyGameInstance
 {
 public:
@@ -90,6 +90,8 @@ public:
 	class UFancyTelemetryEventBuilder*            GameplayActivityEndEventBuilder;                   // 0x0470(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	EFancyGameplayActivityEndStatus               GameplayActivityEndStatus;                         // 0x0478(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	bool                                          CanSendDisconnectionEvent;                         // 0x0479(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	uint8                                         Pad_47A[0x6];                                      // 0x047A(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
+	class UDataTable*                             LevelsDataTable;                                   // 0x0480(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
 public:
 	void ExecuteUbergraph_BP_MyGameInstance(int32 EntryPoint);

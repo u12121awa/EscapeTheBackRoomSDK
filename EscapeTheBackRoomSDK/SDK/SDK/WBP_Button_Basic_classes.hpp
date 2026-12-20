@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
-#include "EModifierKeys_structs.hpp"
 #include "Engine_structs.hpp"
-#include "UMG_classes.hpp"
+#include "EModifierKeys_structs.hpp"
 #include "SlateCore_structs.hpp"
+#include "UMG_classes.hpp"
 
 
 SDK_NAMESPACE_START

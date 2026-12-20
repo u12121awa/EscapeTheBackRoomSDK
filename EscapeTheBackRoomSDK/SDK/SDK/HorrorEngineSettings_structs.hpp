@@ -16,11 +16,11 @@
 SDK_NAMESPACE_START
 
 // UserDefinedStruct /HorrorEngineSettings.HorrorEngineSettings
-// 0x00A0 (0x00A0 - 0x0000)
+// 0x00B0 (0x00B0 - 0x0000)
 struct FHorrorEngineSettings final
 {
 public:
-	struct FHorrorEngine_Footstep                 FootstepSoundSettings_7_32F93BE340214E304DD49FB17F5E4051; // 0x0000(0x00A0)(Edit, BlueprintVisible, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FHorrorEngine_Footstep                 FootstepSoundSettings_7_32F93BE340214E304DD49FB17F5E4051; // 0x0000(0x00B0)(Edit, BlueprintVisible, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 };
 
 SDK_NAMESPACE_END

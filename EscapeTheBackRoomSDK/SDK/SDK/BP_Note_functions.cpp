@@ -36,6 +36,20 @@ void ABP_Note_C::ExecuteUbergraph_BP_Note(int32 EntryPoint)
 }
 
 
+// Function BP_Note.BP_Note_C.SetNoteSMTexture
+// (BlueprintCallable, BlueprintEvent)
+
+void ABP_Note_C::SetNoteSMTexture()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_Note_C", "SetNoteSMTexture");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function BP_Note.BP_Note_C.OnActorUsed
 // (Event, Public, BlueprintCallable, BlueprintEvent)
 // Parameters:

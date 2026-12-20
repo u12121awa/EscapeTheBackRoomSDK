@@ -10,23 +10,23 @@
 
 #include "Basic.hpp"
 
-#include "AIModule_structs.hpp"
-#include "AIModule_classes.hpp"
 #include "GameplayTags_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
+#include "HeadMountedDisplay_classes.hpp"
+#include "UMG_classes.hpp"
 #include "Backrooms_structs.hpp"
 #include "AdvancedSessions_structs.hpp"
 #include "AdvancedSessions_classes.hpp"
+#include "XShip_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
-#include "XShip_structs.hpp"
-#include "UMG_classes.hpp"
-#include "DeveloperSettings_classes.hpp"
 #include "InteractiveToolsFramework_structs.hpp"
-#include "SlateCore_structs.hpp"
+#include "AIModule_structs.hpp"
+#include "AIModule_classes.hpp"
+#include "DeveloperSettings_classes.hpp"
 #include "EasyVoiceChat_classes.hpp"
-#include "HeadMountedDisplay_classes.hpp"
+#include "SlateCore_structs.hpp"
 
 
 SDK_NAMESPACE_START
@@ -99,28 +99,31 @@ public:
 	}
 };
 
-// Class /Backrooms.FancyPlayerNamePlatformDecorator
-// 0x0140 (0x0168 - 0x0028)
-class UFancyPlayerNamePlatformDecorator final : public URichTextBlockDecorator
+// Class /Backrooms.FancyMovementComponent
+// 0x0010 (0x0B00 - 0x0AF0)
+class UFancyMovementComponent final : public UCharacterMovementComponent
 {
 public:
-	TMap<class FName, struct FSlateBrush>         CurrentPlatformCachedBrushes;                      // 0x0028(0x0050)(NativeAccessSpecifierPrivate)
-	TMap<class FName, struct FSlateBrush>         CrossPlatformCachedBrushes;                        // 0x0078(0x0050)(NativeAccessSpecifierPrivate)
-	TMap<class FName, struct FFancyPlayerNamePlatformDecoratorStyle> CurrentPlatformIcons;           // 0x00C8(0x0050)(Config, GlobalConfig, NativeAccessSpecifierPrivate)
-	TMap<class FName, struct FFancyPlayerNamePlatformDecoratorStyle> CrossPlayPlatformIcons;         // 0x0118(0x0050)(Config, GlobalConfig, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_AF0[0x4];                                      // 0x0AF0(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         MaxSprintSpeed;                                    // 0x0AF4(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIsSprinting;                                      // 0x0AF8(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_AF9[0x7];                                      // 0x0AF9(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetSprinting(bool Sprint);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("FancyPlayerNamePlatformDecorator")
+		STATIC_CLASS_IMPL("FancyMovementComponent")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"FancyPlayerNamePlatformDecorator")
+		STATIC_NAME_IMPL(L"FancyMovementComponent")
 	}
-	static class UFancyPlayerNamePlatformDecorator* GetDefaultObj()
+	static class UFancyMovementComponent* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UFancyPlayerNamePlatformDecorator>();
+		return GetDefaultObjImpl<UFancyMovementComponent>();
 	}
 };
 
@@ -132,12 +135,14 @@ public:
 	uint8                                         Pad_580[0x70];                                     // 0x0580(0x0070)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
+	void ClearStartSpot();
 	void ClientHUDInit();
 	float GetObjectScreenRadius(class UStaticMeshComponent* MeshComponent);
 	void HandleKickedBP();
 	void OnPlayerTravel();
 	void PrintLevelTimes();
 	void PrintLevelTimesToLog();
+	void ServerDebugKillSelf();
 
 	EInputMode GetInputMode() const;
 
@@ -153,6 +158,48 @@ public:
 	static class AFancyPlayerController* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<AFancyPlayerController>();
+	}
+};
+
+// Class /Backrooms.FancyOnlineInteractionsSubsystem
+// 0x0088 (0x00B8 - 0x0030)
+class UFancyOnlineInteractionsSubsystem final : public UGameInstanceSubsystem
+{
+public:
+	float                                         PlayerReportCooldownSeconds;                       // 0x0030(0x0004)(ZeroConstructor, Config, GlobalConfig, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         PlayerSpeakingCooldownSeconds;                     // 0x0034(0x0004)(ZeroConstructor, Config, GlobalConfig, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TArray<struct FBPUniqueNetId>                 ChatMutedPlayers;                                  // 0x0038(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
+	TArray<struct FBPUniqueNetId>                 VoiceMutedPlayers;                                 // 0x0048(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
+	TMap<struct FUniqueNetIdRepl, float>          LastSpokeTime;                                     // 0x0058(0x0050)(NativeAccessSpecifierPrivate)
+	TArray<TWeakObjectPtr<class UFancyOnlinePlayerStatusHelper>> CreatedHelpers;                     // 0x00A8(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPrivate)
+
+public:
+	class UFancyOnlinePlayerStatusHelper* CreatePlayerStateBoundStatusHelper(const struct FBPUniqueNetId& NetId);
+	class UFancyOnlinePlayerStatusHelper* CreateStaticStatusHelper(const struct FBPUniqueNetId& NetId, const class FString& PlayerName, const EFancyPlatform& Platform);
+	void MarkPlayerTalking(const struct FBPUniqueNetId& NetId);
+	void NotifyDidChange(const struct FBPUniqueNetId& NetId);
+	void SetIsPlayerChatMuted(const struct FBPUniqueNetId& NetId, bool Value);
+	void SetIsPlayerVoiceMuted(const struct FBPUniqueNetId& NetId, bool Value);
+
+	bool GetIsBlocked(const struct FBPUniqueNetId& NetId) const;
+	bool GetIsChatMuted(const struct FBPUniqueNetId& NetId) const;
+	bool GetIsPlayerTalking(const struct FBPUniqueNetId& NetId) const;
+	bool GetIsReportCooldownActive(const struct FBPUniqueNetId& NetId) const;
+	bool GetIsReportedThisSession(const struct FBPUniqueNetId& NetId) const;
+	bool GetIsVoiceMuted(const struct FBPUniqueNetId& NetId) const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancyOnlineInteractionsSubsystem")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancyOnlineInteractionsSubsystem")
+	}
+	static class UFancyOnlineInteractionsSubsystem* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UFancyOnlineInteractionsSubsystem>();
 	}
 };
 
@@ -178,36 +225,30 @@ public:
 	}
 };
 
-// Class /Backrooms.FancyRandomPlacementComponent
-// 0x0050 (0x0100 - 0x00B0)
-class UFancyRandomPlacementComponent final : public UActorComponent
+// Class /Backrooms.FancyPlatformActivities
+// 0x0000 (0x0028 - 0x0028)
+class UFancyPlatformActivities final : public UBlueprintFunctionLibrary
 {
 public:
-	uint8                                         Pad_B0[0x8];                                       // 0x00B0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FPlacementBoxVolume>            PlacementVolumes;                                  // 0x00B8(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
-	ECollisionChannel                             TraceChannel;                                      // 0x00C8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C9[0x3];                                       // 0x00C9(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         MaxPlacementAttempts;                              // 0x00CC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGameplayTagContainer                  RequiredLevelTags;                                 // 0x00D0(0x0020)(Edit, NativeAccessSpecifierPublic)
-	struct FVector                                ReplicatedPlacementLocation;                       // 0x00F0(0x000C)(Net, ZeroConstructor, IsPlainOldData, RepNotify, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bHasReplicatedPlacement;                           // 0x00FC(0x0001)(Net, ZeroConstructor, IsPlainOldData, RepNotify, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_FD[0x3];                                       // 0x00FD(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void OnRep_PlacementLocation();
+	static void EndActivity(const class FString& ActivityName, EActivityCompletionStatus Status);
+	static class FString GetCurrentActivityName();
+	static void ResetAllActiveActivities();
+	static void ResumeActivity(const class FString& ActivityName);
+	static void SetActivityAvailability(const class FString& ActivityName, bool Enabled);
+	static void StartActivity(const class FString& ActivityName);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("FancyRandomPlacementComponent")
+		STATIC_CLASS_IMPL("FancyPlatformActivities")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"FancyRandomPlacementComponent")
+		STATIC_NAME_IMPL(L"FancyPlatformActivities")
 	}
-	static class UFancyRandomPlacementComponent* GetDefaultObj()
+	static class UFancyPlatformActivities* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UFancyRandomPlacementComponent>();
+		return GetDefaultObjImpl<UFancyPlatformActivities>();
 	}
 };
 
@@ -252,33 +293,59 @@ public:
 	}
 };
 
-// Class /Backrooms.FancySaveIndicatorSubsystem
-// 0x0048 (0x0078 - 0x0030)
-class UFancySaveIndicatorSubsystem final : public UGameInstanceSubsystem
+// Class /Backrooms.FancyPlatformUtilsLibrary
+// 0x0000 (0x0028 - 0x0028)
+class UFancyPlatformUtilsLibrary final : public UBlueprintFunctionLibrary
 {
 public:
-	uint8                                         Pad_30[0x8];                                       // 0x0030(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	TSoftClassPtr<class UClass>                   SaveIndicatorWidgetType;                           // 0x0038(0x0028)(Config, GlobalConfig, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	int32                                         SaveIndicatorZOrder;                               // 0x0060(0x0004)(ZeroConstructor, Config, GlobalConfig, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_64[0x4];                                       // 0x0064(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UUserWidget*                            SaveIndicatorWidget;                               // 0x0068(0x0008)(ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class UFancySaveSubsystem*                    FancySaveSubsystem;                                // 0x0070(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	void HandleDiskWritingStateChanged(bool bIsWritingToDisk);
+	static bool AreEOSIDsEqual(const class FString& EOSFormattedIDA, const class FString& EOSFormattedIDB);
+	static struct FBPUniqueNetId BPTryGetPlatformNetIDFromCachedID(const struct FBPUniqueNetId& BPNetID);
+	static class FString CreatePlatformIconRichText(EFancyPlatform PlayerPlatform);
+	static void EndFreeCommunication();
+	static class FString FromBase64(const class FString& inString);
+	static EFancyInputDevice GetCurrentInputDevice();
+	static class FString GetGameVersion();
+	static class APlayerController* GetLocalPlayerController(class UObject* WorldContext);
+	static const EFancyPlatform GetPlatform();
+	static EFancyPlatform GetPlatformFromString(const class FString& PlatformString);
+	static bool IsCompatiblePlatform(EFancyPlatform OtherPlatform);
+	static bool IsConnectedToNetwork();
+	static bool IsConsoleBuild();
+	static bool IsCorrespondingPlatformId(const class FString& EOSFormattedID, const class FString& PlatformFormattedID);
+	static bool IsEditor();
+	static bool IsGDKPartyActive();
+	static bool IsOnAnyNintendoPlatform();
+	static bool IsOnAnySonyPlatform();
+	static bool IsOnAnyXboxPlatform();
+	static bool IsOnline(class UObject* WorldContext);
+	static bool IsOnPS5Platform();
+	static bool IsOnSteam();
+	static bool IsOnSwitch2Platform();
+	static bool IsOnWinGDK();
+	static bool IsOnXboxSeriesPlatform();
+	static bool IsOnXboxSeriesS();
+	static bool IsRunningOnSteamDeck();
+	static bool IsShippingBuild();
+	static void PrintScriptCallstack();
+	static bool SetUsingMultiplayerFeatures(const class APlayerController* PlayerController, bool bUsingMP);
+	static bool ShowCommunicationRestrictedMessage(const class APlayerController* PlayerController);
+	static bool ShowSteamKeyboard(int32 X, int32 Y, int32 Width, int32 Height);
+	static class FString ToBase64(const class FString& inString);
+	static bool TryBeginFreeCommunication();
+	static bool TryParseNetId(const class FString& IDstr, class FString* OutEOSComponent, class FString* OutPlatformComponent, EFancyNetIDFormat* DetectedFormat);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("FancySaveIndicatorSubsystem")
+		STATIC_CLASS_IMPL("FancyPlatformUtilsLibrary")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"FancySaveIndicatorSubsystem")
+		STATIC_NAME_IMPL(L"FancyPlatformUtilsLibrary")
 	}
-	static class UFancySaveIndicatorSubsystem* GetDefaultObj()
+	static class UFancyPlatformUtilsLibrary* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UFancySaveIndicatorSubsystem>();
+		return GetDefaultObjImpl<UFancyPlatformUtilsLibrary>();
 	}
 };
 
@@ -307,37 +374,31 @@ public:
 	}
 };
 
-// Class /Backrooms.FancySaveSubsystem
-// 0x00C0 (0x00F0 - 0x0030)
-class alignas(0x10) UFancySaveSubsystem final : public UGameInstanceSubsystem
+// Class /Backrooms.FancyPlayerCostumeComponent
+// 0x0008 (0x00B8 - 0x00B0)
+class UFancyPlayerCostumeComponent final : public UActorComponent
 {
 public:
-	class UFancySaveIndicatorSubsystem*           SaveIndicatorSubsystem;                            // 0x0030(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         PreDiskWriteDelaySeconds;                          // 0x0038(0x0004)(ZeroConstructor, Config, GlobalConfig, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_3C[0x4];                                       // 0x003C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TMap<class FString, struct FFancySaveGameSlotCacheData> SlotInfoAndCache;                        // 0x0040(0x0050)(NativeAccessSpecifierPrivate)
-	EFancySaveSubsystemFlushingState              FlushingState;                                     // 0x0090(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_91[0x5F];                                      // 0x0091(0x005F)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UCostume*                               AssignedCostume;                                   // 0x00B0(0x0008)(BlueprintVisible, BlueprintReadOnly, Net, ZeroConstructor, IsPlainOldData, RepNotify, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 
 public:
-	bool DeleteGameInSlot(const class FString& SlotName);
-	bool DoesSaveGameExist(const class FString& SlotName);
-	class USaveGame* LoadGameFromSlot(const class FString& SlotName);
-	void SaveGameToCache(const class FString& SlotName, class USaveGame* SaveGame);
-	bool SaveGameToDisk(const class FString& SlotName, class USaveGame* SaveGame);
+	void AssignCostumeRPC(class UCostume* Costume);
+	void HandleLocalCostumeChanged(class UCostume* Costume);
+	void InitCostume();
+	void OnRep_AssignedCostume();
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("FancySaveSubsystem")
+		STATIC_CLASS_IMPL("FancyPlayerCostumeComponent")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"FancySaveSubsystem")
+		STATIC_NAME_IMPL(L"FancyPlayerCostumeComponent")
 	}
-	static class UFancySaveSubsystem* GetDefaultObj()
+	static class UFancyPlayerCostumeComponent* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UFancySaveSubsystem>();
+		return GetDefaultObjImpl<UFancyPlayerCostumeComponent>();
 	}
 };
 
@@ -391,34 +452,6 @@ public:
 	}
 };
 
-// Class /Backrooms.FancySessionUtilsLibrary
-// 0x0000 (0x0028 - 0x0028)
-class UFancySessionUtilsLibrary final : public UBlueprintFunctionLibrary
-{
-public:
-	static struct FSessionPropertyKeyPair CreateSessionPropertyKeyPair_BoolVal(const class FName& Name_0, bool Val);
-	static struct FSessionPropertyKeyPair CreateSessionPropertyKeyPair_IntVal(const class FName& Name_0, int32 Val);
-	static struct FSessionPropertyKeyPair CreateSessionPropertyKeyPair_StringVal(const class FName& Name_0, const class FString& Val);
-	static struct FSessionsSearchSetting CreateSessionsSearchSetting(EOnlineComparisonOpRedux CompareOp, const struct FSessionPropertyKeyPair& Val);
-	static class FString GenerateLobbyCode(int32 NumCharacters);
-	static int32 GetBuildVersionId();
-	static int32 GetMaxPlayersForGameMode(class AGameModeBase* GameMode);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("FancySessionUtilsLibrary")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"FancySessionUtilsLibrary")
-	}
-	static class UFancySessionUtilsLibrary* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UFancySessionUtilsLibrary>();
-	}
-};
-
 // Class /Backrooms.BackroomsBPFunctionLibrary
 // 0x0000 (0x0028 - 0x0028)
 class UBackroomsBPFunctionLibrary final : public UBlueprintFunctionLibrary
@@ -462,28 +495,6 @@ public:
 	static class UBackroomsBPFunctionLibrary* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UBackroomsBPFunctionLibrary>();
-	}
-};
-
-// Class /Backrooms.FancySlateInputPreprocessorSubsystem
-// 0x0010 (0x0040 - 0x0030)
-class UFancySlateInputPreprocessorSubsystem final : public UGameInstanceSubsystem
-{
-public:
-	uint8                                         Pad_30[0x10];                                      // 0x0030(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("FancySlateInputPreprocessorSubsystem")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"FancySlateInputPreprocessorSubsystem")
-	}
-	static class UFancySlateInputPreprocessorSubsystem* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UFancySlateInputPreprocessorSubsystem>();
 	}
 };
 
@@ -688,9 +699,6 @@ public:
 	class FName                                   CostumeCategory;                                   // 0x0048(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	struct FGameplayTag                           OptionalRequiredDLC;                               // 0x0050(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	TArray<struct FCostumeVariant>                Variants;                                          // 0x0058(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NativeAccessSpecifierPublic)
-
-public:
-	static class FString GetCostumeSourceDisplayName(const class UCostume* Costume);
 
 public:
 	static class UClass* StaticClass()
@@ -1063,6 +1071,43 @@ public:
 	}
 };
 
+// Class /Backrooms.EndlessFridge
+// 0x0090 (0x02D8 - 0x0248)
+class AEndlessFridge : public AInteractableActor
+{
+public:
+	class USceneComponent*                        DoorHinge;                                         // 0x0248(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, EditConst, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UStaticMeshComponent*                   DoorMesh;                                          // 0x0250(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, EditConst, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UBoxComponent*                          PlayerTrigger;                                     // 0x0258(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, EditConst, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         DoorAnimationDuration;                             // 0x0260(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         OpenAngle;                                         // 0x0264(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TSoftClassPtr<class UClass>                   DroppedItemClass;                                  // 0x0268(0x0028)(Edit, BlueprintVisible, BlueprintReadOnly, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<struct FTransform>                     ShelfItemTransforms;                               // 0x0290(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, Protected, NativeAccessSpecifierProtected)
+	struct FEndlessFridgeDoorMotion               DoorMotion;                                        // 0x02A0(0x000C)(Net, RepNotify, NoDestructor, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_2AC[0x4];                                      // 0x02AC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class ADroppedItem*>                   ShelfItems;                                        // 0x02B0(0x0010)(ZeroConstructor, Transient, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_2C0[0x18];                                     // 0x02C0(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void OnRep_DoorMotion();
+
+	EEndlessFridgeDoorState GetDoorState() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("EndlessFridge")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"EndlessFridge")
+	}
+	static class AEndlessFridge* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AEndlessFridge>();
+	}
+};
+
 // Class /Backrooms.EnvQueryTest_CheckVisibility
 // 0x0008 (0x0200 - 0x01F8)
 class UEnvQueryTest_CheckVisibility final : public UEnvQueryTest
@@ -1083,6 +1128,28 @@ public:
 	static class UEnvQueryTest_CheckVisibility* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UEnvQueryTest_CheckVisibility>();
+	}
+};
+
+// Class /Backrooms.FancyActorSpawner
+// 0x0008 (0x0228 - 0x0220)
+class AFancyActorSpawner final : public AActor
+{
+public:
+	TSubclassOf<class AActor>                     ActorClass;                                        // 0x0220(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancyActorSpawner")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancyActorSpawner")
+	}
+	static class AFancyActorSpawner* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AFancyActorSpawner>();
 	}
 };
 
@@ -1175,9 +1242,10 @@ public:
 	uint8                                         Pad_201[0x7];                                      // 0x0201(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
 	class USoundBase*                             CarrySound;                                        // 0x0208(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	class USoundBase*                             DropSound;                                         // 0x0210(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TMulticastInlineDelegate<void()>              OnCarry;                                           // 0x0218(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void()>              OnDrop;                                            // 0x0228(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	uint8                                         Pad_238[0x8];                                      // 0x0238(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	bool                                          bAllowFullMovement;                                // 0x0218(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_219[0x7];                                      // 0x0219(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TMulticastInlineDelegate<void()>              OnCarry;                                           // 0x0220(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void()>              OnDrop;                                            // 0x0230(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
 
 public:
 	void OnRep_CurrentCarrier();
@@ -1231,15 +1299,19 @@ public:
 	void ChangeCrosshairVisibility(bool IsVisible);
 	void CheckPawn();
 	void CheckSpawnedItems();
-	void HideItem(bool IsVisible);
+	void ClientInteractionRejected();
+	void ClientInteractionStarted();
+	void HideItem(bool bInHidden);
 	void Interact(class AActor* Actor);
 	void InteractCallBackVR(class AActor* Actor);
 	void KillPlayer(bool bResetInteractable);
 	void OnRep_CanCollide();
 	void OnRep_IsOverlapOnly();
 	void OnSanityUpdate(float Sanity);
+	void RejectInteraction();
 	void SetCanCollide(bool ShouldCollide);
 	void SetIsOverlapOnly(bool ShouldOverlapOnly);
+	void StopLeaning();
 	void StopPushing();
 	void ToggleBlur(bool ShouldBlur);
 	void TogglePlayerLegs(bool IsHidden);
@@ -1291,14 +1363,16 @@ public:
 };
 
 // Class /Backrooms.FancyConfigOverrideSubsystem
-// 0x0008 (0x0038 - 0x0030)
+// 0x0010 (0x0040 - 0x0030)
 class UFancyConfigOverrideSubsystem final : public UGameInstanceSubsystem
 {
 public:
-	uint8                                         Pad_30[0x8];                                       // 0x0030(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_30[0x10];                                      // 0x0030(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
+	void ClearFoliageLODDistanceScaleOverride(uint8 Priority);
 	void ClearSecondaryScreenPercentageOverride(uint8 Priority);
+	void SetFoliageLODDistanceScaleOverride(uint8 Priority, float Value);
 	void SetSecondaryScreenPercentageOverride(uint8 Priority, float Value);
 
 public:
@@ -1374,6 +1448,35 @@ public:
 	}
 };
 
+// Class /Backrooms.FancyDLCCollectible
+// 0x0018 (0x0238 - 0x0220)
+class AFancyDLCCollectible : public AActor
+{
+public:
+	class USceneComponent*                        SceneRoot;                                         // 0x0220(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UStaticMeshComponent*                   CollectibleMeshComponent;                          // 0x0228(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bIsCollectibleVisible;                             // 0x0230(0x0001)(BlueprintVisible, BlueprintReadOnly, Net, ZeroConstructor, IsPlainOldData, RepNotify, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_231[0x7];                                      // 0x0231(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	bool HasUnlockedCollectible();
+	void OnRep_IsCollectibleVisible();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancyDLCCollectible")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancyDLCCollectible")
+	}
+	static class AFancyDLCCollectible* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AFancyDLCCollectible>();
+	}
+};
+
 // Class /Backrooms.FancyDLCConfig
 // 0x0050 (0x0088 - 0x0038)
 class UFancyDLCConfig final : public UDeveloperSettings
@@ -1396,6 +1499,82 @@ public:
 	}
 };
 
+// Class /Backrooms.FancyDLCLevelConfig
+// 0x0080 (0x00B0 - 0x0030)
+class UFancyDLCLevelConfig final : public UDataAsset
+{
+public:
+	TSoftObjectPtr<class UWorld>                  DestinationLevel;                                  // 0x0030(0x0028)(Edit, BlueprintVisible, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSoftObjectPtr<class UWorld>                  StreamedSubLevel;                                  // 0x0058(0x0028)(Edit, BlueprintVisible, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FTransform                             OffsetTransform;                                   // 0x0080(0x0030)(Edit, BlueprintVisible, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancyDLCLevelConfig")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancyDLCLevelConfig")
+	}
+	static class UFancyDLCLevelConfig* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UFancyDLCLevelConfig>();
+	}
+};
+
+// Class /Backrooms.FancyDLCHubPortalActor
+// 0x0068 (0x0288 - 0x0220)
+class AFancyDLCHubPortalActor : public AActor
+{
+public:
+	class USceneComponent*                        SceneRoot;                                         // 0x0220(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UStaticMeshComponent*                   PortalFrameComponent;                              // 0x0228(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UStaticMeshComponent*                   PortalWallComponent;                               // 0x0230(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UBoxComponent*                          TransitionOverlapComponent;                        // 0x0238(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UMaterialInstance*                      ActivatedPortalMaterial;                           // 0x0240(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<class UFancyDLCLevelConfig*>           AvailableDLCs;                                     // 0x0248(0x0010)(Edit, BlueprintVisible, ZeroConstructor, Protected, NativeAccessSpecifierProtected)
+	class UDataTable*                             LevelsDataTable;                                   // 0x0258(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UFancyDLCLevelConfig*                   PortalDestinationConfig;                           // 0x0260(0x0008)(BlueprintVisible, BlueprintReadOnly, Net, ZeroConstructor, IsPlainOldData, RepNotify, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class ULevelStreamingDynamic*                 CurrentLevelStreamed;                              // 0x0268(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class ULevelStreaming*                        CurrentLevelLoaded;                                // 0x0270(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bUseManualLevelUnload;                             // 0x0278(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bUsePersistentLevels;                              // 0x0279(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bIsExitZone;                                       // 0x027A(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_27B[0x1];                                      // 0x027B(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
+	class FName                                   DestinationMap;                                    // 0x027C(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_284[0x4];                                      // 0x0284(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void CheckGlobalDLCState();
+	void CheckGlobalDLCState_Blueprint();
+	void OnGameStateGrantedDLCChanged();
+	void OnPlayerLeftTransitionZone(class UPrimitiveComponent* OverlappedComponent, class AActor* OtherActor, class UPrimitiveComponent* OtherComp, int32 OtherBodyIndex);
+	void OnPlayerWalkedThroughPortal(class UPrimitiveComponent* OverlappedComponent, class AActor* OtherActor, class UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const struct FHitResult& SweepResult);
+	void OnRep_PortalDestination();
+	void PlayerEnteredPortal();
+	void PlayerLeftPortal();
+	void SetCurrentPortalDestination(class UFancyDLCLevelConfig* NewPortalDestination);
+	void SetupPlayerStateBinding();
+	bool UnloadCurrentStreamedLevel();
+	void UpdatePortalEffect(const bool bShouldActivatePortal);
+	void UpdatePortalState(const bool bShouldActivatePortal);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancyDLCHubPortalActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancyDLCHubPortalActor")
+	}
+	static class AFancyDLCHubPortalActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AFancyDLCHubPortalActor>();
+	}
+};
+
 // Class /Backrooms.FancyDLCSubsystem
 // 0x0050 (0x0080 - 0x0030)
 class UFancyDLCSubsystem final : public UGameInstanceSubsystem
@@ -1411,6 +1590,7 @@ public:
 	bool DoesUserHaveDLC(const struct FGameplayTag& DLCTag) const;
 	const struct FGameplayTagContainer GetGrantedDLC() const;
 	const struct FGameplayTagContainer GetPreviousGrantedDLC() const;
+	bool InvokeStoreForBaseProduct() const;
 	bool InvokeStoreForDLC(const struct FGameplayTag& DLCTag) const;
 	bool WasDLCGrantedOnLastUpdate(const struct FGameplayTag& DLCTag) const;
 
@@ -1582,6 +1762,35 @@ public:
 	}
 };
 
+// Class /Backrooms.FancyGameState
+// 0x0030 (0x02C0 - 0x0290)
+class AFancyGameState : public AGameState
+{
+public:
+	TMulticastInlineDelegate<void()>              OnGameStateChangedGrantedDLC;                      // 0x0290(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	struct FGameplayTagContainer                  GrantedDLC;                                        // 0x02A0(0x0020)(BlueprintVisible, BlueprintReadOnly, Net, RepNotify, Protected, NativeAccessSpecifierProtected)
+
+public:
+	static bool DoesHostHaveDLC(class UObject* WorldContextObject, const struct FGameplayTag& DLCTag);
+
+	void HandleDLCChanged();
+	void OnRep_GrantedDLC();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancyGameState")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancyGameState")
+	}
+	static class AFancyGameState* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AFancyGameState>();
+	}
+};
+
 // Class /Backrooms.FancyGDKCalcCannotCommunicateWithProxy
 // 0x0050 (0x0080 - 0x0030)
 class UFancyGDKCalcCannotCommunicateWithProxy final : public UOnlineBlueprintCallProxyBase
@@ -1684,6 +1893,36 @@ public:
 	static class UFancyJoinSessionCallbackProxy* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UFancyJoinSessionCallbackProxy>();
+	}
+};
+
+// Class /Backrooms.FancyKokoPortal
+// 0x0028 (0x0248 - 0x0220)
+class AFancyKokoPortal : public AActor
+{
+public:
+	class USceneComponent*                        SceneRoot;                                         // 0x0220(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UStaticMeshComponent*                   PortalFrameComponent;                              // 0x0228(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UStaticMeshComponent*                   PortalWallComponent;                               // 0x0230(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UMaterialInstance*                      BasePortalMaterial;                                // 0x0238(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UMaterialInstance*                      ActivatedPortalMaterial;                           // 0x0240(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	void SwitchLevel(const TArray<TSoftObjectPtr<class UWorld>>& InToLoad, const TArray<TSoftObjectPtr<class UWorld>>& InToUnLoad);
+	void SwitchLevelsMulticast(const TArray<TSoftObjectPtr<class UWorld>>& InToLoad, const TArray<TSoftObjectPtr<class UWorld>>& InToUnLoad);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancyKokoPortal")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancyKokoPortal")
+	}
+	static class AFancyKokoPortal* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<AFancyKokoPortal>();
 	}
 };
 
@@ -1836,76 +2075,6 @@ public:
 	}
 };
 
-// Class /Backrooms.FancyMovementComponent
-// 0x0010 (0x0B00 - 0x0AF0)
-class UFancyMovementComponent final : public UCharacterMovementComponent
-{
-public:
-	uint8                                         Pad_AF0[0x4];                                      // 0x0AF0(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         MaxSprintSpeed;                                    // 0x0AF4(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIsSprinting;                                      // 0x0AF8(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_AF9[0x7];                                      // 0x0AF9(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetSprinting(bool Sprint);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("FancyMovementComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"FancyMovementComponent")
-	}
-	static class UFancyMovementComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UFancyMovementComponent>();
-	}
-};
-
-// Class /Backrooms.FancyOnlineInteractionsSubsystem
-// 0x0088 (0x00B8 - 0x0030)
-class UFancyOnlineInteractionsSubsystem final : public UGameInstanceSubsystem
-{
-public:
-	float                                         PlayerReportCooldownSeconds;                       // 0x0030(0x0004)(ZeroConstructor, Config, GlobalConfig, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         PlayerSpeakingCooldownSeconds;                     // 0x0034(0x0004)(ZeroConstructor, Config, GlobalConfig, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TArray<struct FBPUniqueNetId>                 ChatMutedPlayers;                                  // 0x0038(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
-	TArray<struct FBPUniqueNetId>                 VoiceMutedPlayers;                                 // 0x0048(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
-	TMap<struct FUniqueNetIdRepl, float>          LastSpokeTime;                                     // 0x0058(0x0050)(NativeAccessSpecifierPrivate)
-	TArray<TWeakObjectPtr<class UFancyOnlinePlayerStatusHelper>> CreatedHelpers;                     // 0x00A8(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPrivate)
-
-public:
-	class UFancyOnlinePlayerStatusHelper* CreatePlayerStateBoundStatusHelper(const struct FBPUniqueNetId& NetId);
-	class UFancyOnlinePlayerStatusHelper* CreateStaticStatusHelper(const struct FBPUniqueNetId& NetId, const class FString& PlayerName, const EFancyPlatform& Platform);
-	void MarkPlayerTalking(const struct FBPUniqueNetId& NetId);
-	void NotifyDidChange(const struct FBPUniqueNetId& NetId);
-	void SetIsPlayerChatMuted(const struct FBPUniqueNetId& NetId, bool Value);
-	void SetIsPlayerVoiceMuted(const struct FBPUniqueNetId& NetId, bool Value);
-
-	bool GetIsBlocked(const struct FBPUniqueNetId& NetId) const;
-	bool GetIsChatMuted(const struct FBPUniqueNetId& NetId) const;
-	bool GetIsPlayerTalking(const struct FBPUniqueNetId& NetId) const;
-	bool GetIsReportCooldownActive(const struct FBPUniqueNetId& NetId) const;
-	bool GetIsReportedThisSession(const struct FBPUniqueNetId& NetId) const;
-	bool GetIsVoiceMuted(const struct FBPUniqueNetId& NetId) const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("FancyOnlineInteractionsSubsystem")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"FancyOnlineInteractionsSubsystem")
-	}
-	static class UFancyOnlineInteractionsSubsystem* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UFancyOnlineInteractionsSubsystem>();
-	}
-};
-
 // Class /Backrooms.FancyOnlinePlayerStatusHelper
 // 0x0068 (0x0090 - 0x0028)
 class UFancyOnlinePlayerStatusHelper final : public UObject
@@ -1955,113 +2124,28 @@ public:
 	}
 };
 
-// Class /Backrooms.FancyPlatformActivities
-// 0x0000 (0x0028 - 0x0028)
-class UFancyPlatformActivities final : public UBlueprintFunctionLibrary
+// Class /Backrooms.FancyPlayerNamePlatformDecorator
+// 0x0140 (0x0168 - 0x0028)
+class UFancyPlayerNamePlatformDecorator final : public URichTextBlockDecorator
 {
 public:
-	static void EndActivity(const class FString& ActivityName, EActivityCompletionStatus Status);
-	static class FString GetCurrentActivityName();
-	static void ResetAllActiveActivities();
-	static void ResumeActivity(const class FString& ActivityName);
-	static void SetActivityAvailability(const class FString& ActivityName, bool Enabled);
-	static void StartActivity(const class FString& ActivityName);
+	TMap<class FName, struct FSlateBrush>         CurrentPlatformCachedBrushes;                      // 0x0028(0x0050)(NativeAccessSpecifierPrivate)
+	TMap<class FName, struct FSlateBrush>         CrossPlatformCachedBrushes;                        // 0x0078(0x0050)(NativeAccessSpecifierPrivate)
+	TMap<class FName, struct FFancyPlayerNamePlatformDecoratorStyle> CurrentPlatformIcons;           // 0x00C8(0x0050)(Config, GlobalConfig, NativeAccessSpecifierPrivate)
+	TMap<class FName, struct FFancyPlayerNamePlatformDecoratorStyle> CrossPlayPlatformIcons;         // 0x0118(0x0050)(Config, GlobalConfig, NativeAccessSpecifierPrivate)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("FancyPlatformActivities")
+		STATIC_CLASS_IMPL("FancyPlayerNamePlatformDecorator")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"FancyPlatformActivities")
+		STATIC_NAME_IMPL(L"FancyPlayerNamePlatformDecorator")
 	}
-	static class UFancyPlatformActivities* GetDefaultObj()
+	static class UFancyPlayerNamePlatformDecorator* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UFancyPlatformActivities>();
-	}
-};
-
-// Class /Backrooms.FancyPlatformUtilsLibrary
-// 0x0000 (0x0028 - 0x0028)
-class UFancyPlatformUtilsLibrary final : public UBlueprintFunctionLibrary
-{
-public:
-	static bool AreEOSIDsEqual(const class FString& EOSFormattedIDA, const class FString& EOSFormattedIDB);
-	static struct FBPUniqueNetId BPTryGetPlatformNetIDFromCachedID(const struct FBPUniqueNetId& BPNetID);
-	static class FString CreatePlatformIconRichText(EFancyPlatform PlayerPlatform);
-	static void EndFreeCommunication();
-	static class FString FromBase64(const class FString& inString);
-	static EFancyInputDevice GetCurrentInputDevice();
-	static class FString GetGameVersion();
-	static class APlayerController* GetLocalPlayerController(class UObject* WorldContext);
-	static const EFancyPlatform GetPlatform();
-	static EFancyPlatform GetPlatformFromString(const class FString& PlatformString);
-	static bool IsCompatiblePlatform(EFancyPlatform OtherPlatform);
-	static bool IsConnectedToNetwork();
-	static bool IsConsoleBuild();
-	static bool IsCorrespondingPlatformId(const class FString& EOSFormattedID, const class FString& PlatformFormattedID);
-	static bool IsEditor();
-	static bool IsGDKPartyActive();
-	static bool IsOnAnyNintendoPlatform();
-	static bool IsOnAnySonyPlatform();
-	static bool IsOnAnyXboxPlatform();
-	static bool IsOnline(class UObject* WorldContext);
-	static bool IsOnPS5Platform();
-	static bool IsOnSteam();
-	static bool IsOnSwitch2Platform();
-	static bool IsOnWinGDK();
-	static bool IsOnXboxSeriesPlatform();
-	static bool IsOnXboxSeriesS();
-	static bool IsRunningOnSteamDeck();
-	static bool IsShippingBuild();
-	static void PrintScriptCallstack();
-	static bool SetUsingMultiplayerFeatures(const class APlayerController* PlayerController, bool bUsingMP);
-	static bool ShowCommunicationRestrictedMessage(const class APlayerController* PlayerController);
-	static bool ShowSteamKeyboard(int32 X, int32 Y, int32 Width, int32 Height);
-	static class FString ToBase64(const class FString& inString);
-	static bool TryBeginFreeCommunication();
-	static bool TryParseNetId(const class FString& IDstr, class FString* OutEOSComponent, class FString* OutPlatformComponent, EFancyNetIDFormat* DetectedFormat);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("FancyPlatformUtilsLibrary")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"FancyPlatformUtilsLibrary")
-	}
-	static class UFancyPlatformUtilsLibrary* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UFancyPlatformUtilsLibrary>();
-	}
-};
-
-// Class /Backrooms.FancyPlayerCostumeComponent
-// 0x0008 (0x00B8 - 0x00B0)
-class UFancyPlayerCostumeComponent final : public UActorComponent
-{
-public:
-	class UCostume*                               AssignedCostume;                                   // 0x00B0(0x0008)(BlueprintVisible, BlueprintReadOnly, Net, ZeroConstructor, IsPlainOldData, RepNotify, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-
-public:
-	void AssignCostumeRPC(class UCostume* Costume);
-	void HandleLocalCostumeChanged(class UCostume* Costume);
-	void OnRep_AssignedCostume();
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("FancyPlayerCostumeComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"FancyPlayerCostumeComponent")
-	}
-	static class UFancyPlayerCostumeComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UFancyPlayerCostumeComponent>();
+		return GetDefaultObjImpl<UFancyPlayerNamePlatformDecorator>();
 	}
 };
 
@@ -2105,6 +2189,172 @@ public:
 	static class AFancyPlayerState* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<AFancyPlayerState>();
+	}
+};
+
+// Class /Backrooms.FancyRandomPlacementComponent
+// 0x0050 (0x0100 - 0x00B0)
+class UFancyRandomPlacementComponent final : public UActorComponent
+{
+public:
+	uint8                                         Pad_B0[0x8];                                       // 0x00B0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FPlacementBoxVolume>            PlacementVolumes;                                  // 0x00B8(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+	ECollisionChannel                             TraceChannel;                                      // 0x00C8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C9[0x3];                                       // 0x00C9(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         MaxPlacementAttempts;                              // 0x00CC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGameplayTagContainer                  RequiredLevelTags;                                 // 0x00D0(0x0020)(Edit, NativeAccessSpecifierPublic)
+	struct FVector                                ReplicatedPlacementLocation;                       // 0x00F0(0x000C)(Net, ZeroConstructor, IsPlainOldData, RepNotify, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bHasReplicatedPlacement;                           // 0x00FC(0x0001)(Net, ZeroConstructor, IsPlainOldData, RepNotify, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_FD[0x3];                                       // 0x00FD(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void OnRep_PlacementLocation();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancyRandomPlacementComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancyRandomPlacementComponent")
+	}
+	static class UFancyRandomPlacementComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UFancyRandomPlacementComponent>();
+	}
+};
+
+// Class /Backrooms.FancySaveIndicatorSubsystem
+// 0x0048 (0x0078 - 0x0030)
+class UFancySaveIndicatorSubsystem final : public UGameInstanceSubsystem
+{
+public:
+	uint8                                         Pad_30[0x8];                                       // 0x0030(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	TSoftClassPtr<class UClass>                   SaveIndicatorWidgetType;                           // 0x0038(0x0028)(Config, GlobalConfig, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	int32                                         SaveIndicatorZOrder;                               // 0x0060(0x0004)(ZeroConstructor, Config, GlobalConfig, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_64[0x4];                                       // 0x0064(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UUserWidget*                            SaveIndicatorWidget;                               // 0x0068(0x0008)(ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class UFancySaveSubsystem*                    FancySaveSubsystem;                                // 0x0070(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	void HandleDiskWritingStateChanged(bool bIsWritingToDisk);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancySaveIndicatorSubsystem")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancySaveIndicatorSubsystem")
+	}
+	static class UFancySaveIndicatorSubsystem* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UFancySaveIndicatorSubsystem>();
+	}
+};
+
+// Class /Backrooms.FancySaveSubsystem
+// 0x00C0 (0x00F0 - 0x0030)
+class alignas(0x10) UFancySaveSubsystem final : public UGameInstanceSubsystem
+{
+public:
+	class UFancySaveIndicatorSubsystem*           SaveIndicatorSubsystem;                            // 0x0030(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         PreDiskWriteDelaySeconds;                          // 0x0038(0x0004)(ZeroConstructor, Config, GlobalConfig, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_3C[0x4];                                       // 0x003C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TMap<class FString, struct FFancySaveGameSlotCacheData> SlotInfoAndCache;                        // 0x0040(0x0050)(NativeAccessSpecifierPrivate)
+	EFancySaveSubsystemFlushingState              FlushingState;                                     // 0x0090(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_91[0x5F];                                      // 0x0091(0x005F)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	bool DeleteGameInSlot(const class FString& SlotName);
+	bool DoesSaveGameExist(const class FString& SlotName);
+	class USaveGame* LoadGameFromSlot(const class FString& SlotName);
+	void SaveGameToCache(const class FString& SlotName, class USaveGame* SaveGame);
+	bool SaveGameToDisk(const class FString& SlotName, class USaveGame* SaveGame);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancySaveSubsystem")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancySaveSubsystem")
+	}
+	static class UFancySaveSubsystem* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UFancySaveSubsystem>();
+	}
+};
+
+// Class /Backrooms.FancySessionUtilsLibrary
+// 0x0000 (0x0028 - 0x0028)
+class UFancySessionUtilsLibrary final : public UBlueprintFunctionLibrary
+{
+public:
+	static struct FSessionPropertyKeyPair CreateSessionPropertyKeyPair_BoolVal(const class FName& Name_0, bool Val);
+	static struct FSessionPropertyKeyPair CreateSessionPropertyKeyPair_IntVal(const class FName& Name_0, int32 Val);
+	static struct FSessionPropertyKeyPair CreateSessionPropertyKeyPair_StringVal(const class FName& Name_0, const class FString& Val);
+	static struct FSessionsSearchSetting CreateSessionsSearchSetting(EOnlineComparisonOpRedux CompareOp, const struct FSessionPropertyKeyPair& Val);
+	static class FString GenerateLobbyCode(int32 NumCharacters);
+	static int32 GetBuildVersionId();
+	static int32 GetMaxPlayersForGameMode(class AGameModeBase* GameMode);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancySessionUtilsLibrary")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancySessionUtilsLibrary")
+	}
+	static class UFancySessionUtilsLibrary* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UFancySessionUtilsLibrary>();
+	}
+};
+
+// Class /Backrooms.FancySlateInputPreprocessorSubsystem
+// 0x0010 (0x0040 - 0x0030)
+class UFancySlateInputPreprocessorSubsystem final : public UGameInstanceSubsystem
+{
+public:
+	uint8                                         Pad_30[0x10];                                      // 0x0030(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancySlateInputPreprocessorSubsystem")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancySlateInputPreprocessorSubsystem")
+	}
+	static class UFancySlateInputPreprocessorSubsystem* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UFancySlateInputPreprocessorSubsystem>();
+	}
+};
+
+// Class /Backrooms.FancySpawnPreviewComponent
+// 0x0000 (0x0230 - 0x0230)
+class UFancySpawnPreviewComponent final : public UChildActorComponent
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancySpawnPreviewComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancySpawnPreviewComponent")
+	}
+	static class UFancySpawnPreviewComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UFancySpawnPreviewComponent>();
 	}
 };
 
@@ -2223,6 +2473,29 @@ public:
 	static class UFancyTelemetrySubsystem* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UFancyTelemetrySubsystem>();
+	}
+};
+
+// Class /Backrooms.FancyUIUtilsLibrary
+// 0x0000 (0x0028 - 0x0028)
+class UFancyUIUtilsLibrary final : public UBlueprintFunctionLibrary
+{
+public:
+	static class FString GetEnumSourceDisplayName(const class UEnum* Enum, uint8 Value);
+	static class FString GetOriginalString(const class FText& Text);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancyUIUtilsLibrary")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancyUIUtilsLibrary")
+	}
+	static class UFancyUIUtilsLibrary* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UFancyUIUtilsLibrary>();
 	}
 };
 
@@ -2516,6 +2789,29 @@ public:
 	static class UFancyVotingComponent* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UFancyVotingComponent>();
+	}
+};
+
+// Class /Backrooms.FancyZoneRandomizationLibrary
+// 0x0000 (0x0028 - 0x0028)
+class UFancyZoneRandomizationLibrary final : public UBlueprintFunctionLibrary
+{
+public:
+	static struct FFancyZonePickResult PickAcrossZones(const TArray<class AActor*>& Candidates, int32 DesiredCount, int32 DefaultMaxPerZone, const TMap<class FName, int32>& MaxPerZoneOverrides, class FName ZoneTagPrefix, class FName SubGroupTagPrefix, int32 Seed, bool bReportToScreen);
+	static TArray<int32> RollUniqueInts(int32 Count, int32 Min, int32 Max, const TArray<int32>& Exclude, int32 Seed, bool bReportToScreen);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("FancyZoneRandomizationLibrary")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"FancyZoneRandomizationLibrary")
+	}
+	static class UFancyZoneRandomizationLibrary* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UFancyZoneRandomizationLibrary>();
 	}
 };
 

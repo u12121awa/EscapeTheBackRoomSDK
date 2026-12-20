@@ -48,12 +48,14 @@ public:
 	void StartVoice();
 	void OC_Create_MapTravel_Loadingscreen(class FName Map);
 	void OC_KickedFromLobby();
+	void ReceiveEndPlay(EEndPlayReason EndPlayReason);
 	void OC_Update_ConnectedPlayersList(const TArray<struct FS_ConnectedPlayer>& ConnectedPlayers_0);
 	void OC_Update_ServerName(const class FText& ServerName_0);
 	void OC_Launchevent(bool IsLaunchingGame_0);
 	void OC_Update_ReadyUpButton(const class FText& Text, bool WarningState_, bool HideButton_);
 	void OC_Update_LobbyStatusIndicator(ESlateVisibility CircularThrobber_Visibility, const class FText& LobbyStatus_Text);
 	void MC_LoadingScreen();
+	void ReceiveBeginPlay();
 	void InpActEvt_Talk_K2Node_InputActionEvent_0(const struct FKey& Key);
 	void InpActEvt_Talk_K2Node_InputActionEvent_1(const struct FKey& Key);
 	void InpActEvt_Chat_K2Node_InputActionEvent_2(const struct FKey& Key);
@@ -74,8 +76,6 @@ public:
 	void CreateLoadingScreen(const class FText& LoadingScreen_FeedbackText, class UTexture2D* LoadingScreen_Image);
 	void Update_PlayerSpeaking(bool IsSpeaking, const struct FBPUniqueNetId& UniqueId);
 	void OnRep_CanTalk();
-	void ReceiveEndPlay(EEndPlayReason EndPlayReason);
-	void ReceiveBeginPlay();
 
 public:
 	static class UClass* StaticClass()

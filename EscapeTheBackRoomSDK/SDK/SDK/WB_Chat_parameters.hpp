@@ -10,13 +10,13 @@
 
 #include "Basic.hpp"
 
-#include "S_ChatMessage_structs.hpp"
-#include "InputCore_structs.hpp"
-#include "UMG_structs.hpp"
 #include "SlateCore_structs.hpp"
-#include "CoreUObject_structs.hpp"
-#include "AdvancedSessions_structs.hpp"
+#include "InputCore_structs.hpp"
 #include "Backrooms_structs.hpp"
+#include "UMG_structs.hpp"
+#include "CoreUObject_structs.hpp"
+#include "S_ChatMessage_structs.hpp"
+#include "AdvancedSessions_structs.hpp"
 
 
 SDK_NAMESPACE_START

@@ -427,6 +427,50 @@ void AInteractablePawn::ToggleMouse(bool bHide)
 }
 
 
+// Function Backrooms.FancyMovementComponent.SetSprinting
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// bool                                    Sprint                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UFancyMovementComponent::SetSprinting(bool Sprint)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyMovementComponent", "SetSprinting");
+
+	Params::FancyMovementComponent_SetSprinting Parms{};
+
+	Parms.Sprint = Sprint;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyPlayerController.ClearStartSpot
+// (Final, Native, Public, BlueprintCallable)
+
+void AFancyPlayerController::ClearStartSpot()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyPlayerController", "ClearStartSpot");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function Backrooms.FancyPlayerController.ClientHUDInit
 // (BlueprintCosmetic, Event, Protected, BlueprintEvent)
 
@@ -535,6 +579,25 @@ void AFancyPlayerController::PrintLevelTimesToLog()
 }
 
 
+// Function Backrooms.FancyPlayerController.ServerDebugKillSelf
+// (Net, NetReliable, Native, Event, Public, NetServer)
+
+void AFancyPlayerController::ServerDebugKillSelf()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyPlayerController", "ServerDebugKillSelf");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function Backrooms.FancyPlayerController.GetInputMode
 // (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
 // Parameters:
@@ -560,20 +623,481 @@ EInputMode AFancyPlayerController::GetInputMode() const
 }
 
 
-// Function Backrooms.FancyRandomPlacementComponent.OnRep_PlacementLocation
-// (Final, Native, Protected)
+// Function Backrooms.FancyOnlineInteractionsSubsystem.CreatePlayerStateBoundStatusHelper
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// class UFancyOnlinePlayerStatusHelper*   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UFancyRandomPlacementComponent::OnRep_PlacementLocation()
+class UFancyOnlinePlayerStatusHelper* UFancyOnlineInteractionsSubsystem::CreatePlayerStateBoundStatusHelper(const struct FBPUniqueNetId& NetId)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("FancyRandomPlacementComponent", "OnRep_PlacementLocation");
+		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "CreatePlayerStateBoundStatusHelper");
+
+	Params::FancyOnlineInteractionsSubsystem_CreatePlayerStateBoundStatusHelper Parms{};
+
+	Parms.NetId = std::move(NetId);
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
 
-	UObject::ProcessEvent(Func, nullptr);
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyOnlineInteractionsSubsystem.CreateStaticStatusHelper
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// const class FString&                    PlayerName                                             (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const EFancyPlatform&                   Platform                                               (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UFancyOnlinePlayerStatusHelper*   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class UFancyOnlinePlayerStatusHelper* UFancyOnlineInteractionsSubsystem::CreateStaticStatusHelper(const struct FBPUniqueNetId& NetId, const class FString& PlayerName, const EFancyPlatform& Platform)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "CreateStaticStatusHelper");
+
+	Params::FancyOnlineInteractionsSubsystem_CreateStaticStatusHelper Parms{};
+
+	Parms.NetId = std::move(NetId);
+	Parms.PlayerName = std::move(PlayerName);
+	Parms.Platform = Platform;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyOnlineInteractionsSubsystem.MarkPlayerTalking
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UFancyOnlineInteractionsSubsystem::MarkPlayerTalking(const struct FBPUniqueNetId& NetId)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "MarkPlayerTalking");
+
+	Params::FancyOnlineInteractionsSubsystem_MarkPlayerTalking Parms{};
+
+	Parms.NetId = std::move(NetId);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyOnlineInteractionsSubsystem.NotifyDidChange
+// (Final, Native, Private, HasOutParams)
+// Parameters:
+// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UFancyOnlineInteractionsSubsystem::NotifyDidChange(const struct FBPUniqueNetId& NetId)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "NotifyDidChange");
+
+	Params::FancyOnlineInteractionsSubsystem_NotifyDidChange Parms{};
+
+	Parms.NetId = std::move(NetId);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyOnlineInteractionsSubsystem.SetIsPlayerChatMuted
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// bool                                    Value                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UFancyOnlineInteractionsSubsystem::SetIsPlayerChatMuted(const struct FBPUniqueNetId& NetId, bool Value)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "SetIsPlayerChatMuted");
+
+	Params::FancyOnlineInteractionsSubsystem_SetIsPlayerChatMuted Parms{};
+
+	Parms.NetId = std::move(NetId);
+	Parms.Value = Value;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyOnlineInteractionsSubsystem.SetIsPlayerVoiceMuted
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// bool                                    Value                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UFancyOnlineInteractionsSubsystem::SetIsPlayerVoiceMuted(const struct FBPUniqueNetId& NetId, bool Value)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "SetIsPlayerVoiceMuted");
+
+	Params::FancyOnlineInteractionsSubsystem_SetIsPlayerVoiceMuted Parms{};
+
+	Parms.NetId = std::move(NetId);
+	Parms.Value = Value;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyOnlineInteractionsSubsystem.GetIsBlocked
+// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyOnlineInteractionsSubsystem::GetIsBlocked(const struct FBPUniqueNetId& NetId) const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "GetIsBlocked");
+
+	Params::FancyOnlineInteractionsSubsystem_GetIsBlocked Parms{};
+
+	Parms.NetId = std::move(NetId);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyOnlineInteractionsSubsystem.GetIsChatMuted
+// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyOnlineInteractionsSubsystem::GetIsChatMuted(const struct FBPUniqueNetId& NetId) const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "GetIsChatMuted");
+
+	Params::FancyOnlineInteractionsSubsystem_GetIsChatMuted Parms{};
+
+	Parms.NetId = std::move(NetId);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyOnlineInteractionsSubsystem.GetIsPlayerTalking
+// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyOnlineInteractionsSubsystem::GetIsPlayerTalking(const struct FBPUniqueNetId& NetId) const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "GetIsPlayerTalking");
+
+	Params::FancyOnlineInteractionsSubsystem_GetIsPlayerTalking Parms{};
+
+	Parms.NetId = std::move(NetId);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyOnlineInteractionsSubsystem.GetIsReportCooldownActive
+// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyOnlineInteractionsSubsystem::GetIsReportCooldownActive(const struct FBPUniqueNetId& NetId) const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "GetIsReportCooldownActive");
+
+	Params::FancyOnlineInteractionsSubsystem_GetIsReportCooldownActive Parms{};
+
+	Parms.NetId = std::move(NetId);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyOnlineInteractionsSubsystem.GetIsReportedThisSession
+// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyOnlineInteractionsSubsystem::GetIsReportedThisSession(const struct FBPUniqueNetId& NetId) const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "GetIsReportedThisSession");
+
+	Params::FancyOnlineInteractionsSubsystem_GetIsReportedThisSession Parms{};
+
+	Parms.NetId = std::move(NetId);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyOnlineInteractionsSubsystem.GetIsVoiceMuted
+// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyOnlineInteractionsSubsystem::GetIsVoiceMuted(const struct FBPUniqueNetId& NetId) const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "GetIsVoiceMuted");
+
+	Params::FancyOnlineInteractionsSubsystem_GetIsVoiceMuted Parms{};
+
+	Parms.NetId = std::move(NetId);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformActivities.EndActivity
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const class FString&                    ActivityName                                           (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EActivityCompletionStatus               Status                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UFancyPlatformActivities::EndActivity(const class FString& ActivityName, EActivityCompletionStatus Status)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformActivities", "EndActivity");
+
+	Params::FancyPlatformActivities_EndActivity Parms{};
+
+	Parms.ActivityName = std::move(ActivityName);
+	Parms.Status = Status;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyPlatformActivities.GetCurrentActivityName
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class FString UFancyPlatformActivities::GetCurrentActivityName()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformActivities", "GetCurrentActivityName");
+
+	Params::FancyPlatformActivities_GetCurrentActivityName Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformActivities.ResetAllActiveActivities
+// (Final, Native, Static, Public, BlueprintCallable)
+
+void UFancyPlatformActivities::ResetAllActiveActivities()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformActivities", "ResetAllActiveActivities");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyPlatformActivities.ResumeActivity
+// (Final, Native, Static, Private, BlueprintCallable)
+// Parameters:
+// const class FString&                    ActivityName                                           (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UFancyPlatformActivities::ResumeActivity(const class FString& ActivityName)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformActivities", "ResumeActivity");
+
+	Params::FancyPlatformActivities_ResumeActivity Parms{};
+
+	Parms.ActivityName = std::move(ActivityName);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyPlatformActivities.SetActivityAvailability
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const class FString&                    ActivityName                                           (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    Enabled                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UFancyPlatformActivities::SetActivityAvailability(const class FString& ActivityName, bool Enabled)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformActivities", "SetActivityAvailability");
+
+	Params::FancyPlatformActivities_SetActivityAvailability Parms{};
+
+	Parms.ActivityName = std::move(ActivityName);
+	Parms.Enabled = Enabled;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyPlatformActivities.StartActivity
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const class FString&                    ActivityName                                           (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UFancyPlatformActivities::StartActivity(const class FString& ActivityName)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformActivities", "StartActivity");
+
+	Params::FancyPlatformActivities_StartActivity Parms{};
+
+	Parms.ActivityName = std::move(ActivityName);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
 }
@@ -850,28 +1374,932 @@ bool UFancyUserReportingSubsystem::IsPlayerReported(const struct FBPUniqueNetId&
 }
 
 
-// Function Backrooms.FancySaveIndicatorSubsystem.HandleDiskWritingStateChanged
-// (Final, Native, Private)
+// Function Backrooms.FancyPlatformUtilsLibrary.AreEOSIDsEqual
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
 // Parameters:
-// bool                                    bIsWritingToDisk                                       (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class FString&                    EOSFormattedIDA                                        (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class FString&                    EOSFormattedIDB                                        (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UFancySaveIndicatorSubsystem::HandleDiskWritingStateChanged(bool bIsWritingToDisk)
+bool UFancyPlatformUtilsLibrary::AreEOSIDsEqual(const class FString& EOSFormattedIDA, const class FString& EOSFormattedIDB)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("FancySaveIndicatorSubsystem", "HandleDiskWritingStateChanged");
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "AreEOSIDsEqual");
 
-	Params::FancySaveIndicatorSubsystem_HandleDiskWritingStateChanged Parms{};
+	Params::FancyPlatformUtilsLibrary_AreEOSIDsEqual Parms{};
 
-	Parms.bIsWritingToDisk = bIsWritingToDisk;
+	Parms.EOSFormattedIDA = std::move(EOSFormattedIDA);
+	Parms.EOSFormattedIDB = std::move(EOSFormattedIDB);
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
 
-	UObject::ProcessEvent(Func, &Parms);
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.BPTryGetPlatformNetIDFromCachedID
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable, BlueprintPure)
+// Parameters:
+// const struct FBPUniqueNetId&            BPNetID                                                (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// struct FBPUniqueNetId                   ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+
+struct FBPUniqueNetId UFancyPlatformUtilsLibrary::BPTryGetPlatformNetIDFromCachedID(const struct FBPUniqueNetId& BPNetID)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "BPTryGetPlatformNetIDFromCachedID");
+
+	Params::FancyPlatformUtilsLibrary_BPTryGetPlatformNetIDFromCachedID Parms{};
+
+	Parms.BPNetID = std::move(BPNetID);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.CreatePlatformIconRichText
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// EFancyPlatform                          PlayerPlatform                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class FString UFancyPlatformUtilsLibrary::CreatePlatformIconRichText(EFancyPlatform PlayerPlatform)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "CreatePlatformIconRichText");
+
+	Params::FancyPlatformUtilsLibrary_CreatePlatformIconRichText Parms{};
+
+	Parms.PlayerPlatform = PlayerPlatform;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.EndFreeCommunication
+// (Final, Native, Static, Public, BlueprintCallable)
+
+void UFancyPlatformUtilsLibrary::EndFreeCommunication()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "EndFreeCommunication");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.FromBase64
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const class FString&                    inString                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class FString UFancyPlatformUtilsLibrary::FromBase64(const class FString& inString)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "FromBase64");
+
+	Params::FancyPlatformUtilsLibrary_FromBase64 Parms{};
+
+	Parms.inString = std::move(inString);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.GetCurrentInputDevice
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// EFancyInputDevice                       ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+EFancyInputDevice UFancyPlatformUtilsLibrary::GetCurrentInputDevice()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "GetCurrentInputDevice");
+
+	Params::FancyPlatformUtilsLibrary_GetCurrentInputDevice Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.GetGameVersion
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class FString UFancyPlatformUtilsLibrary::GetGameVersion()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "GetGameVersion");
+
+	Params::FancyPlatformUtilsLibrary_GetGameVersion Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.GetLocalPlayerController
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// class UObject*                          WorldContext                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class APlayerController*                ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class APlayerController* UFancyPlatformUtilsLibrary::GetLocalPlayerController(class UObject* WorldContext)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "GetLocalPlayerController");
+
+	Params::FancyPlatformUtilsLibrary_GetLocalPlayerController Parms{};
+
+	Parms.WorldContext = WorldContext;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.GetPlatform
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// const EFancyPlatform                    ReturnValue                                            (ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+const EFancyPlatform UFancyPlatformUtilsLibrary::GetPlatform()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "GetPlatform");
+
+	Params::FancyPlatformUtilsLibrary_GetPlatform Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.GetPlatformFromString
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// const class FString&                    PlatformString                                         (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EFancyPlatform                          ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+EFancyPlatform UFancyPlatformUtilsLibrary::GetPlatformFromString(const class FString& PlatformString)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "GetPlatformFromString");
+
+	Params::FancyPlatformUtilsLibrary_GetPlatformFromString Parms{};
+
+	Parms.PlatformString = std::move(PlatformString);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsCompatiblePlatform
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// EFancyPlatform                          OtherPlatform                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsCompatiblePlatform(EFancyPlatform OtherPlatform)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsCompatiblePlatform");
+
+	Params::FancyPlatformUtilsLibrary_IsCompatiblePlatform Parms{};
+
+	Parms.OtherPlatform = OtherPlatform;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsConnectedToNetwork
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsConnectedToNetwork()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsConnectedToNetwork");
+
+	Params::FancyPlatformUtilsLibrary_IsConnectedToNetwork Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsConsoleBuild
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsConsoleBuild()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsConsoleBuild");
+
+	Params::FancyPlatformUtilsLibrary_IsConsoleBuild Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsCorrespondingPlatformId
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const class FString&                    EOSFormattedID                                         (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class FString&                    PlatformFormattedID                                    (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsCorrespondingPlatformId(const class FString& EOSFormattedID, const class FString& PlatformFormattedID)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsCorrespondingPlatformId");
+
+	Params::FancyPlatformUtilsLibrary_IsCorrespondingPlatformId Parms{};
+
+	Parms.EOSFormattedID = std::move(EOSFormattedID);
+	Parms.PlatformFormattedID = std::move(PlatformFormattedID);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsEditor
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsEditor()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsEditor");
+
+	Params::FancyPlatformUtilsLibrary_IsEditor Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsGDKPartyActive
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsGDKPartyActive()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsGDKPartyActive");
+
+	Params::FancyPlatformUtilsLibrary_IsGDKPartyActive Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsOnAnyNintendoPlatform
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsOnAnyNintendoPlatform()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnAnyNintendoPlatform");
+
+	Params::FancyPlatformUtilsLibrary_IsOnAnyNintendoPlatform Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsOnAnySonyPlatform
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsOnAnySonyPlatform()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnAnySonyPlatform");
+
+	Params::FancyPlatformUtilsLibrary_IsOnAnySonyPlatform Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsOnAnyXboxPlatform
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsOnAnyXboxPlatform()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnAnyXboxPlatform");
+
+	Params::FancyPlatformUtilsLibrary_IsOnAnyXboxPlatform Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsOnline
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// class UObject*                          WorldContext                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsOnline(class UObject* WorldContext)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnline");
+
+	Params::FancyPlatformUtilsLibrary_IsOnline Parms{};
+
+	Parms.WorldContext = WorldContext;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsOnPS5Platform
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsOnPS5Platform()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnPS5Platform");
+
+	Params::FancyPlatformUtilsLibrary_IsOnPS5Platform Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsOnSteam
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsOnSteam()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnSteam");
+
+	Params::FancyPlatformUtilsLibrary_IsOnSteam Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsOnSwitch2Platform
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsOnSwitch2Platform()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnSwitch2Platform");
+
+	Params::FancyPlatformUtilsLibrary_IsOnSwitch2Platform Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsOnWinGDK
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsOnWinGDK()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnWinGDK");
+
+	Params::FancyPlatformUtilsLibrary_IsOnWinGDK Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsOnXboxSeriesPlatform
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsOnXboxSeriesPlatform()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnXboxSeriesPlatform");
+
+	Params::FancyPlatformUtilsLibrary_IsOnXboxSeriesPlatform Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsOnXboxSeriesS
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsOnXboxSeriesS()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnXboxSeriesS");
+
+	Params::FancyPlatformUtilsLibrary_IsOnXboxSeriesS Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsRunningOnSteamDeck
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsRunningOnSteamDeck()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsRunningOnSteamDeck");
+
+	Params::FancyPlatformUtilsLibrary_IsRunningOnSteamDeck Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.IsShippingBuild
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::IsShippingBuild()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsShippingBuild");
+
+	Params::FancyPlatformUtilsLibrary_IsShippingBuild Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.PrintScriptCallstack
+// (Final, Native, Static, Public, BlueprintCallable)
+
+void UFancyPlatformUtilsLibrary::PrintScriptCallstack()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "PrintScriptCallstack");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.SetUsingMultiplayerFeatures
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const class APlayerController*          PlayerController                                       (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bUsingMP                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::SetUsingMultiplayerFeatures(const class APlayerController* PlayerController, bool bUsingMP)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "SetUsingMultiplayerFeatures");
+
+	Params::FancyPlatformUtilsLibrary_SetUsingMultiplayerFeatures Parms{};
+
+	Parms.PlayerController = PlayerController;
+	Parms.bUsingMP = bUsingMP;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.ShowCommunicationRestrictedMessage
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const class APlayerController*          PlayerController                                       (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::ShowCommunicationRestrictedMessage(const class APlayerController* PlayerController)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "ShowCommunicationRestrictedMessage");
+
+	Params::FancyPlatformUtilsLibrary_ShowCommunicationRestrictedMessage Parms{};
+
+	Parms.PlayerController = PlayerController;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.ShowSteamKeyboard
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// int32                                   X                                                      (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   Y                                                      (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   Width                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   Height                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::ShowSteamKeyboard(int32 X, int32 Y, int32 Width, int32 Height)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "ShowSteamKeyboard");
+
+	Params::FancyPlatformUtilsLibrary_ShowSteamKeyboard Parms{};
+
+	Parms.X = X;
+	Parms.Y = Y;
+	Parms.Width = Width;
+	Parms.Height = Height;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.ToBase64
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const class FString&                    inString                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class FString UFancyPlatformUtilsLibrary::ToBase64(const class FString& inString)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "ToBase64");
+
+	Params::FancyPlatformUtilsLibrary_ToBase64 Parms{};
+
+	Parms.inString = std::move(inString);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.TryBeginFreeCommunication
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::TryBeginFreeCommunication()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "TryBeginFreeCommunication");
+
+	Params::FancyPlatformUtilsLibrary_TryBeginFreeCommunication Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyPlatformUtilsLibrary.TryParseNetId
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const class FString&                    IDstr                                                  (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class FString*                          OutEOSComponent                                        (Parm, OutParm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class FString*                          OutPlatformComponent                                   (Parm, OutParm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EFancyNetIDFormat*                      DetectedFormat                                         (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyPlatformUtilsLibrary::TryParseNetId(const class FString& IDstr, class FString* OutEOSComponent, class FString* OutPlatformComponent, EFancyNetIDFormat* DetectedFormat)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "TryParseNetId");
+
+	Params::FancyPlatformUtilsLibrary_TryParseNetId Parms{};
+
+	Parms.IDstr = std::move(IDstr);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	if (OutEOSComponent != nullptr)
+		*OutEOSComponent = std::move(Parms.OutEOSComponent);
+
+	if (OutPlatformComponent != nullptr)
+		*OutPlatformComponent = std::move(Parms.OutPlatformComponent);
+
+	if (DetectedFormat != nullptr)
+		*DetectedFormat = Parms.DetectedFormat;
+
+	return Parms.ReturnValue;
 }
 
 
@@ -957,107 +2385,21 @@ void UAI_ObjectWC::StartExecute()
 }
 
 
-// Function Backrooms.FancySaveSubsystem.DeleteGameInSlot
-// (Final, Native, Public, BlueprintCallable)
+// Function Backrooms.FancyPlayerCostumeComponent.AssignCostumeRPC
+// (Final, Net, NetReliable, Native, Event, Private, NetServer)
 // Parameters:
-// const class FString&                    SlotName                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UCostume*                         Costume                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-bool UFancySaveSubsystem::DeleteGameInSlot(const class FString& SlotName)
+void UFancyPlayerCostumeComponent::AssignCostumeRPC(class UCostume* Costume)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("FancySaveSubsystem", "DeleteGameInSlot");
+		Func = Class->GetFunction("FancyPlayerCostumeComponent", "AssignCostumeRPC");
 
-	Params::FancySaveSubsystem_DeleteGameInSlot Parms{};
+	Params::FancyPlayerCostumeComponent_AssignCostumeRPC Parms{};
 
-	Parms.SlotName = std::move(SlotName);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancySaveSubsystem.DoesSaveGameExist
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// const class FString&                    SlotName                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancySaveSubsystem::DoesSaveGameExist(const class FString& SlotName)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancySaveSubsystem", "DoesSaveGameExist");
-
-	Params::FancySaveSubsystem_DoesSaveGameExist Parms{};
-
-	Parms.SlotName = std::move(SlotName);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancySaveSubsystem.LoadGameFromSlot
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// const class FString&                    SlotName                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class USaveGame*                        ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class USaveGame* UFancySaveSubsystem::LoadGameFromSlot(const class FString& SlotName)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancySaveSubsystem", "LoadGameFromSlot");
-
-	Params::FancySaveSubsystem_LoadGameFromSlot Parms{};
-
-	Parms.SlotName = std::move(SlotName);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancySaveSubsystem.SaveGameToCache
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// const class FString&                    SlotName                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class USaveGame*                        SaveGame                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UFancySaveSubsystem::SaveGameToCache(const class FString& SlotName, class USaveGame* SaveGame)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancySaveSubsystem", "SaveGameToCache");
-
-	Params::FancySaveSubsystem_SaveGameToCache Parms{};
-
-	Parms.SlotName = std::move(SlotName);
-	Parms.SaveGame = SaveGame;
+	Parms.Costume = Costume;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -1068,24 +2410,21 @@ void UFancySaveSubsystem::SaveGameToCache(const class FString& SlotName, class U
 }
 
 
-// Function Backrooms.FancySaveSubsystem.SaveGameToDisk
-// (Final, Native, Public, BlueprintCallable)
+// Function Backrooms.FancyPlayerCostumeComponent.HandleLocalCostumeChanged
+// (Final, Native, Protected)
 // Parameters:
-// const class FString&                    SlotName                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class USaveGame*                        SaveGame                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UCostume*                         Costume                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-bool UFancySaveSubsystem::SaveGameToDisk(const class FString& SlotName, class USaveGame* SaveGame)
+void UFancyPlayerCostumeComponent::HandleLocalCostumeChanged(class UCostume* Costume)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("FancySaveSubsystem", "SaveGameToDisk");
+		Func = Class->GetFunction("FancyPlayerCostumeComponent", "HandleLocalCostumeChanged");
 
-	Params::FancySaveSubsystem_SaveGameToDisk Parms{};
+	Params::FancyPlayerCostumeComponent_HandleLocalCostumeChanged Parms{};
 
-	Parms.SlotName = std::move(SlotName);
-	Parms.SaveGame = SaveGame;
+	Parms.Costume = Costume;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -1093,8 +2432,44 @@ bool UFancySaveSubsystem::SaveGameToDisk(const class FString& SlotName, class US
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
+}
 
-	return Parms.ReturnValue;
+
+// Function Backrooms.FancyPlayerCostumeComponent.InitCostume
+// (Final, Native, Public, BlueprintCallable)
+
+void UFancyPlayerCostumeComponent::InitCostume()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyPlayerCostumeComponent", "InitCostume");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyPlayerCostumeComponent.OnRep_AssignedCostume
+// (Final, Native, Private)
+
+void UFancyPlayerCostumeComponent::OnRep_AssignedCostume()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyPlayerCostumeComponent", "OnRep_AssignedCostume");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
 }
 
 
@@ -1194,207 +2569,6 @@ struct FAimAssistTarget UAimAssistComponent::GetCurrentTargetOrDefault() const
 	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancySessionUtilsLibrary.CreateSessionPropertyKeyPair_BoolVal
-// (Final, Native, Static, Public, HasOutParams, BlueprintCallable, BlueprintPure)
-// Parameters:
-// const class FName&                      Name_0                                                 (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    Val                                                    (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FSessionPropertyKeyPair          ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-
-struct FSessionPropertyKeyPair UFancySessionUtilsLibrary::CreateSessionPropertyKeyPair_BoolVal(const class FName& Name_0, bool Val)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "CreateSessionPropertyKeyPair_BoolVal");
-
-	Params::FancySessionUtilsLibrary_CreateSessionPropertyKeyPair_BoolVal Parms{};
-
-	Parms.Name_0 = Name_0;
-	Parms.Val = Val;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancySessionUtilsLibrary.CreateSessionPropertyKeyPair_IntVal
-// (Final, Native, Static, Public, HasOutParams, BlueprintCallable, BlueprintPure)
-// Parameters:
-// const class FName&                      Name_0                                                 (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   Val                                                    (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FSessionPropertyKeyPair          ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-
-struct FSessionPropertyKeyPair UFancySessionUtilsLibrary::CreateSessionPropertyKeyPair_IntVal(const class FName& Name_0, int32 Val)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "CreateSessionPropertyKeyPair_IntVal");
-
-	Params::FancySessionUtilsLibrary_CreateSessionPropertyKeyPair_IntVal Parms{};
-
-	Parms.Name_0 = Name_0;
-	Parms.Val = Val;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancySessionUtilsLibrary.CreateSessionPropertyKeyPair_StringVal
-// (Final, Native, Static, Public, HasOutParams, BlueprintCallable, BlueprintPure)
-// Parameters:
-// const class FName&                      Name_0                                                 (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const class FString&                    Val                                                    (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FSessionPropertyKeyPair          ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-
-struct FSessionPropertyKeyPair UFancySessionUtilsLibrary::CreateSessionPropertyKeyPair_StringVal(const class FName& Name_0, const class FString& Val)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "CreateSessionPropertyKeyPair_StringVal");
-
-	Params::FancySessionUtilsLibrary_CreateSessionPropertyKeyPair_StringVal Parms{};
-
-	Parms.Name_0 = Name_0;
-	Parms.Val = std::move(Val);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancySessionUtilsLibrary.CreateSessionsSearchSetting
-// (Final, Native, Static, Public, HasOutParams, BlueprintCallable, BlueprintPure)
-// Parameters:
-// EOnlineComparisonOpRedux                CompareOp                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const struct FSessionPropertyKeyPair&   Val                                                    (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// struct FSessionsSearchSetting           ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-
-struct FSessionsSearchSetting UFancySessionUtilsLibrary::CreateSessionsSearchSetting(EOnlineComparisonOpRedux CompareOp, const struct FSessionPropertyKeyPair& Val)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "CreateSessionsSearchSetting");
-
-	Params::FancySessionUtilsLibrary_CreateSessionsSearchSetting Parms{};
-
-	Parms.CompareOp = CompareOp;
-	Parms.Val = std::move(Val);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancySessionUtilsLibrary.GenerateLobbyCode
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// int32                                   NumCharacters                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class FString UFancySessionUtilsLibrary::GenerateLobbyCode(int32 NumCharacters)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "GenerateLobbyCode");
-
-	Params::FancySessionUtilsLibrary_GenerateLobbyCode Parms{};
-
-	Parms.NumCharacters = NumCharacters;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancySessionUtilsLibrary.GetBuildVersionId
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// int32                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-int32 UFancySessionUtilsLibrary::GetBuildVersionId()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "GetBuildVersionId");
-
-	Params::FancySessionUtilsLibrary_GetBuildVersionId Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancySessionUtilsLibrary.GetMaxPlayersForGameMode
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// class AGameModeBase*                    GameMode                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-int32 UFancySessionUtilsLibrary::GetMaxPlayersForGameMode(class AGameModeBase* GameMode)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "GetMaxPlayersForGameMode");
-
-	Params::FancySessionUtilsLibrary_GetMaxPlayersForGameMode Parms{};
-
-	Parms.GameMode = GameMode;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
 
@@ -2588,34 +3762,6 @@ void AClientInteractablePawn::OnUsed()
 }
 
 
-// Function Backrooms.Costume.GetCostumeSourceDisplayName
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// const class UCostume*                   Costume                                                (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class FString UCostume::GetCostumeSourceDisplayName(const class UCostume* Costume)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("Costume", "GetCostumeSourceDisplayName");
-
-	Params::Costume_GetCostumeSourceDisplayName Parms{};
-
-	Parms.Costume = Costume;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
 // Function Backrooms.CostumeCharacter.ApplyCostume
 // (Native, Event, Public, BlueprintEvent)
 // Parameters:
@@ -3546,6 +4692,50 @@ void ADroppedItem::UpdatePhysicsLocation()
 }
 
 
+// Function Backrooms.EndlessFridge.OnRep_DoorMotion
+// (Final, Native, Private)
+
+void AEndlessFridge::OnRep_DoorMotion()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("EndlessFridge", "OnRep_DoorMotion");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.EndlessFridge.GetDoorState
+// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// EEndlessFridgeDoorState                 ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+EEndlessFridgeDoorState AEndlessFridge::GetDoorState() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("EndlessFridge", "GetDoorState");
+
+	Params::EndlessFridge_GetDoorState Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
 // Function Backrooms.FancyCarrySystemCarrier.ForceDropCarry
 // (Net, NetReliable, Native, Event, NetMulticast, Protected, BlueprintCallable)
 
@@ -3866,12 +5056,50 @@ void AFancyCharacter::CheckSpawnedItems()
 }
 
 
-// Function Backrooms.FancyCharacter.HideItem
-// (Native, Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    IsVisible                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// Function Backrooms.FancyCharacter.ClientInteractionRejected
+// (Net, NetReliable, Native, Event, Public, NetClient)
 
-void AFancyCharacter::HideItem(bool IsVisible)
+void AFancyCharacter::ClientInteractionRejected()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyCharacter", "ClientInteractionRejected");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyCharacter.ClientInteractionStarted
+// (Net, NetReliable, Native, Event, Public, NetClient)
+
+void AFancyCharacter::ClientInteractionStarted()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyCharacter", "ClientInteractionStarted");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyCharacter.HideItem
+// (Native, Event, Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    bInHidden                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void AFancyCharacter::HideItem(bool bInHidden)
 {
 	static class UFunction* Func = nullptr;
 
@@ -3880,7 +5108,7 @@ void AFancyCharacter::HideItem(bool IsVisible)
 
 	Params::FancyCharacter_HideItem Parms{};
 
-	Parms.IsVisible = IsVisible;
+	Parms.bInHidden = bInHidden;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -4029,6 +5257,25 @@ void AFancyCharacter::OnSanityUpdate(float Sanity)
 }
 
 
+// Function Backrooms.FancyCharacter.RejectInteraction
+// (Final, Native, Public)
+
+void AFancyCharacter::RejectInteraction()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyCharacter", "RejectInteraction");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function Backrooms.FancyCharacter.SetCanCollide
 // (Net, NetReliable, Native, Event, Public, NetServer, BlueprintCallable)
 // Parameters:
@@ -4076,6 +5323,20 @@ void AFancyCharacter::SetIsOverlapOnly(bool ShouldOverlapOnly)
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyCharacter.StopLeaning
+// (Event, Public, BlueprintEvent)
+
+void AFancyCharacter::StopLeaning()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyCharacter", "StopLeaning");
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 
@@ -4249,6 +5510,31 @@ class UFancyCheckPrivilegeProxy* UFancyCheckPrivilegeProxy::CheckPrivilege(class
 }
 
 
+// Function Backrooms.FancyConfigOverrideSubsystem.ClearFoliageLODDistanceScaleOverride
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// uint8                                   Priority                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UFancyConfigOverrideSubsystem::ClearFoliageLODDistanceScaleOverride(uint8 Priority)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyConfigOverrideSubsystem", "ClearFoliageLODDistanceScaleOverride");
+
+	Params::FancyConfigOverrideSubsystem_ClearFoliageLODDistanceScaleOverride Parms{};
+
+	Parms.Priority = Priority;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function Backrooms.FancyConfigOverrideSubsystem.ClearSecondaryScreenPercentageOverride
 // (Final, Native, Public, BlueprintCallable)
 // Parameters:
@@ -4264,6 +5550,33 @@ void UFancyConfigOverrideSubsystem::ClearSecondaryScreenPercentageOverride(uint8
 	Params::FancyConfigOverrideSubsystem_ClearSecondaryScreenPercentageOverride Parms{};
 
 	Parms.Priority = Priority;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyConfigOverrideSubsystem.SetFoliageLODDistanceScaleOverride
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// uint8                                   Priority                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// float                                   Value                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UFancyConfigOverrideSubsystem::SetFoliageLODDistanceScaleOverride(uint8 Priority, float Value)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyConfigOverrideSubsystem", "SetFoliageLODDistanceScaleOverride");
+
+	Params::FancyConfigOverrideSubsystem_SetFoliageLODDistanceScaleOverride Parms{};
+
+	Parms.Priority = Priority;
+	Parms.Value = Value;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -4348,6 +5661,324 @@ class UFancyDestroySessionCallbackProxy* UFancyDestroySessionCallbackProxy::Fanc
 	Func->FunctionFlags = Flgs;
 
 	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyDLCCollectible.HasUnlockedCollectible
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool AFancyDLCCollectible::HasUnlockedCollectible()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCCollectible", "HasUnlockedCollectible");
+
+	Params::FancyDLCCollectible_HasUnlockedCollectible Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyDLCCollectible.OnRep_IsCollectibleVisible
+// (Final, Native, Protected)
+
+void AFancyDLCCollectible::OnRep_IsCollectibleVisible()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCCollectible", "OnRep_IsCollectibleVisible");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyDLCHubPortalActor.CheckGlobalDLCState
+// (Net, NetReliable, Native, Event, Protected, NetServer)
+
+void AFancyDLCHubPortalActor::CheckGlobalDLCState()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCHubPortalActor", "CheckGlobalDLCState");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyDLCHubPortalActor.CheckGlobalDLCState_Blueprint
+// (Event, Protected, BlueprintEvent)
+
+void AFancyDLCHubPortalActor::CheckGlobalDLCState_Blueprint()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCHubPortalActor", "CheckGlobalDLCState_Blueprint");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function Backrooms.FancyDLCHubPortalActor.OnGameStateGrantedDLCChanged
+// (Final, Native, Private, BlueprintCallable)
+
+void AFancyDLCHubPortalActor::OnGameStateGrantedDLCChanged()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCHubPortalActor", "OnGameStateGrantedDLCChanged");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyDLCHubPortalActor.OnPlayerLeftTransitionZone
+// (Final, Native, Private)
+// Parameters:
+// class UPrimitiveComponent*              OverlappedComponent                                    (Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class AActor*                           OtherActor                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UPrimitiveComponent*              OtherComp                                              (Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   OtherBodyIndex                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void AFancyDLCHubPortalActor::OnPlayerLeftTransitionZone(class UPrimitiveComponent* OverlappedComponent, class AActor* OtherActor, class UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCHubPortalActor", "OnPlayerLeftTransitionZone");
+
+	Params::FancyDLCHubPortalActor_OnPlayerLeftTransitionZone Parms{};
+
+	Parms.OverlappedComponent = OverlappedComponent;
+	Parms.OtherActor = OtherActor;
+	Parms.OtherComp = OtherComp;
+	Parms.OtherBodyIndex = OtherBodyIndex;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyDLCHubPortalActor.OnPlayerWalkedThroughPortal
+// (Final, Native, Private, HasOutParams)
+// Parameters:
+// class UPrimitiveComponent*              OverlappedComponent                                    (Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class AActor*                           OtherActor                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UPrimitiveComponent*              OtherComp                                              (Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   OtherBodyIndex                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bFromSweep                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FHitResult&                SweepResult                                            (ConstParm, Parm, OutParm, ReferenceParm, IsPlainOldData, NoDestructor, ContainsInstancedReference, NativeAccessSpecifierPublic)
+
+void AFancyDLCHubPortalActor::OnPlayerWalkedThroughPortal(class UPrimitiveComponent* OverlappedComponent, class AActor* OtherActor, class UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const struct FHitResult& SweepResult)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCHubPortalActor", "OnPlayerWalkedThroughPortal");
+
+	Params::FancyDLCHubPortalActor_OnPlayerWalkedThroughPortal Parms{};
+
+	Parms.OverlappedComponent = OverlappedComponent;
+	Parms.OtherActor = OtherActor;
+	Parms.OtherComp = OtherComp;
+	Parms.OtherBodyIndex = OtherBodyIndex;
+	Parms.bFromSweep = bFromSweep;
+	Parms.SweepResult = std::move(SweepResult);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyDLCHubPortalActor.OnRep_PortalDestination
+// (Final, Native, Protected)
+
+void AFancyDLCHubPortalActor::OnRep_PortalDestination()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCHubPortalActor", "OnRep_PortalDestination");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyDLCHubPortalActor.PlayerEnteredPortal
+// (Event, Protected, BlueprintEvent)
+
+void AFancyDLCHubPortalActor::PlayerEnteredPortal()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCHubPortalActor", "PlayerEnteredPortal");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function Backrooms.FancyDLCHubPortalActor.PlayerLeftPortal
+// (Event, Protected, BlueprintEvent)
+
+void AFancyDLCHubPortalActor::PlayerLeftPortal()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCHubPortalActor", "PlayerLeftPortal");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function Backrooms.FancyDLCHubPortalActor.SetCurrentPortalDestination
+// (Final, Native, Protected, BlueprintCallable)
+// Parameters:
+// class UFancyDLCLevelConfig*             NewPortalDestination                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void AFancyDLCHubPortalActor::SetCurrentPortalDestination(class UFancyDLCLevelConfig* NewPortalDestination)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCHubPortalActor", "SetCurrentPortalDestination");
+
+	Params::FancyDLCHubPortalActor_SetCurrentPortalDestination Parms{};
+
+	Parms.NewPortalDestination = NewPortalDestination;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyDLCHubPortalActor.SetupPlayerStateBinding
+// (Final, Native, Private)
+
+void AFancyDLCHubPortalActor::SetupPlayerStateBinding()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCHubPortalActor", "SetupPlayerStateBinding");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyDLCHubPortalActor.UnloadCurrentStreamedLevel
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool AFancyDLCHubPortalActor::UnloadCurrentStreamedLevel()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCHubPortalActor", "UnloadCurrentStreamedLevel");
+
+	Params::FancyDLCHubPortalActor_UnloadCurrentStreamedLevel Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyDLCHubPortalActor.UpdatePortalEffect
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// const bool                              bShouldActivatePortal                                  (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void AFancyDLCHubPortalActor::UpdatePortalEffect(const bool bShouldActivatePortal)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCHubPortalActor", "UpdatePortalEffect");
+
+	Params::FancyDLCHubPortalActor_UpdatePortalEffect Parms{};
+
+	Parms.bShouldActivatePortal = bShouldActivatePortal;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function Backrooms.FancyDLCHubPortalActor.UpdatePortalState
+// (Final, Native, Private)
+// Parameters:
+// const bool                              bShouldActivatePortal                                  (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void AFancyDLCHubPortalActor::UpdatePortalState(const bool bShouldActivatePortal)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCHubPortalActor", "UpdatePortalState");
+
+	Params::FancyDLCHubPortalActor_UpdatePortalState Parms{};
+
+	Parms.bShouldActivatePortal = bShouldActivatePortal;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
 }
 
 
@@ -4442,6 +6073,31 @@ const struct FGameplayTagContainer UFancyDLCSubsystem::GetPreviousGrantedDLC() c
 		Func = Class->GetFunction("FancyDLCSubsystem", "GetPreviousGrantedDLC");
 
 	Params::FancyDLCSubsystem_GetPreviousGrantedDLC Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyDLCSubsystem.InvokeStoreForBaseProduct
+// (Final, Native, Public, BlueprintCallable, Const)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancyDLCSubsystem::InvokeStoreForBaseProduct() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyDLCSubsystem", "InvokeStoreForBaseProduct");
+
+	Params::FancyDLCSubsystem_InvokeStoreForBaseProduct Parms{};
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -5098,6 +6754,74 @@ void UFancyGameplayUtilsLibrary::RemoveFoliageSphere(class UObject* WorldContext
 }
 
 
+// Function Backrooms.FancyGameState.DoesHostHaveDLC
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable, BlueprintPure)
+// Parameters:
+// class UObject*                          WorldContextObject                                     (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FGameplayTag&              DLCTag                                                 (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool AFancyGameState::DoesHostHaveDLC(class UObject* WorldContextObject, const struct FGameplayTag& DLCTag)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyGameState", "DoesHostHaveDLC");
+
+	Params::FancyGameState_DoesHostHaveDLC Parms{};
+
+	Parms.WorldContextObject = WorldContextObject;
+	Parms.DLCTag = std::move(DLCTag);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyGameState.HandleDLCChanged
+// (Final, Native, Protected)
+
+void AFancyGameState::HandleDLCChanged()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyGameState", "HandleDLCChanged");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyGameState.OnRep_GrantedDLC
+// (Final, Native, Protected)
+
+void AFancyGameState::OnRep_GrantedDLC()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyGameState", "OnRep_GrantedDLC");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function Backrooms.FancyGDKCalcCannotCommunicateWithProxy.GDKCalcCannotCommunicate
 // (Final, Native, Static, Public, BlueprintCallable)
 // Parameters:
@@ -5271,6 +6995,60 @@ class UFancyJoinSessionCallbackProxy* UFancyJoinSessionCallbackProxy::FancyJoinS
 	Func->FunctionFlags = Flgs;
 
 	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyKokoPortal.SwitchLevel
+// (Net, NetReliable, Native, Event, Public, NetServer, BlueprintCallable)
+// Parameters:
+// const TArray<TSoftObjectPtr<class UWorld>>&InToLoad                                               (ConstParm, Parm, ZeroConstructor, ReferenceParm, UObjectWrapper, NativeAccessSpecifierPublic)
+// const TArray<TSoftObjectPtr<class UWorld>>&InToUnLoad                                             (ConstParm, Parm, ZeroConstructor, ReferenceParm, UObjectWrapper, NativeAccessSpecifierPublic)
+
+void AFancyKokoPortal::SwitchLevel(const TArray<TSoftObjectPtr<class UWorld>>& InToLoad, const TArray<TSoftObjectPtr<class UWorld>>& InToUnLoad)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyKokoPortal", "SwitchLevel");
+
+	Params::FancyKokoPortal_SwitchLevel Parms{};
+
+	Parms.InToLoad = std::move(InToLoad);
+	Parms.InToUnLoad = std::move(InToUnLoad);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyKokoPortal.SwitchLevelsMulticast
+// (Final, Net, NetReliable, Native, Event, NetMulticast, Private)
+// Parameters:
+// const TArray<TSoftObjectPtr<class UWorld>>&InToLoad                                               (ConstParm, Parm, ZeroConstructor, ReferenceParm, UObjectWrapper, NativeAccessSpecifierPublic)
+// const TArray<TSoftObjectPtr<class UWorld>>&InToUnLoad                                             (ConstParm, Parm, ZeroConstructor, ReferenceParm, UObjectWrapper, NativeAccessSpecifierPublic)
+
+void AFancyKokoPortal::SwitchLevelsMulticast(const TArray<TSoftObjectPtr<class UWorld>>& InToLoad, const TArray<TSoftObjectPtr<class UWorld>>& InToUnLoad)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyKokoPortal", "SwitchLevelsMulticast");
+
+	Params::FancyKokoPortal_SwitchLevelsMulticast Parms{};
+
+	Parms.InToLoad = std::move(InToLoad);
+	Parms.InToUnLoad = std::move(InToUnLoad);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
 }
 
 
@@ -5574,363 +7352,6 @@ void UFancyModalSubsystem::HandleCustomModalComplete()
 	UObject::ProcessEvent(Func, nullptr);
 
 	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyMovementComponent.SetSprinting
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// bool                                    Sprint                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UFancyMovementComponent::SetSprinting(bool Sprint)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyMovementComponent", "SetSprinting");
-
-	Params::FancyMovementComponent_SetSprinting Parms{};
-
-	Parms.Sprint = Sprint;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyOnlineInteractionsSubsystem.CreatePlayerStateBoundStatusHelper
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// class UFancyOnlinePlayerStatusHelper*   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class UFancyOnlinePlayerStatusHelper* UFancyOnlineInteractionsSubsystem::CreatePlayerStateBoundStatusHelper(const struct FBPUniqueNetId& NetId)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "CreatePlayerStateBoundStatusHelper");
-
-	Params::FancyOnlineInteractionsSubsystem_CreatePlayerStateBoundStatusHelper Parms{};
-
-	Parms.NetId = std::move(NetId);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyOnlineInteractionsSubsystem.CreateStaticStatusHelper
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// const class FString&                    PlayerName                                             (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const EFancyPlatform&                   Platform                                               (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UFancyOnlinePlayerStatusHelper*   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class UFancyOnlinePlayerStatusHelper* UFancyOnlineInteractionsSubsystem::CreateStaticStatusHelper(const struct FBPUniqueNetId& NetId, const class FString& PlayerName, const EFancyPlatform& Platform)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "CreateStaticStatusHelper");
-
-	Params::FancyOnlineInteractionsSubsystem_CreateStaticStatusHelper Parms{};
-
-	Parms.NetId = std::move(NetId);
-	Parms.PlayerName = std::move(PlayerName);
-	Parms.Platform = Platform;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyOnlineInteractionsSubsystem.MarkPlayerTalking
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UFancyOnlineInteractionsSubsystem::MarkPlayerTalking(const struct FBPUniqueNetId& NetId)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "MarkPlayerTalking");
-
-	Params::FancyOnlineInteractionsSubsystem_MarkPlayerTalking Parms{};
-
-	Parms.NetId = std::move(NetId);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyOnlineInteractionsSubsystem.NotifyDidChange
-// (Final, Native, Private, HasOutParams)
-// Parameters:
-// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UFancyOnlineInteractionsSubsystem::NotifyDidChange(const struct FBPUniqueNetId& NetId)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "NotifyDidChange");
-
-	Params::FancyOnlineInteractionsSubsystem_NotifyDidChange Parms{};
-
-	Parms.NetId = std::move(NetId);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyOnlineInteractionsSubsystem.SetIsPlayerChatMuted
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// bool                                    Value                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UFancyOnlineInteractionsSubsystem::SetIsPlayerChatMuted(const struct FBPUniqueNetId& NetId, bool Value)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "SetIsPlayerChatMuted");
-
-	Params::FancyOnlineInteractionsSubsystem_SetIsPlayerChatMuted Parms{};
-
-	Parms.NetId = std::move(NetId);
-	Parms.Value = Value;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyOnlineInteractionsSubsystem.SetIsPlayerVoiceMuted
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// bool                                    Value                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UFancyOnlineInteractionsSubsystem::SetIsPlayerVoiceMuted(const struct FBPUniqueNetId& NetId, bool Value)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "SetIsPlayerVoiceMuted");
-
-	Params::FancyOnlineInteractionsSubsystem_SetIsPlayerVoiceMuted Parms{};
-
-	Parms.NetId = std::move(NetId);
-	Parms.Value = Value;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyOnlineInteractionsSubsystem.GetIsBlocked
-// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyOnlineInteractionsSubsystem::GetIsBlocked(const struct FBPUniqueNetId& NetId) const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "GetIsBlocked");
-
-	Params::FancyOnlineInteractionsSubsystem_GetIsBlocked Parms{};
-
-	Parms.NetId = std::move(NetId);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyOnlineInteractionsSubsystem.GetIsChatMuted
-// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyOnlineInteractionsSubsystem::GetIsChatMuted(const struct FBPUniqueNetId& NetId) const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "GetIsChatMuted");
-
-	Params::FancyOnlineInteractionsSubsystem_GetIsChatMuted Parms{};
-
-	Parms.NetId = std::move(NetId);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyOnlineInteractionsSubsystem.GetIsPlayerTalking
-// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyOnlineInteractionsSubsystem::GetIsPlayerTalking(const struct FBPUniqueNetId& NetId) const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "GetIsPlayerTalking");
-
-	Params::FancyOnlineInteractionsSubsystem_GetIsPlayerTalking Parms{};
-
-	Parms.NetId = std::move(NetId);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyOnlineInteractionsSubsystem.GetIsReportCooldownActive
-// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyOnlineInteractionsSubsystem::GetIsReportCooldownActive(const struct FBPUniqueNetId& NetId) const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "GetIsReportCooldownActive");
-
-	Params::FancyOnlineInteractionsSubsystem_GetIsReportCooldownActive Parms{};
-
-	Parms.NetId = std::move(NetId);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyOnlineInteractionsSubsystem.GetIsReportedThisSession
-// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyOnlineInteractionsSubsystem::GetIsReportedThisSession(const struct FBPUniqueNetId& NetId) const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "GetIsReportedThisSession");
-
-	Params::FancyOnlineInteractionsSubsystem_GetIsReportedThisSession Parms{};
-
-	Parms.NetId = std::move(NetId);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyOnlineInteractionsSubsystem.GetIsVoiceMuted
-// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// const struct FBPUniqueNetId&            NetId                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyOnlineInteractionsSubsystem::GetIsVoiceMuted(const struct FBPUniqueNetId& NetId) const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyOnlineInteractionsSubsystem", "GetIsVoiceMuted");
-
-	Params::FancyOnlineInteractionsSubsystem_GetIsVoiceMuted Parms{};
-
-	Parms.NetId = std::move(NetId);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
 }
 
 
@@ -6325,1152 +7746,6 @@ class AFancyPlayerState* UFancyOnlinePlayerStatusHelper::GetPlayerState() const
 }
 
 
-// Function Backrooms.FancyPlatformActivities.EndActivity
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const class FString&                    ActivityName                                           (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EActivityCompletionStatus               Status                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UFancyPlatformActivities::EndActivity(const class FString& ActivityName, EActivityCompletionStatus Status)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformActivities", "EndActivity");
-
-	Params::FancyPlatformActivities_EndActivity Parms{};
-
-	Parms.ActivityName = std::move(ActivityName);
-	Parms.Status = Status;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyPlatformActivities.GetCurrentActivityName
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class FString UFancyPlatformActivities::GetCurrentActivityName()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformActivities", "GetCurrentActivityName");
-
-	Params::FancyPlatformActivities_GetCurrentActivityName Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformActivities.ResetAllActiveActivities
-// (Final, Native, Static, Public, BlueprintCallable)
-
-void UFancyPlatformActivities::ResetAllActiveActivities()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformActivities", "ResetAllActiveActivities");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyPlatformActivities.ResumeActivity
-// (Final, Native, Static, Private, BlueprintCallable)
-// Parameters:
-// const class FString&                    ActivityName                                           (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UFancyPlatformActivities::ResumeActivity(const class FString& ActivityName)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformActivities", "ResumeActivity");
-
-	Params::FancyPlatformActivities_ResumeActivity Parms{};
-
-	Parms.ActivityName = std::move(ActivityName);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyPlatformActivities.SetActivityAvailability
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const class FString&                    ActivityName                                           (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    Enabled                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UFancyPlatformActivities::SetActivityAvailability(const class FString& ActivityName, bool Enabled)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformActivities", "SetActivityAvailability");
-
-	Params::FancyPlatformActivities_SetActivityAvailability Parms{};
-
-	Parms.ActivityName = std::move(ActivityName);
-	Parms.Enabled = Enabled;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyPlatformActivities.StartActivity
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const class FString&                    ActivityName                                           (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UFancyPlatformActivities::StartActivity(const class FString& ActivityName)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformActivities", "StartActivity");
-
-	Params::FancyPlatformActivities_StartActivity Parms{};
-
-	Parms.ActivityName = std::move(ActivityName);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.AreEOSIDsEqual
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// const class FString&                    EOSFormattedIDA                                        (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const class FString&                    EOSFormattedIDB                                        (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::AreEOSIDsEqual(const class FString& EOSFormattedIDA, const class FString& EOSFormattedIDB)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "AreEOSIDsEqual");
-
-	Params::FancyPlatformUtilsLibrary_AreEOSIDsEqual Parms{};
-
-	Parms.EOSFormattedIDA = std::move(EOSFormattedIDA);
-	Parms.EOSFormattedIDB = std::move(EOSFormattedIDB);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.BPTryGetPlatformNetIDFromCachedID
-// (Final, Native, Static, Public, HasOutParams, BlueprintCallable, BlueprintPure)
-// Parameters:
-// const struct FBPUniqueNetId&            BPNetID                                                (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// struct FBPUniqueNetId                   ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-
-struct FBPUniqueNetId UFancyPlatformUtilsLibrary::BPTryGetPlatformNetIDFromCachedID(const struct FBPUniqueNetId& BPNetID)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "BPTryGetPlatformNetIDFromCachedID");
-
-	Params::FancyPlatformUtilsLibrary_BPTryGetPlatformNetIDFromCachedID Parms{};
-
-	Parms.BPNetID = std::move(BPNetID);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.CreatePlatformIconRichText
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// EFancyPlatform                          PlayerPlatform                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class FString UFancyPlatformUtilsLibrary::CreatePlatformIconRichText(EFancyPlatform PlayerPlatform)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "CreatePlatformIconRichText");
-
-	Params::FancyPlatformUtilsLibrary_CreatePlatformIconRichText Parms{};
-
-	Parms.PlayerPlatform = PlayerPlatform;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.EndFreeCommunication
-// (Final, Native, Static, Public, BlueprintCallable)
-
-void UFancyPlatformUtilsLibrary::EndFreeCommunication()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "EndFreeCommunication");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.FromBase64
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const class FString&                    inString                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class FString UFancyPlatformUtilsLibrary::FromBase64(const class FString& inString)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "FromBase64");
-
-	Params::FancyPlatformUtilsLibrary_FromBase64 Parms{};
-
-	Parms.inString = std::move(inString);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.GetCurrentInputDevice
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// EFancyInputDevice                       ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-EFancyInputDevice UFancyPlatformUtilsLibrary::GetCurrentInputDevice()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "GetCurrentInputDevice");
-
-	Params::FancyPlatformUtilsLibrary_GetCurrentInputDevice Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.GetGameVersion
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class FString UFancyPlatformUtilsLibrary::GetGameVersion()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "GetGameVersion");
-
-	Params::FancyPlatformUtilsLibrary_GetGameVersion Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.GetLocalPlayerController
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// class UObject*                          WorldContext                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class APlayerController*                ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class APlayerController* UFancyPlatformUtilsLibrary::GetLocalPlayerController(class UObject* WorldContext)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "GetLocalPlayerController");
-
-	Params::FancyPlatformUtilsLibrary_GetLocalPlayerController Parms{};
-
-	Parms.WorldContext = WorldContext;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.GetPlatform
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// const EFancyPlatform                    ReturnValue                                            (ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-const EFancyPlatform UFancyPlatformUtilsLibrary::GetPlatform()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "GetPlatform");
-
-	Params::FancyPlatformUtilsLibrary_GetPlatform Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.GetPlatformFromString
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// const class FString&                    PlatformString                                         (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EFancyPlatform                          ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-EFancyPlatform UFancyPlatformUtilsLibrary::GetPlatformFromString(const class FString& PlatformString)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "GetPlatformFromString");
-
-	Params::FancyPlatformUtilsLibrary_GetPlatformFromString Parms{};
-
-	Parms.PlatformString = std::move(PlatformString);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsCompatiblePlatform
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// EFancyPlatform                          OtherPlatform                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsCompatiblePlatform(EFancyPlatform OtherPlatform)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsCompatiblePlatform");
-
-	Params::FancyPlatformUtilsLibrary_IsCompatiblePlatform Parms{};
-
-	Parms.OtherPlatform = OtherPlatform;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsConnectedToNetwork
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsConnectedToNetwork()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsConnectedToNetwork");
-
-	Params::FancyPlatformUtilsLibrary_IsConnectedToNetwork Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsConsoleBuild
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsConsoleBuild()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsConsoleBuild");
-
-	Params::FancyPlatformUtilsLibrary_IsConsoleBuild Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsCorrespondingPlatformId
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const class FString&                    EOSFormattedID                                         (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const class FString&                    PlatformFormattedID                                    (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsCorrespondingPlatformId(const class FString& EOSFormattedID, const class FString& PlatformFormattedID)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsCorrespondingPlatformId");
-
-	Params::FancyPlatformUtilsLibrary_IsCorrespondingPlatformId Parms{};
-
-	Parms.EOSFormattedID = std::move(EOSFormattedID);
-	Parms.PlatformFormattedID = std::move(PlatformFormattedID);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsEditor
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsEditor()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsEditor");
-
-	Params::FancyPlatformUtilsLibrary_IsEditor Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsGDKPartyActive
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsGDKPartyActive()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsGDKPartyActive");
-
-	Params::FancyPlatformUtilsLibrary_IsGDKPartyActive Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsOnAnyNintendoPlatform
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsOnAnyNintendoPlatform()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnAnyNintendoPlatform");
-
-	Params::FancyPlatformUtilsLibrary_IsOnAnyNintendoPlatform Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsOnAnySonyPlatform
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsOnAnySonyPlatform()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnAnySonyPlatform");
-
-	Params::FancyPlatformUtilsLibrary_IsOnAnySonyPlatform Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsOnAnyXboxPlatform
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsOnAnyXboxPlatform()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnAnyXboxPlatform");
-
-	Params::FancyPlatformUtilsLibrary_IsOnAnyXboxPlatform Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsOnline
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// class UObject*                          WorldContext                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsOnline(class UObject* WorldContext)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnline");
-
-	Params::FancyPlatformUtilsLibrary_IsOnline Parms{};
-
-	Parms.WorldContext = WorldContext;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsOnPS5Platform
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsOnPS5Platform()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnPS5Platform");
-
-	Params::FancyPlatformUtilsLibrary_IsOnPS5Platform Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsOnSteam
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsOnSteam()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnSteam");
-
-	Params::FancyPlatformUtilsLibrary_IsOnSteam Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsOnSwitch2Platform
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsOnSwitch2Platform()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnSwitch2Platform");
-
-	Params::FancyPlatformUtilsLibrary_IsOnSwitch2Platform Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsOnWinGDK
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsOnWinGDK()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnWinGDK");
-
-	Params::FancyPlatformUtilsLibrary_IsOnWinGDK Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsOnXboxSeriesPlatform
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsOnXboxSeriesPlatform()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnXboxSeriesPlatform");
-
-	Params::FancyPlatformUtilsLibrary_IsOnXboxSeriesPlatform Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsOnXboxSeriesS
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsOnXboxSeriesS()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsOnXboxSeriesS");
-
-	Params::FancyPlatformUtilsLibrary_IsOnXboxSeriesS Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsRunningOnSteamDeck
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsRunningOnSteamDeck()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsRunningOnSteamDeck");
-
-	Params::FancyPlatformUtilsLibrary_IsRunningOnSteamDeck Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.IsShippingBuild
-// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::IsShippingBuild()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "IsShippingBuild");
-
-	Params::FancyPlatformUtilsLibrary_IsShippingBuild Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.PrintScriptCallstack
-// (Final, Native, Static, Public, BlueprintCallable)
-
-void UFancyPlatformUtilsLibrary::PrintScriptCallstack()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "PrintScriptCallstack");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.SetUsingMultiplayerFeatures
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const class APlayerController*          PlayerController                                       (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    bUsingMP                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::SetUsingMultiplayerFeatures(const class APlayerController* PlayerController, bool bUsingMP)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "SetUsingMultiplayerFeatures");
-
-	Params::FancyPlatformUtilsLibrary_SetUsingMultiplayerFeatures Parms{};
-
-	Parms.PlayerController = PlayerController;
-	Parms.bUsingMP = bUsingMP;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.ShowCommunicationRestrictedMessage
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const class APlayerController*          PlayerController                                       (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::ShowCommunicationRestrictedMessage(const class APlayerController* PlayerController)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "ShowCommunicationRestrictedMessage");
-
-	Params::FancyPlatformUtilsLibrary_ShowCommunicationRestrictedMessage Parms{};
-
-	Parms.PlayerController = PlayerController;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.ShowSteamKeyboard
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// int32                                   X                                                      (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   Y                                                      (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   Width                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   Height                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::ShowSteamKeyboard(int32 X, int32 Y, int32 Width, int32 Height)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "ShowSteamKeyboard");
-
-	Params::FancyPlatformUtilsLibrary_ShowSteamKeyboard Parms{};
-
-	Parms.X = X;
-	Parms.Y = Y;
-	Parms.Width = Width;
-	Parms.Height = Height;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.ToBase64
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const class FString&                    inString                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class FString UFancyPlatformUtilsLibrary::ToBase64(const class FString& inString)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "ToBase64");
-
-	Params::FancyPlatformUtilsLibrary_ToBase64 Parms{};
-
-	Parms.inString = std::move(inString);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.TryBeginFreeCommunication
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::TryBeginFreeCommunication()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "TryBeginFreeCommunication");
-
-	Params::FancyPlatformUtilsLibrary_TryBeginFreeCommunication Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlatformUtilsLibrary.TryParseNetId
-// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const class FString&                    IDstr                                                  (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class FString*                          OutEOSComponent                                        (Parm, OutParm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class FString*                          OutPlatformComponent                                   (Parm, OutParm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EFancyNetIDFormat*                      DetectedFormat                                         (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UFancyPlatformUtilsLibrary::TryParseNetId(const class FString& IDstr, class FString* OutEOSComponent, class FString* OutPlatformComponent, EFancyNetIDFormat* DetectedFormat)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("FancyPlatformUtilsLibrary", "TryParseNetId");
-
-	Params::FancyPlatformUtilsLibrary_TryParseNetId Parms{};
-
-	Parms.IDstr = std::move(IDstr);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	if (OutEOSComponent != nullptr)
-		*OutEOSComponent = std::move(Parms.OutEOSComponent);
-
-	if (OutPlatformComponent != nullptr)
-		*OutPlatformComponent = std::move(Parms.OutPlatformComponent);
-
-	if (DetectedFormat != nullptr)
-		*DetectedFormat = Parms.DetectedFormat;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function Backrooms.FancyPlayerCostumeComponent.AssignCostumeRPC
-// (Final, Net, NetReliable, Native, Event, Private, NetServer)
-// Parameters:
-// class UCostume*                         Costume                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UFancyPlayerCostumeComponent::AssignCostumeRPC(class UCostume* Costume)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyPlayerCostumeComponent", "AssignCostumeRPC");
-
-	Params::FancyPlayerCostumeComponent_AssignCostumeRPC Parms{};
-
-	Parms.Costume = Costume;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyPlayerCostumeComponent.HandleLocalCostumeChanged
-// (Final, Native, Protected)
-// Parameters:
-// class UCostume*                         Costume                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UFancyPlayerCostumeComponent::HandleLocalCostumeChanged(class UCostume* Costume)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyPlayerCostumeComponent", "HandleLocalCostumeChanged");
-
-	Params::FancyPlayerCostumeComponent_HandleLocalCostumeChanged Parms{};
-
-	Parms.Costume = Costume;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function Backrooms.FancyPlayerCostumeComponent.OnRep_AssignedCostume
-// (Final, Native, Private)
-
-void UFancyPlayerCostumeComponent::OnRep_AssignedCostume()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("FancyPlayerCostumeComponent", "OnRep_AssignedCostume");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
 // Function Backrooms.FancyPlayerState.SubscribeToPlayerArrayChanged
 // (Final, Native, Static, Public, BlueprintCallable)
 // Parameters:
@@ -7702,6 +7977,392 @@ void AFancyPlayerState::SetPlatform(EFancyPlatform InPlatform)
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyRandomPlacementComponent.OnRep_PlacementLocation
+// (Final, Native, Protected)
+
+void UFancyRandomPlacementComponent::OnRep_PlacementLocation()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancyRandomPlacementComponent", "OnRep_PlacementLocation");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancySaveIndicatorSubsystem.HandleDiskWritingStateChanged
+// (Final, Native, Private)
+// Parameters:
+// bool                                    bIsWritingToDisk                                       (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UFancySaveIndicatorSubsystem::HandleDiskWritingStateChanged(bool bIsWritingToDisk)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancySaveIndicatorSubsystem", "HandleDiskWritingStateChanged");
+
+	Params::FancySaveIndicatorSubsystem_HandleDiskWritingStateChanged Parms{};
+
+	Parms.bIsWritingToDisk = bIsWritingToDisk;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancySaveSubsystem.DeleteGameInSlot
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// const class FString&                    SlotName                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancySaveSubsystem::DeleteGameInSlot(const class FString& SlotName)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancySaveSubsystem", "DeleteGameInSlot");
+
+	Params::FancySaveSubsystem_DeleteGameInSlot Parms{};
+
+	Parms.SlotName = std::move(SlotName);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancySaveSubsystem.DoesSaveGameExist
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// const class FString&                    SlotName                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancySaveSubsystem::DoesSaveGameExist(const class FString& SlotName)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancySaveSubsystem", "DoesSaveGameExist");
+
+	Params::FancySaveSubsystem_DoesSaveGameExist Parms{};
+
+	Parms.SlotName = std::move(SlotName);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancySaveSubsystem.LoadGameFromSlot
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// const class FString&                    SlotName                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class USaveGame*                        ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class USaveGame* UFancySaveSubsystem::LoadGameFromSlot(const class FString& SlotName)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancySaveSubsystem", "LoadGameFromSlot");
+
+	Params::FancySaveSubsystem_LoadGameFromSlot Parms{};
+
+	Parms.SlotName = std::move(SlotName);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancySaveSubsystem.SaveGameToCache
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// const class FString&                    SlotName                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class USaveGame*                        SaveGame                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UFancySaveSubsystem::SaveGameToCache(const class FString& SlotName, class USaveGame* SaveGame)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancySaveSubsystem", "SaveGameToCache");
+
+	Params::FancySaveSubsystem_SaveGameToCache Parms{};
+
+	Parms.SlotName = std::move(SlotName);
+	Parms.SaveGame = SaveGame;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancySaveSubsystem.SaveGameToDisk
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// const class FString&                    SlotName                                               (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class USaveGame*                        SaveGame                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UFancySaveSubsystem::SaveGameToDisk(const class FString& SlotName, class USaveGame* SaveGame)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("FancySaveSubsystem", "SaveGameToDisk");
+
+	Params::FancySaveSubsystem_SaveGameToDisk Parms{};
+
+	Parms.SlotName = std::move(SlotName);
+	Parms.SaveGame = SaveGame;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancySessionUtilsLibrary.CreateSessionPropertyKeyPair_BoolVal
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable, BlueprintPure)
+// Parameters:
+// const class FName&                      Name_0                                                 (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    Val                                                    (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FSessionPropertyKeyPair          ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+
+struct FSessionPropertyKeyPair UFancySessionUtilsLibrary::CreateSessionPropertyKeyPair_BoolVal(const class FName& Name_0, bool Val)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "CreateSessionPropertyKeyPair_BoolVal");
+
+	Params::FancySessionUtilsLibrary_CreateSessionPropertyKeyPair_BoolVal Parms{};
+
+	Parms.Name_0 = Name_0;
+	Parms.Val = Val;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancySessionUtilsLibrary.CreateSessionPropertyKeyPair_IntVal
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable, BlueprintPure)
+// Parameters:
+// const class FName&                      Name_0                                                 (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   Val                                                    (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FSessionPropertyKeyPair          ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+
+struct FSessionPropertyKeyPair UFancySessionUtilsLibrary::CreateSessionPropertyKeyPair_IntVal(const class FName& Name_0, int32 Val)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "CreateSessionPropertyKeyPair_IntVal");
+
+	Params::FancySessionUtilsLibrary_CreateSessionPropertyKeyPair_IntVal Parms{};
+
+	Parms.Name_0 = Name_0;
+	Parms.Val = Val;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancySessionUtilsLibrary.CreateSessionPropertyKeyPair_StringVal
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable, BlueprintPure)
+// Parameters:
+// const class FName&                      Name_0                                                 (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class FString&                    Val                                                    (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FSessionPropertyKeyPair          ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+
+struct FSessionPropertyKeyPair UFancySessionUtilsLibrary::CreateSessionPropertyKeyPair_StringVal(const class FName& Name_0, const class FString& Val)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "CreateSessionPropertyKeyPair_StringVal");
+
+	Params::FancySessionUtilsLibrary_CreateSessionPropertyKeyPair_StringVal Parms{};
+
+	Parms.Name_0 = Name_0;
+	Parms.Val = std::move(Val);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancySessionUtilsLibrary.CreateSessionsSearchSetting
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable, BlueprintPure)
+// Parameters:
+// EOnlineComparisonOpRedux                CompareOp                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FSessionPropertyKeyPair&   Val                                                    (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// struct FSessionsSearchSetting           ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+
+struct FSessionsSearchSetting UFancySessionUtilsLibrary::CreateSessionsSearchSetting(EOnlineComparisonOpRedux CompareOp, const struct FSessionPropertyKeyPair& Val)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "CreateSessionsSearchSetting");
+
+	Params::FancySessionUtilsLibrary_CreateSessionsSearchSetting Parms{};
+
+	Parms.CompareOp = CompareOp;
+	Parms.Val = std::move(Val);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancySessionUtilsLibrary.GenerateLobbyCode
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// int32                                   NumCharacters                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class FString UFancySessionUtilsLibrary::GenerateLobbyCode(int32 NumCharacters)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "GenerateLobbyCode");
+
+	Params::FancySessionUtilsLibrary_GenerateLobbyCode Parms{};
+
+	Parms.NumCharacters = NumCharacters;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancySessionUtilsLibrary.GetBuildVersionId
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// int32                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+int32 UFancySessionUtilsLibrary::GetBuildVersionId()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "GetBuildVersionId");
+
+	Params::FancySessionUtilsLibrary_GetBuildVersionId Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancySessionUtilsLibrary.GetMaxPlayersForGameMode
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// class AGameModeBase*                    GameMode                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+int32 UFancySessionUtilsLibrary::GetMaxPlayersForGameMode(class AGameModeBase* GameMode)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancySessionUtilsLibrary", "GetMaxPlayersForGameMode");
+
+	Params::FancySessionUtilsLibrary_GetMaxPlayersForGameMode Parms{};
+
+	Parms.GameMode = GameMode;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
 }
 
 
@@ -8070,6 +8731,64 @@ void UFancyTelemetrySubsystem::SendTelemetryEvent(class UFancyTelemetryEventBuil
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
+}
+
+
+// Function Backrooms.FancyUIUtilsLibrary.GetEnumSourceDisplayName
+// (Final, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// const class UEnum*                      Enum                                                   (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// uint8                                   Value                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class FString UFancyUIUtilsLibrary::GetEnumSourceDisplayName(const class UEnum* Enum, uint8 Value)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyUIUtilsLibrary", "GetEnumSourceDisplayName");
+
+	Params::FancyUIUtilsLibrary_GetEnumSourceDisplayName Parms{};
+
+	Parms.Enum = Enum;
+	Parms.Value = Value;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyUIUtilsLibrary.GetOriginalString
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable, BlueprintPure)
+// Parameters:
+// const class FText&                      Text                                                   (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// class FString                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class FString UFancyUIUtilsLibrary::GetOriginalString(const class FText& Text)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyUIUtilsLibrary", "GetOriginalString");
+
+	Params::FancyUIUtilsLibrary_GetOriginalString Parms{};
+
+	Parms.Text = std::move(Text);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
 }
 
 
@@ -9433,6 +10152,86 @@ bool UFancyVotingComponent::IsVotingActive() const
 	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyZoneRandomizationLibrary.PickAcrossZones
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const TArray<class AActor*>&            Candidates                                             (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+// int32                                   DesiredCount                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   DefaultMaxPerZone                                      (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const TMap<class FName, int32>&         MaxPerZoneOverrides                                    (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// class FName                             ZoneTagPrefix                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class FName                             SubGroupTagPrefix                                      (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   Seed                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bReportToScreen                                        (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FFancyZonePickResult             ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+
+struct FFancyZonePickResult UFancyZoneRandomizationLibrary::PickAcrossZones(const TArray<class AActor*>& Candidates, int32 DesiredCount, int32 DefaultMaxPerZone, const TMap<class FName, int32>& MaxPerZoneOverrides, class FName ZoneTagPrefix, class FName SubGroupTagPrefix, int32 Seed, bool bReportToScreen)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyZoneRandomizationLibrary", "PickAcrossZones");
+
+	Params::FancyZoneRandomizationLibrary_PickAcrossZones Parms{};
+
+	Parms.Candidates = std::move(Candidates);
+	Parms.DesiredCount = DesiredCount;
+	Parms.DefaultMaxPerZone = DefaultMaxPerZone;
+	Parms.MaxPerZoneOverrides = std::move(MaxPerZoneOverrides);
+	Parms.ZoneTagPrefix = ZoneTagPrefix;
+	Parms.SubGroupTagPrefix = SubGroupTagPrefix;
+	Parms.Seed = Seed;
+	Parms.bReportToScreen = bReportToScreen;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function Backrooms.FancyZoneRandomizationLibrary.RollUniqueInts
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// int32                                   Count                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   Min                                                    (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   Max                                                    (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const TArray<int32>&                    Exclude                                                (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+// int32                                   Seed                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bReportToScreen                                        (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// TArray<int32>                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+
+TArray<int32> UFancyZoneRandomizationLibrary::RollUniqueInts(int32 Count, int32 Min, int32 Max, const TArray<int32>& Exclude, int32 Seed, bool bReportToScreen)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("FancyZoneRandomizationLibrary", "RollUniqueInts");
+
+	Params::FancyZoneRandomizationLibrary_RollUniqueInts Parms{};
+
+	Parms.Count = Count;
+	Parms.Min = Min;
+	Parms.Max = Max;
+	Parms.Exclude = std::move(Exclude);
+	Parms.Seed = Seed;
+	Parms.bReportToScreen = bReportToScreen;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
 

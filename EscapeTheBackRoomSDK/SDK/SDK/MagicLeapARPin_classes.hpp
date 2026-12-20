@@ -10,9 +10,9 @@
 
 #include "Basic.hpp"
 
+#include "MagicLeapARPin_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
-#include "MagicLeapARPin_structs.hpp"
 #include "Engine_classes.hpp"
 
 
@@ -81,8 +81,8 @@ public:
 	static void BindToOnMagicLeapContentBindingFoundDelegate(const TDelegate<void(const struct FGuid& PinId, const TSet<class FString>& PinnedObjectIds)>& Delegate);
 	static EMagicLeapPassableWorldError CreateTracker();
 	static EMagicLeapPassableWorldError DestroyTracker();
-	static bool GetARPinPositionAndOrientation(const struct FGuid& PinId, struct FVector* Position, struct FRotator* Orientation, bool* PinFoundInEnvironment);
-	static bool GetARPinPositionAndOrientation_TrackingSpace(const struct FGuid& PinId, struct FVector* Position, struct FRotator* Orientation, bool* PinFoundInEnvironment);
+	static bool GetARPinPositionAndOrientation(const struct FGuid& PinId, struct FVector* position, struct FRotator* Orientation, bool* PinFoundInEnvironment);
+	static bool GetARPinPositionAndOrientation_TrackingSpace(const struct FGuid& PinId, struct FVector* position, struct FRotator* Orientation, bool* PinFoundInEnvironment);
 	static EMagicLeapPassableWorldError GetARPinState(const struct FGuid& PinId, struct FMagicLeapARPinState* State);
 	static class FString GetARPinStateToString(const struct FMagicLeapARPinState& State);
 	static EMagicLeapPassableWorldError GetAvailableARPins(int32 NumRequested, TArray<struct FGuid>* pins);

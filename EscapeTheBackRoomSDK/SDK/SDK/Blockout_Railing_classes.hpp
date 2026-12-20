@@ -10,9 +10,9 @@
 
 #include "Basic.hpp"
 
+#include "BlockoutToolsPlugin_classes.hpp"
 #include "EBlockoutRailingType_structs.hpp"
 #include "CoreUObject_structs.hpp"
-#include "BlockoutToolsPlugin_classes.hpp"
 
 
 SDK_NAMESPACE_START

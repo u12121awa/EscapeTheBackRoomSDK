@@ -10,43 +10,75 @@
 
 #include "Basic.hpp"
 
-#include "CoreUObject_structs.hpp"
-#include "AIModule_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
+#include "CoreUObject_structs.hpp"
+#include "AIModule_structs.hpp"
 
 
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass /BP_WanderingSnowAngel.BP_WanderingSnowAngel_C
-// 0x0040 (0x0500 - 0x04C0)
+// 0x00A0 (0x0560 - 0x04C0)
 class ABP_WanderingSnowAngel_C final : public ACharacter
 {
 public:
 	uint8                                         Pad_4B8[0x8];                                      // 0x04B8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x04C0(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
-	class USphereComponent*                       KillVolume;                                        // 0x04C8(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
-	TArray<class ABPCharacter_Demo_C*>            PlayersInZone;                                     // 0x04D0(0x0010)(Edit, BlueprintVisible, DisableEditOnTemplate, DisableEditOnInstance)
-	struct FVector                                SpawnLocation;                                     // 0x04E0(0x000C)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	uint8                                         Pad_4EC[0x4];                                      // 0x04EC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UAITask_MoveTo*                         Movement_Async_Task;                               // 0x04F0(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class UAudioComponent*                        AmbientAudio;                                      // 0x04C8(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
+	class UAC_Snow_WanderingSnowAngel_C*          AC_Snow_WanderingSnowAngel;                        // 0x04D0(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
+	class UAC_Snow_C*                             AC_Snow;                                           // 0x04D8(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
+	class USphereComponent*                       KillVolume;                                        // 0x04E0(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
+	TArray<class ABPCharacter_Demo_C*>            PlayersInZone;                                     // 0x04E8(0x0010)(Edit, BlueprintVisible, DisableEditOnTemplate, DisableEditOnInstance)
+	struct FVector                                SpawnLocation;                                     // 0x04F8(0x000C)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_504[0x4];                                      // 0x0504(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UAITask_MoveTo*                         Movement_Async_Task;                               // 0x0508(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	bool                                          IsFlashlightPointed;                               // 0x0510(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	uint8                                         Pad_511[0x3];                                      // 0x0511(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         SnowBallRevealDuration;                            // 0x0514(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class UMaterialInstanceDynamic*               MeshBodyDynamicMaterial;                           // 0x0518(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class UMaterialInstanceDynamic*               MeshEyesDynamicMaterial;                           // 0x0520(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	class UMaterialInstanceDynamic*               MeshWingsDynamicMaterial;                          // 0x0528(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         CurrentEntityOpacity;                              // 0x0530(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	bool                                          IsOpacityIncreasing;                               // 0x0534(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	uint8                                         Pad_535[0x3];                                      // 0x0535(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FTimerHandle                           OpacityPulsatingTimer;                             // 0x0538(0x0008)(Edit, BlueprintVisible, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash)
+	bool                                          ShouldResetOpacityTimer;                           // 0x0540(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor)
+	uint8                                         Pad_541[0x7];                                      // 0x0541(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class ABPCharacter_Demo_C*                    PlayerToKill;                                      // 0x0548(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnTemplate, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         DistanceToTeleportBehindPlayer;                    // 0x0550(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FVector                                TeleportBehindPlayerQueryExtent;                   // 0x0554(0x000C)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
 public:
 	void ExecuteUbergraph_BP_WanderingSnowAngel(int32 EntryPoint);
-	void OnFlashlightRemoved();
+	void MC_TurnOffAmbientSound();
+	void MC_TurnOnAmbientSound();
+	void PlayKillSFX();
+	void PlayAnimation(class ABPCharacter_Demo_C* Player);
+	void SwitchPlayerToKillMaterials(class ABPCharacter_Demo_C* PlayerToKill_0);
+	void Levitate();
 	void Show_debug_footsteps();
 	void BndEvt__BP_WanderingSnowAngel_KillVolume_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature(class UPrimitiveComponent* OverlappedComponent, class AActor* OtherActor, class UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const struct FHitResult& SweepResult);
+	void MC_EndFlicker();
+	void MC_BeginFlicker();
+	void PulsateEntityOpacity();
+	void SnowballRevealEntity();
+	void SnowBallStunEntity();
+	void OnSnowballHitEntity();
+	void OnFlashlightRemoved();
 	void OnFlashlightPointed();
 	void OnPlayerExitedZone(class ABPCharacter_Demo_C* Player);
 	void OnPlayerEnteredZone(class ABPCharacter_Demo_C* Player);
 	void FindAndChasePlayer();
 	void ReceiveBeginPlay();
-	void OnRequestFailed_73EBAB574AE052749E6862AEE1B8C448();
-	void OnMoveFinished_73EBAB574AE052749E6862AEE1B8C448(EPathFollowingResult Result, class AAIController* AIController);
 	void OnRequestFailed_B79E2B054E1366FACEEAB28B2DEE636B();
 	void OnMoveFinished_B79E2B054E1366FACEEAB28B2DEE636B(EPathFollowingResult Result, class AAIController* AIController);
 	void OnRequestFailed_B79E2B054E1366FACEEAB28BA7B26E7E();
 	void OnMoveFinished_B79E2B054E1366FACEEAB28BA7B26E7E(EPathFollowingResult Result, class AAIController* AIController);
+	void SetAllMaterialsOpacity();
+	void LookAtPlayer(class ABPCharacter_Demo_C* PlayerToLookAt);
+	void TeleportBehindPlayer(float Distance);
+	bool GetPointBehindPlayer(float Distance, struct FVector* ProjectedLocation);
 
 public:
 	static class UClass* StaticClass()

@@ -36,6 +36,20 @@ void ABPCharacter_Demo_C::ExecuteUbergraph_BPCharacter_Demo(int32 EntryPoint)
 }
 
 
+// Function BPCharacter_Demo.BPCharacter_Demo_C.StopLeaning
+// (Event, Public, BlueprintEvent)
+
+void ABPCharacter_Demo_C::StopLeaning()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "StopLeaning");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function BPCharacter_Demo.BPCharacter_Demo_C.OnFootstepTaken_Server
 // (Net, NetReliable, NetServer, BlueprintCallable, BlueprintEvent)
 // Parameters:
@@ -834,6 +848,26 @@ void ABPCharacter_Demo_C::InpAxisEvt_MoveForward_K2Node_InputAxisEvent_181(float
 }
 
 
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ReceivePossessed
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// class AController*                      NewController                                          (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::ReceivePossessed(class AController* NewController)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ReceivePossessed");
+
+	Params::BPCharacter_Demo_C_ReceivePossessed Parms{};
+
+	Parms.NewController = NewController;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 // Function BPCharacter_Demo.BPCharacter_Demo_C.FinishKeySequence
 // (BlueprintCallable, BlueprintEvent)
 
@@ -931,11 +965,11 @@ void ABPCharacter_Demo_C::ClimbLadder()
 
 
 // Function BPCharacter_Demo.BPCharacter_Demo_C.HideItem
-// (Event, Public, BlueprintEvent)
+// (Event, Public, BlueprintCallable, BlueprintEvent)
 // Parameters:
-// bool                                    IsVisible                                              (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+// bool                                    bInHidden                                              (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
 
-void ABPCharacter_Demo_C::HideItem(bool IsVisible)
+void ABPCharacter_Demo_C::HideItem(bool bInHidden)
 {
 	static class UFunction* Func = nullptr;
 
@@ -944,7 +978,7 @@ void ABPCharacter_Demo_C::HideItem(bool IsVisible)
 
 	Params::BPCharacter_Demo_C_HideItem Parms{};
 
-	Parms.IsVisible = IsVisible;
+	Parms.bInHidden = bInHidden;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -1269,6 +1303,20 @@ void ABPCharacter_Demo_C::SetWalkSpeedServer(float Speed)
 	Parms.Speed = Speed;
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.SnowAngelKill_Client
+// (Net, NetReliable, NetClient, BlueprintCallable, BlueprintEvent)
+
+void ABPCharacter_Demo_C::SnowAngelKill_Client()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "SnowAngelKill_Client");
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 
@@ -2823,6 +2871,194 @@ void ABPCharacter_Demo_C::InpAxisKeyEvt_Gamepad_LeftX_K2Node_InputAxisKeyEvent_0
 	Params::BPCharacter_Demo_C_InpAxisKeyEvt_Gamepad_LeftX_K2Node_InputAxisKeyEvent_0 Parms{};
 
 	Parms.AxisValue = AxisValue;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.DefaultInventoryOperationResponse
+// (BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    Success                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void ABPCharacter_Demo_C::DefaultInventoryOperationResponse(bool Success)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "DefaultInventoryOperationResponse");
+
+	Params::BPCharacter_Demo_C_DefaultInventoryOperationResponse Parms{};
+
+	Parms.Success = Success;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ClientRemoveItemResponse
+// (Net, NetReliable, NetClient, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    Success                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void ABPCharacter_Demo_C::ClientRemoveItemResponse(bool Success)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ClientRemoveItemResponse");
+
+	Params::BPCharacter_Demo_C_ClientRemoveItemResponse Parms{};
+
+	Parms.Success = Success;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ServerRequestRemoveItem
+// (Net, NetReliable, NetServer, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   Index_0                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// bool                                    ShouldDrop                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+// bool                                    ForceRemoval                                           (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void ABPCharacter_Demo_C::ServerRequestRemoveItem(int32 Index_0, bool ShouldDrop, bool ForceRemoval)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ServerRequestRemoveItem");
+
+	Params::BPCharacter_Demo_C_ServerRequestRemoveItem Parms{};
+
+	Parms.Index_0 = Index_0;
+	Parms.ShouldDrop = ShouldDrop;
+	Parms.ForceRemoval = ForceRemoval;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ClientSwapItemsResponse
+// (Net, NetReliable, NetClient, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    Success                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void ABPCharacter_Demo_C::ClientSwapItemsResponse(bool Success)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ClientSwapItemsResponse");
+
+	Params::BPCharacter_Demo_C_ClientSwapItemsResponse Parms{};
+
+	Parms.Success = Success;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ServerRequestSwapItems
+// (Net, NetReliable, NetServer, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   Index1                                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// int32                                   Index2                                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::ServerRequestSwapItems(int32 Index1, int32 Index2)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ServerRequestSwapItems");
+
+	Params::BPCharacter_Demo_C_ServerRequestSwapItems Parms{};
+
+	Parms.Index1 = Index1;
+	Parms.Index2 = Index2;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ClientAddItemByNameResponse
+// (Net, NetReliable, NetClient, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    Success                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void ABPCharacter_Demo_C::ClientAddItemByNameResponse(bool Success)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ClientAddItemByNameResponse");
+
+	Params::BPCharacter_Demo_C_ClientAddItemByNameResponse Parms{};
+
+	Parms.Success = Success;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ServerRequestAddItemByName
+// (Net, NetReliable, NetServer, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class FName                             ItemName                                               (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::ServerRequestAddItemByName(class FName ItemName)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ServerRequestAddItemByName");
+
+	Params::BPCharacter_Demo_C_ServerRequestAddItemByName Parms{};
+
+	Parms.ItemName = ItemName;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ClientAddDroppedItemResponse
+// (Net, NetReliable, NetClient, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    Success                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+// class ADroppedItem*                     DroppedItem                                            (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::ClientAddDroppedItemResponse(bool Success, class ADroppedItem* DroppedItem)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ClientAddDroppedItemResponse");
+
+	Params::BPCharacter_Demo_C_ClientAddDroppedItemResponse Parms{};
+
+	Parms.Success = Success;
+	Parms.DroppedItem = DroppedItem;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ServerRequestAddDroppedItem
+// (Net, NetReliable, NetServer, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class ADroppedItem*                     DroppedItem                                            (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::ServerRequestAddDroppedItem(class ADroppedItem* DroppedItem)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ServerRequestAddDroppedItem");
+
+	Params::BPCharacter_Demo_C_ServerRequestAddDroppedItem Parms{};
+
+	Parms.DroppedItem = DroppedItem;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -6555,6 +6791,274 @@ void ABPCharacter_Demo_C::SendPlayerDeathTelemetryEvent(const class FString& Dea
 	Parms.DeathCause = std::move(DeathCause);
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.InvRemoveWithoutDropping
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   Index_0                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::InvRemoveWithoutDropping(int32 Index_0)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "InvRemoveWithoutDropping");
+
+	Params::BPCharacter_Demo_C_InvRemoveWithoutDropping Parms{};
+
+	Parms.Index_0 = Index_0;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.InventoryAddDroppedItem
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class ADroppedItem*                     DroppedItem                                            (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::InventoryAddDroppedItem(class ADroppedItem* DroppedItem)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "InventoryAddDroppedItem");
+
+	Params::BPCharacter_Demo_C_InventoryAddDroppedItem Parms{};
+
+	Parms.DroppedItem = DroppedItem;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ProcessAddDroppedItemRequest
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class ADroppedItem*                     DroppedItem                                            (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::ProcessAddDroppedItemRequest(class ADroppedItem* DroppedItem)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ProcessAddDroppedItemRequest");
+
+	Params::BPCharacter_Demo_C_ProcessAddDroppedItemRequest Parms{};
+
+	Parms.DroppedItem = DroppedItem;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ProcessAddDroppedItemResponse
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    Success                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+// class ADroppedItem*                     DroppedItem                                            (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::ProcessAddDroppedItemResponse(bool Success, class ADroppedItem* DroppedItem)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ProcessAddDroppedItemResponse");
+
+	Params::BPCharacter_Demo_C_ProcessAddDroppedItemResponse Parms{};
+
+	Parms.Success = Success;
+	Parms.DroppedItem = DroppedItem;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.InventoryAddItemByName
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class FName                             ItemName                                               (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::InventoryAddItemByName(class FName ItemName)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "InventoryAddItemByName");
+
+	Params::BPCharacter_Demo_C_InventoryAddItemByName Parms{};
+
+	Parms.ItemName = ItemName;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ProcessAddItemByNameRequest
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class FName                             ItemName                                               (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::ProcessAddItemByNameRequest(class FName ItemName)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ProcessAddItemByNameRequest");
+
+	Params::BPCharacter_Demo_C_ProcessAddItemByNameRequest Parms{};
+
+	Parms.ItemName = ItemName;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.InventorySwapItems
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   Index1                                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// int32                                   Index2                                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::InventorySwapItems(int32 Index1, int32 Index2)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "InventorySwapItems");
+
+	Params::BPCharacter_Demo_C_InventorySwapItems Parms{};
+
+	Parms.Index1 = Index1;
+	Parms.Index2 = Index2;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ProcessSwapItemsRequest
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   Index1                                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// int32                                   Index2                                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::ProcessSwapItemsRequest(int32 Index1, int32 Index2)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ProcessSwapItemsRequest");
+
+	Params::BPCharacter_Demo_C_ProcessSwapItemsRequest Parms{};
+
+	Parms.Index1 = Index1;
+	Parms.Index2 = Index2;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.InventoryRemoveItem
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   Index_0                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// bool                                    ShouldDrop                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+// bool                                    ForceRemoval                                           (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void ABPCharacter_Demo_C::InventoryRemoveItem(int32 Index_0, bool ShouldDrop, bool ForceRemoval)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "InventoryRemoveItem");
+
+	Params::BPCharacter_Demo_C_InventoryRemoveItem Parms{};
+
+	Parms.Index_0 = Index_0;
+	Parms.ShouldDrop = ShouldDrop;
+	Parms.ForceRemoval = ForceRemoval;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.ProcessRemoveItemRequest
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   Index_0                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// bool                                    ShouldDrop                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+// bool                                    ForceRemoval                                           (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void ABPCharacter_Demo_C::ProcessRemoveItemRequest(int32 Index_0, bool ShouldDrop, bool ForceRemoval)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "ProcessRemoveItemRequest");
+
+	Params::BPCharacter_Demo_C_ProcessRemoveItemRequest Parms{};
+
+	Parms.Index_0 = Index_0;
+	Parms.ShouldDrop = ShouldDrop;
+	Parms.ForceRemoval = ForceRemoval;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.CanKeepCarriedItemDuringMovement
+// (Public, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor)
+
+bool ABPCharacter_Demo_C::CanKeepCarriedItemDuringMovement()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "CanKeepCarriedItemDuringMovement");
+
+	Params::BPCharacter_Demo_C_CanKeepCarriedItemDuringMovement Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	return Parms.ReturnValue;
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.SetCarryCrouchOffset
+// (Public, HasDefaults, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// float                                   HeightAdjustment                                       (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABPCharacter_Demo_C::SetCarryCrouchOffset(float HeightAdjustment)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "SetCarryCrouchOffset");
+
+	Params::BPCharacter_Demo_C_SetCarryCrouchOffset Parms{};
+
+	Parms.HeightAdjustment = HeightAdjustment;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BPCharacter_Demo.BPCharacter_Demo_C.OnRep_IsHoldingAudioFrequencyDevice
+// (HasDefaults, BlueprintCallable, BlueprintEvent)
+
+void ABPCharacter_Demo_C::OnRep_IsHoldingAudioFrequencyDevice()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BPCharacter_Demo_C", "OnRep_IsHoldingAudioFrequencyDevice");
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 

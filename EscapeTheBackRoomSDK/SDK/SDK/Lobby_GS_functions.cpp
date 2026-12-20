@@ -36,6 +36,26 @@ void ALobby_GS_C::ExecuteUbergraph_Lobby_GS(int32 EntryPoint)
 }
 
 
+// Function Lobby_GS.Lobby_GS_C.ReceiveEndPlay
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// EEndPlayReason                          EndPlayReason                                          (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ALobby_GS_C::ReceiveEndPlay(EEndPlayReason EndPlayReason)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("Lobby_GS_C", "ReceiveEndPlay");
+
+	Params::Lobby_GS_C_ReceiveEndPlay Parms{};
+
+	Parms.EndPlayReason = EndPlayReason;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 // Function Lobby_GS.Lobby_GS_C.ReceiveBeginPlay
 // (Event, Protected, BlueprintEvent)
 
@@ -380,6 +400,86 @@ void ALobby_GS_C::OnRep_MaxPlayers()
 
 	if (Func == nullptr)
 		Func = Class->GetFunction("Lobby_GS_C", "OnRep_MaxPlayers");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function Lobby_GS.Lobby_GS_C.ResetToDefaultMission
+// (Public, BlueprintCallable, BlueprintEvent)
+
+void ALobby_GS_C::ResetToDefaultMission()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("Lobby_GS_C", "ResetToDefaultMission");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function Lobby_GS.Lobby_GS_C.ResolveDefaultMissionData
+// (Public, HasDefaults, BlueprintCallable, BlueprintEvent)
+
+void ALobby_GS_C::ResolveDefaultMissionData()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("Lobby_GS_C", "ResolveDefaultMissionData");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function Lobby_GS.Lobby_GS_C.OnGameStateChangedDLC
+// (Public, BlueprintCallable, BlueprintEvent)
+
+void ALobby_GS_C::OnGameStateChangedDLC()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("Lobby_GS_C", "OnGameStateChangedDLC");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function Lobby_GS.Lobby_GS_C.IsValidDefaultLevel
+// (Public, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// const struct FST_UI_Mission&            MissionData                                            (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, HasGetValueTypeHash)
+// bool*                                   IsValid                                                (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void ALobby_GS_C::IsValidDefaultLevel(const struct FST_UI_Mission& MissionData, bool* IsValid)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("Lobby_GS_C", "IsValidDefaultLevel");
+
+	Params::Lobby_GS_C_IsValidDefaultLevel Parms{};
+
+	Parms.MissionData = std::move(MissionData);
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (IsValid != nullptr)
+		*IsValid = Parms.IsValid;
+}
+
+
+// Function Lobby_GS.Lobby_GS_C.CloseLobby
+// (Public, HasDefaults, BlueprintCallable, BlueprintEvent)
+
+void ALobby_GS_C::CloseLobby()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("Lobby_GS_C", "CloseLobby");
 
 	UObject::ProcessEvent(Func, nullptr);
 }

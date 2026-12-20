@@ -34,6 +34,7 @@ public:
 
 public:
 	void ExecuteUbergraph_BP_Spectator(int32 EntryPoint);
+	void RetrySpectateIfDetached();
 	void OnTargetDestroyed(class AActor* DestroyedActor);
 	void ResetSpectateToIndex0();
 	void ClientPossessed(class AMP_PlayerController_C* PlayerController);

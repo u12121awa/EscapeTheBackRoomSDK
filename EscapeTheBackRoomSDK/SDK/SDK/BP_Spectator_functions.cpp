@@ -36,6 +36,20 @@ void ABP_Spectator_C::ExecuteUbergraph_BP_Spectator(int32 EntryPoint)
 }
 
 
+// Function BP_Spectator.BP_Spectator_C.RetrySpectateIfDetached
+// (BlueprintCallable, BlueprintEvent)
+
+void ABP_Spectator_C::RetrySpectateIfDetached()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_Spectator_C", "RetrySpectateIfDetached");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function BP_Spectator.BP_Spectator_C.OnTargetDestroyed
 // (BlueprintCallable, BlueprintEvent)
 // Parameters:

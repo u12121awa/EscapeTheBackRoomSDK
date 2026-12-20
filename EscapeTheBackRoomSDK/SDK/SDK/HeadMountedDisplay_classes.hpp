@@ -10,51 +10,12 @@
 
 #include "Basic.hpp"
 
-#include "InputCore_structs.hpp"
 #include "Engine_classes.hpp"
+#include "InputCore_structs.hpp"
 #include "HeadMountedDisplay_structs.hpp"
 
 
 SDK_NAMESPACE_START
-
-// Class /HeadMountedDisplay.MotionTrackedDeviceFunctionLibrary
-// 0x0000 (0x0028 - 0x0028)
-class UMotionTrackedDeviceFunctionLibrary final : public UBlueprintFunctionLibrary
-{
-public:
-	static void DisableMotionTrackingForComponent(const class UMotionControllerComponent* MotionControllerComponent);
-	static void DisableMotionTrackingOfAllControllers();
-	static void DisableMotionTrackingOfControllersForPlayer(int32 PlayerIndex);
-	static void DisableMotionTrackingOfDevice(int32 PlayerIndex, EControllerHand Hand);
-	static void DisableMotionTrackingOfSource(int32 PlayerIndex, class FName SourceName);
-	static bool EnableMotionTrackingForComponent(class UMotionControllerComponent* MotionControllerComponent);
-	static bool EnableMotionTrackingOfDevice(int32 PlayerIndex, EControllerHand Hand);
-	static bool EnableMotionTrackingOfSource(int32 PlayerIndex, class FName SourceName);
-	static TArray<class FName> EnumerateMotionSources();
-	static class FName GetActiveTrackingSystemName();
-	static int32 GetMaximumMotionTrackedControllerCount();
-	static int32 GetMotionTrackingEnabledControllerCount();
-	static bool IsMotionSourceTracking(int32 PlayerIndex, class FName SourceName);
-	static bool IsMotionTrackedDeviceCountManagementNecessary();
-	static bool IsMotionTrackingEnabledForComponent(const class UMotionControllerComponent* MotionControllerComponent);
-	static bool IsMotionTrackingEnabledForDevice(int32 PlayerIndex, EControllerHand Hand);
-	static bool IsMotionTrackingEnabledForSource(int32 PlayerIndex, class FName SourceName);
-	static void SetIsControllerMotionTrackingEnabledByDefault(bool Enable);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MotionTrackedDeviceFunctionLibrary")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MotionTrackedDeviceFunctionLibrary")
-	}
-	static class UMotionTrackedDeviceFunctionLibrary* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMotionTrackedDeviceFunctionLibrary>();
-	}
-};
 
 // Class /HeadMountedDisplay.VRNotificationsComponent
 // 0x00B0 (0x0160 - 0x00B0)
@@ -176,9 +137,9 @@ public:
 	static bool EnableHMD(bool bEnable);
 	static void EnableLowPersistenceMode(bool bEnable);
 	static TArray<struct FXRDeviceId> EnumerateTrackedDevices(const class FName SystemId, EXRTrackedDeviceType DeviceType);
-	static bool GetControllerTransformForTime(class UObject* WorldContext, const int32 ControllerIndex, const class FName MotionSource, const struct FTimespan& Time, bool* bTimeWasUsed, struct FRotator* Orientation, struct FVector* Position, bool* bProvidedLinearVelocity, struct FVector* LinearVelocity, bool* bProvidedAngularVelocity, struct FVector* AngularVelocityRadPerSec, bool* bProvidedLinearAcceleration, struct FVector* LinearAcceleration);
-	static void GetDevicePose(const struct FXRDeviceId& XRDeviceId, bool* bIsTracked, struct FRotator* Orientation, bool* bHasPositionalTracking, struct FVector* Position);
-	static void GetDeviceWorldPose(class UObject* WorldContext, const struct FXRDeviceId& XRDeviceId, bool* bIsTracked, struct FRotator* Orientation, bool* bHasPositionalTracking, struct FVector* Position);
+	static bool GetControllerTransformForTime(class UObject* WorldContext, const int32 ControllerIndex, const class FName MotionSource, const struct FTimespan& Time, bool* bTimeWasUsed, struct FRotator* Orientation, struct FVector* position, bool* bProvidedLinearVelocity, struct FVector* LinearVelocity, bool* bProvidedAngularVelocity, struct FVector* AngularVelocityRadPerSec, bool* bProvidedLinearAcceleration, struct FVector* LinearAcceleration);
+	static void GetDevicePose(const struct FXRDeviceId& XRDeviceId, bool* bIsTracked, struct FRotator* Orientation, bool* bHasPositionalTracking, struct FVector* position);
+	static void GetDeviceWorldPose(class UObject* WorldContext, const struct FXRDeviceId& XRDeviceId, bool* bIsTracked, struct FRotator* Orientation, bool* bHasPositionalTracking, struct FVector* position);
 	static void GetHMDData(class UObject* WorldContext, struct FXRHMDData* HMDData);
 	static class FName GetHMDDeviceName();
 	static EHMDWornState GetHMDWornState();
@@ -227,6 +188,45 @@ public:
 	static class UHeadMountedDisplayFunctionLibrary* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UHeadMountedDisplayFunctionLibrary>();
+	}
+};
+
+// Class /HeadMountedDisplay.MotionTrackedDeviceFunctionLibrary
+// 0x0000 (0x0028 - 0x0028)
+class UMotionTrackedDeviceFunctionLibrary final : public UBlueprintFunctionLibrary
+{
+public:
+	static void DisableMotionTrackingForComponent(const class UMotionControllerComponent* MotionControllerComponent);
+	static void DisableMotionTrackingOfAllControllers();
+	static void DisableMotionTrackingOfControllersForPlayer(int32 PlayerIndex);
+	static void DisableMotionTrackingOfDevice(int32 PlayerIndex, EControllerHand Hand);
+	static void DisableMotionTrackingOfSource(int32 PlayerIndex, class FName SourceName);
+	static bool EnableMotionTrackingForComponent(class UMotionControllerComponent* MotionControllerComponent);
+	static bool EnableMotionTrackingOfDevice(int32 PlayerIndex, EControllerHand Hand);
+	static bool EnableMotionTrackingOfSource(int32 PlayerIndex, class FName SourceName);
+	static TArray<class FName> EnumerateMotionSources();
+	static class FName GetActiveTrackingSystemName();
+	static int32 GetMaximumMotionTrackedControllerCount();
+	static int32 GetMotionTrackingEnabledControllerCount();
+	static bool IsMotionSourceTracking(int32 PlayerIndex, class FName SourceName);
+	static bool IsMotionTrackedDeviceCountManagementNecessary();
+	static bool IsMotionTrackingEnabledForComponent(const class UMotionControllerComponent* MotionControllerComponent);
+	static bool IsMotionTrackingEnabledForDevice(int32 PlayerIndex, EControllerHand Hand);
+	static bool IsMotionTrackingEnabledForSource(int32 PlayerIndex, class FName SourceName);
+	static void SetIsControllerMotionTrackingEnabledByDefault(bool Enable);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MotionTrackedDeviceFunctionLibrary")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MotionTrackedDeviceFunctionLibrary")
+	}
+	static class UMotionTrackedDeviceFunctionLibrary* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMotionTrackedDeviceFunctionLibrary>();
 	}
 };
 

@@ -36,6 +36,72 @@ void ABP_Level_Board_C::ExecuteUbergraph_BP_Level_Board(int32 EntryPoint)
 }
 
 
+// Function BP_Level_Board.BP_Level_Board_C.BndEvt__BP_Level_Board_BP_LeveL_Image22_K2Node_ComponentBoundEvent_30_ComponentOnClickedSignature__DelegateSignature
+// (BlueprintEvent)
+// Parameters:
+// class UPrimitiveComponent*              TouchedComponent                                       (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// const struct FKey&                      ButtonPressed                                          (BlueprintVisible, BlueprintReadOnly, Parm, HasGetValueTypeHash)
+
+void ABP_Level_Board_C::BndEvt__BP_Level_Board_BP_LeveL_Image22_K2Node_ComponentBoundEvent_30_ComponentOnClickedSignature__DelegateSignature(class UPrimitiveComponent* TouchedComponent, const struct FKey& ButtonPressed)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_Level_Board_C", "BndEvt__BP_Level_Board_BP_LeveL_Image22_K2Node_ComponentBoundEvent_30_ComponentOnClickedSignature__DelegateSignature");
+
+	Params::BP_Level_Board_C_BndEvt__BP_Level_Board_BP_LeveL_Image22_K2Node_ComponentBoundEvent_30_ComponentOnClickedSignature__DelegateSignature Parms{};
+
+	Parms.TouchedComponent = TouchedComponent;
+	Parms.ButtonPressed = std::move(ButtonPressed);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_Level_Board.BP_Level_Board_C.BndEvt__BP_Level_Board_BP_LeveL_Image29_K2Node_ComponentBoundEvent_29_ComponentOnClickedSignature__DelegateSignature
+// (BlueprintEvent)
+// Parameters:
+// class UPrimitiveComponent*              TouchedComponent                                       (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// const struct FKey&                      ButtonPressed                                          (BlueprintVisible, BlueprintReadOnly, Parm, HasGetValueTypeHash)
+
+void ABP_Level_Board_C::BndEvt__BP_Level_Board_BP_LeveL_Image29_K2Node_ComponentBoundEvent_29_ComponentOnClickedSignature__DelegateSignature(class UPrimitiveComponent* TouchedComponent, const struct FKey& ButtonPressed)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_Level_Board_C", "BndEvt__BP_Level_Board_BP_LeveL_Image29_K2Node_ComponentBoundEvent_29_ComponentOnClickedSignature__DelegateSignature");
+
+	Params::BP_Level_Board_C_BndEvt__BP_Level_Board_BP_LeveL_Image29_K2Node_ComponentBoundEvent_29_ComponentOnClickedSignature__DelegateSignature Parms{};
+
+	Parms.TouchedComponent = TouchedComponent;
+	Parms.ButtonPressed = std::move(ButtonPressed);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_Level_Board.BP_Level_Board_C.BndEvt__BP_Level_Board_BP_LeveL_Image28_K2Node_ComponentBoundEvent_28_ComponentOnClickedSignature__DelegateSignature
+// (BlueprintEvent)
+// Parameters:
+// class UPrimitiveComponent*              TouchedComponent                                       (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// const struct FKey&                      ButtonPressed                                          (BlueprintVisible, BlueprintReadOnly, Parm, HasGetValueTypeHash)
+
+void ABP_Level_Board_C::BndEvt__BP_Level_Board_BP_LeveL_Image28_K2Node_ComponentBoundEvent_28_ComponentOnClickedSignature__DelegateSignature(class UPrimitiveComponent* TouchedComponent, const struct FKey& ButtonPressed)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_Level_Board_C", "BndEvt__BP_Level_Board_BP_LeveL_Image28_K2Node_ComponentBoundEvent_28_ComponentOnClickedSignature__DelegateSignature");
+
+	Params::BP_Level_Board_C_BndEvt__BP_Level_Board_BP_LeveL_Image28_K2Node_ComponentBoundEvent_28_ComponentOnClickedSignature__DelegateSignature Parms{};
+
+	Parms.TouchedComponent = TouchedComponent;
+	Parms.ButtonPressed = std::move(ButtonPressed);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 // Function BP_Level_Board.BP_Level_Board_C.ReceivePossessed
 // (Event, Public, BlueprintEvent)
 // Parameters:
@@ -1055,6 +1121,48 @@ void ABP_Level_Board_C::OnRep_HillsUnlocked()
 
 	if (Func == nullptr)
 		Func = Class->GetFunction("BP_Level_Board_C", "OnRep_HillsUnlocked");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_Level_Board.BP_Level_Board_C.OnRep_WinterPlayparkUnlocked
+// (BlueprintCallable, BlueprintEvent)
+
+void ABP_Level_Board_C::OnRep_WinterPlayparkUnlocked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_Level_Board_C", "OnRep_WinterPlayparkUnlocked");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_Level_Board.BP_Level_Board_C.OnRep_B25Unlocked
+// (BlueprintCallable, BlueprintEvent)
+
+void ABP_Level_Board_C::OnRep_B25Unlocked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_Level_Board_C", "OnRep_B25Unlocked");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_Level_Board.BP_Level_Board_C.OnRep_AfterpartyUnlocked
+// (BlueprintCallable, BlueprintEvent)
+
+void ABP_Level_Board_C::OnRep_AfterpartyUnlocked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_Level_Board_C", "OnRep_AfterpartyUnlocked");
 
 	UObject::ProcessEvent(Func, nullptr);
 }

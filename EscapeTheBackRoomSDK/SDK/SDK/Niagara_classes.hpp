@@ -10,84 +10,18 @@
 
 #include "Basic.hpp"
 
-#include "DeveloperSettings_classes.hpp"
-#include "NiagaraShader_classes.hpp"
+#include "Engine_structs.hpp"
+#include "Engine_classes.hpp"
 #include "NiagaraCore_classes.hpp"
 #include "MovieScene_classes.hpp"
 #include "Niagara_structs.hpp"
-#include "Engine_structs.hpp"
-#include "Engine_classes.hpp"
+#include "DeveloperSettings_classes.hpp"
+#include "NiagaraShader_classes.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
 
 
 SDK_NAMESPACE_START
-
-// Class /Niagara.MovieSceneNiagaraTrack
-// 0x0010 (0x00A0 - 0x0090)
-class UMovieSceneNiagaraTrack : public UMovieSceneNameableTrack
-{
-public:
-	TArray<class UMovieSceneSection*>             Sections;                                          // 0x0090(0x0010)(ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MovieSceneNiagaraTrack")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MovieSceneNiagaraTrack")
-	}
-	static class UMovieSceneNiagaraTrack* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMovieSceneNiagaraTrack>();
-	}
-};
-
-// Class /Niagara.MovieSceneNiagaraParameterTrack
-// 0x0020 (0x00C0 - 0x00A0)
-class UMovieSceneNiagaraParameterTrack : public UMovieSceneNiagaraTrack
-{
-public:
-	struct FNiagaraVariable                       Parameter;                                         // 0x00A0(0x0020)(HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MovieSceneNiagaraParameterTrack")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MovieSceneNiagaraParameterTrack")
-	}
-	static class UMovieSceneNiagaraParameterTrack* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMovieSceneNiagaraParameterTrack>();
-	}
-};
-
-// Class /Niagara.MovieSceneNiagaraFloatParameterTrack
-// 0x0008 (0x00C8 - 0x00C0)
-class UMovieSceneNiagaraFloatParameterTrack final : public UMovieSceneNiagaraParameterTrack
-{
-public:
-	uint8                                         Pad_C0[0x8];                                       // 0x00C0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MovieSceneNiagaraFloatParameterTrack")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MovieSceneNiagaraFloatParameterTrack")
-	}
-	static class UMovieSceneNiagaraFloatParameterTrack* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMovieSceneNiagaraFloatParameterTrack>();
-	}
-};
 
 // Class /Niagara.NiagaraDataInterface
 // 0x0010 (0x0038 - 0x0028)
@@ -135,6 +69,28 @@ public:
 	}
 };
 
+// Class /Niagara.NiagaraDataInterfaceArrayFloat2
+// 0x0010 (0x0060 - 0x0050)
+class UNiagaraDataInterfaceArrayFloat2 final : public UNiagaraDataInterfaceArray
+{
+public:
+	TArray<struct FVector2D>                      FloatData;                                         // 0x0050(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("NiagaraDataInterfaceArrayFloat2")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"NiagaraDataInterfaceArrayFloat2")
+	}
+	static class UNiagaraDataInterfaceArrayFloat2* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UNiagaraDataInterfaceArrayFloat2>();
+	}
+};
+
 // Class /Niagara.NiagaraDataInterfaceSpline
 // 0x0028 (0x0060 - 0x0038)
 class UNiagaraDataInterfaceSpline final : public UNiagaraDataInterface
@@ -155,6 +111,50 @@ public:
 	static class UNiagaraDataInterfaceSpline* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UNiagaraDataInterfaceSpline>();
+	}
+};
+
+// Class /Niagara.MovieSceneNiagaraTrack
+// 0x0010 (0x00A0 - 0x0090)
+class UMovieSceneNiagaraTrack : public UMovieSceneNameableTrack
+{
+public:
+	TArray<class UMovieSceneSection*>             Sections;                                          // 0x0090(0x0010)(ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MovieSceneNiagaraTrack")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MovieSceneNiagaraTrack")
+	}
+	static class UMovieSceneNiagaraTrack* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMovieSceneNiagaraTrack>();
+	}
+};
+
+// Class /Niagara.MovieSceneNiagaraParameterTrack
+// 0x0020 (0x00C0 - 0x00A0)
+class UMovieSceneNiagaraParameterTrack : public UMovieSceneNiagaraTrack
+{
+public:
+	struct FNiagaraVariable                       Parameter;                                         // 0x00A0(0x0020)(HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MovieSceneNiagaraParameterTrack")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MovieSceneNiagaraParameterTrack")
+	}
+	static class UMovieSceneNiagaraParameterTrack* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMovieSceneNiagaraParameterTrack>();
 	}
 };
 
@@ -199,6 +199,28 @@ public:
 	static class UMovieSceneNiagaraColorParameterTrack* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UMovieSceneNiagaraColorParameterTrack>();
+	}
+};
+
+// Class /Niagara.MovieSceneNiagaraFloatParameterTrack
+// 0x0008 (0x00C8 - 0x00C0)
+class UMovieSceneNiagaraFloatParameterTrack final : public UMovieSceneNiagaraParameterTrack
+{
+public:
+	uint8                                         Pad_C0[0x8];                                       // 0x00C0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MovieSceneNiagaraFloatParameterTrack")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MovieSceneNiagaraFloatParameterTrack")
+	}
+	static class UMovieSceneNiagaraFloatParameterTrack* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMovieSceneNiagaraFloatParameterTrack>();
 	}
 };
 
@@ -639,28 +661,6 @@ public:
 	static class UNiagaraDataInterfaceArrayFloat* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<UNiagaraDataInterfaceArrayFloat>();
-	}
-};
-
-// Class /Niagara.NiagaraDataInterfaceArrayFloat2
-// 0x0010 (0x0060 - 0x0050)
-class UNiagaraDataInterfaceArrayFloat2 final : public UNiagaraDataInterfaceArray
-{
-public:
-	TArray<struct FVector2D>                      FloatData;                                         // 0x0050(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("NiagaraDataInterfaceArrayFloat2")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"NiagaraDataInterfaceArrayFloat2")
-	}
-	static class UNiagaraDataInterfaceArrayFloat2* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UNiagaraDataInterfaceArrayFloat2>();
 	}
 };
 

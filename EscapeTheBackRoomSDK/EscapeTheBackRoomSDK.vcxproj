@@ -139,6 +139,10 @@
     </Lib>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="SDK\SDK\ABP_BerryBird_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\ABP_BoneThief_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -167,7 +171,23 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\ABP_Strangler_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\AC_CardReaderPlayer_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\AC_Crampon_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\AC_Snow_WanderingSnowAngel_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\AC_Snow_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -219,6 +239,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\AIC_Partygoer_Afterparty_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\AIC_Partygoer_Idle_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -236,6 +260,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\AIC_Smiler_Dash_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\AIC_Strangler_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -360,6 +388,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\AnimBP_PartyPooper_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\AnimBP_Partygoer_Afterparty_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -547,6 +579,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BPFL_WorldsArtTools_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BPFL_XP_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -559,11 +595,19 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BPI_FloppyDiskHolder_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BPI_Interaction_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BPI_KeyboardInteraction_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BPI_KokoTrigger_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -631,6 +675,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_AG_Global_Settings_v02_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_AI_PatrolPath_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -663,6 +711,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Afterparty_Manager_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Afterparty_SlideCamera_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_AimAssistComponent_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -684,6 +740,18 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Alternate_Endings_Arcade_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_AmbienceAudioManager_B25_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_AmbienceAudioManager_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_AmbienceTriggerVolume_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -719,6 +787,18 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_AudioAnomalyManager_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_AudioAnomaly_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_AudioFrequencyDevice_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Audio_Manager_Expanded_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -728,6 +808,22 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Autosave_Flow_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_B25Collectible_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_B25_CourtyardDoor_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_B25_EndlessFridge_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_B25_PreloadLevel_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -775,6 +871,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Balloon_Afterparty_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Balloon_Float_afterparty_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Balloon_Float_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -819,6 +923,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Bathroom_Door_Afterparty_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Bathroom_Door_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -828,6 +936,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Bed_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_BerryBird_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_BirdCulling_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -991,6 +1107,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_CardReader_AP_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_CardReader_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -1000,6 +1120,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Card_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_CarryablePartyPooper_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -1123,6 +1247,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_ChristmasTree_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_ChunkActor_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -1207,6 +1335,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Computer_HubDLC_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Computer_KOKO_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Computer_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -1256,6 +1392,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_CrossplayWarningFlow_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_DanceFloorLocator_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -1479,6 +1619,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_DroppedItem_AudioFrequencyDevice_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_DroppedItem_FirePitPage_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_DroppedItem_Glowstick_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -1619,6 +1767,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_ExitDoors_Afterparty_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_ExitZoneLightsOut_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -1636,6 +1788,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_ExitZone_Cheat_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_ExitZone_FunToAfterparty_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -1775,6 +1931,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_FirePitManager_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_FirePit_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_FireworkProjectile_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -1823,11 +1987,15 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Floor_0_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Floor_1_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="SDK\SDK\BP_Floor_2_functions.cpp">
+    <ClCompile Include="SDK\SDK\BP_Floor_3_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -1835,11 +2003,11 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="SDK\SDK\BP_Floor_functions.cpp">
+    <ClCompile Include="SDK\SDK\BP_Floors_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="SDK\SDK\BP_Floors_functions.cpp">
+    <ClCompile Include="SDK\SDK\BP_FloppyDiskPickup_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -1883,7 +2051,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="SDK\SDK\BP_FunDoor_functions.cpp">
+    <ClCompile Include="SDK\SDK\BP_FunDoor_AP_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -1967,6 +2135,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_GasVent_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Gate_Lever_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -1992,10 +2164,6 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Glowstick_Tubes_functions.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="SDK\SDK\BP_Glowstick_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -2135,6 +2303,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_HubPortalActor_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Hub_94_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -2155,7 +2327,15 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_IllusionWall_Afterparty_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_IndustrialDoor_2_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_InfiniteItemSpawner_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -2199,6 +2379,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Item_Crampon_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Item_Crowbar_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -2220,6 +2404,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Item_PlasticBall_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Item_SnowBall_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -2251,6 +2439,18 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_KOKOPortal_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_KOKORelayMonitor_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_KOKOStateComponent_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_KeyMachine_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -2267,11 +2467,19 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Keycard_AP_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_KickPlayerFlow_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_KickedFlow_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_KillVolume_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -2284,6 +2492,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Killzone_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_KokoCheckpointAdvance_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_KokoItemDisposal_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -2323,7 +2539,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="SDK\SDK\BP_Lamp_1_functions.cpp">
+    <ClCompile Include="SDK\SDK\BP_Lamp_0_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -2483,6 +2699,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_LevelCompleteCheckpoint_B25_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_LevelMap_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -2512,6 +2732,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_LightFade_Box_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_LightField_Manager_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_LightField_Post_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -2567,11 +2795,11 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="SDK\SDK\BP_LockedDoor_0_functions.cpp">
+    <ClCompile Include="SDK\SDK\BP_LockedDoor_1_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="SDK\SDK\BP_LockedDoor_1_functions.cpp">
+    <ClCompile Include="SDK\SDK\BP_LockedDoor_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -2592,6 +2820,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Locker_3_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_LoopB_Koko_EmergencySequence_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_LoopC_Koko_TimeToDieSequence_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -2632,6 +2868,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Microwave_A1_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_MilkManPuzzleManager_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_MilkTray_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -2803,6 +3047,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_PM_WinterPlayParkInsanityVolume_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_P_Stairs_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -2816,6 +3064,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Painting_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_PartyChair_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -2836,6 +3088,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_PartyPooper_Start_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Partygoer_Afterparty_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Partygoer_DoorVolume_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -2888,6 +3148,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_PlayerStartReplacer_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_PlayparkDoorPortal_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -3079,6 +3343,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_SceneCapture2DTriggerVolume_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_SchoolDoors_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -3112,6 +3380,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Shark_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Shelf_TV_A1_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -3175,6 +3447,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_SlidingDoor_AP_01_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_SlidingDoor_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -3224,6 +3500,30 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Snackrooms_Exit_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_SnowAngelSpawnManager_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_SnowBallProjectile_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_SnowBallTargetItemSpawner_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_SnowDisplacementActor_WanderingSnowAngel_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_SnowDisplacementActor_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_SnowDisplacementManager_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -3343,6 +3643,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Strangler_Spawner_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Strangler_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_SwingDoor2_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -3431,11 +3739,31 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_TikiManager_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_TikiPedestal_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_TikiSpeaker_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_TikiTotem_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_TimeStampCapture_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Timed_Lever_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Toilet_A1_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -3492,6 +3820,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_TriWayRender_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_Trigger_AP_WashroomStallDoor_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -3627,6 +3959,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_WanderingSnowAngelZone_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BP_WanderingSnowAngel_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -3671,7 +4007,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="SDK\SDK\BP_Window_0_functions.cpp">
+    <ClCompile Include="SDK\SDK\BP_Window_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -3680,6 +4016,22 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Windows_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_WinterPlayparkCollectible_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_WinterPlaypark_GlobalAmbience_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_WinterPlaypark_LightFlicker_Component_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_WinterPlaypark_Map_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -3704,6 +4056,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BP_Wretch_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_XmasFarm_Button_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BP_XmasFarm_Manager_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -3763,6 +4123,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BTDecorator_ShouldDance_PartygoerAfterparty_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BTDecorator_ShouldMove_0_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -3792,6 +4156,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BTDecorator_ShouldMove_Membri_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BTDecorator_ShouldMove_PartygoerAfterparty_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -3851,11 +4219,23 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BTTask_ClearTargetAndResetStaminaUse_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BTTask_ClearTarget_PartygoerAfterparty_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BTTask_ClearTarget_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\BTTask_EndLocation_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BTTask_FaceWallWhenDancing_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -3891,6 +4271,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BTTask_RoamLocation_Strangler_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BTTask_RoamLocation_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -3915,7 +4299,15 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\BT_SetSpeed_PartygoerAfterparty_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\BT_SetSpeed_Partygoer_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\BT_SetSpeed_Strangler_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -4063,6 +4455,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\Cable_02_Bp_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\CageScare_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -4207,6 +4603,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\EnvQuery_Nest_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\EnvQuery_SoundOrigin_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\EyeTracker_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -4311,6 +4715,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\HairStrandsCore_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\HeadMountedDisplay_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -4371,7 +4779,27 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\LD_WinterPark_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\LI_WinterPlaypark_FirePlace_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\LP_LevelPlasticMariana_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\L_B25_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\Lampost_Winter_ForestMaze_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\Lampost_Winter_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -4487,6 +4915,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\MP_AfterParty_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\MP_B25_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\MP_BoilerRoom_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -4496,6 +4932,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\MP_Cave_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\MP_DLCHub_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -4655,6 +5095,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\MP_WinterPlaypark_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\MRMesh_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -4739,11 +5183,19 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\MeshModelingTools_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\MiniGame_TriWay2_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\MobilePatchingUtils_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\ModelingComponents_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -4939,6 +5391,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\RoomShell_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\Rope_BP_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -5027,6 +5483,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\SplineMeshChild_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\Square_Water_Volume_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -5083,6 +5543,22 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SDK\SDK\TriggerVolume_Afterparty_TubeTunnel_Blueprint_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\TriggerVolume_ExitMoment_01_Blueprint_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\TriggerVolume_ExitMoment_Wave_Blueprint_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\TriggerVolume_StoreEnterJingle_Blueprint_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SDK\SDK\TunnelLevel_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -5100,6 +5576,14 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\UI_Console_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\UI_Desktop_DLCHub_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\UI_Desktop_KOKO_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -5144,6 +5628,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\UI_Inventory_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\UI_KOKO_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -5320,6 +5808,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SDK\SDK\WBP_Keyboard_Basic_functions.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SDK\SDK\WBP_SnowAngelKill_functions.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -5701,6 +6193,8 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="SDK\SDK\ABP_BerryBird_classes.hpp" />
+    <ClInclude Include="SDK\SDK\ABP_BerryBird_parameters.hpp" />
     <ClInclude Include="SDK\SDK\ABP_BoneThief_classes.hpp" />
     <ClInclude Include="SDK\SDK\ABP_BoneThief_parameters.hpp" />
     <ClInclude Include="SDK\SDK\ABP_Explorer_classes.hpp" />
@@ -5715,8 +6209,17 @@
     <ClInclude Include="SDK\SDK\ABP_Shark_parameters.hpp" />
     <ClInclude Include="SDK\SDK\ABP_SkeletonMage_classes.hpp" />
     <ClInclude Include="SDK\SDK\ABP_SkeletonMage_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\ABP_Strangler_classes.hpp" />
+    <ClInclude Include="SDK\SDK\ABP_Strangler_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AC_CardReaderPlayer_classes.hpp" />
     <ClInclude Include="SDK\SDK\AC_CardReaderPlayer_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\AC_Crampon_classes.hpp" />
+    <ClInclude Include="SDK\SDK\AC_Crampon_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\AC_ItemSnowDisplacment_classes.hpp" />
+    <ClInclude Include="SDK\SDK\AC_Snow_WanderingSnowAngel_classes.hpp" />
+    <ClInclude Include="SDK\SDK\AC_Snow_WanderingSnowAngel_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\AC_Snow_classes.hpp" />
+    <ClInclude Include="SDK\SDK\AC_Snow_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AC_Swimming_Zones_classes.hpp" />
     <ClInclude Include="SDK\SDK\AC_Swimming_Zones_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AC_Swimming_classes.hpp" />
@@ -5743,6 +6246,8 @@
     <ClInclude Include="SDK\SDK\AIC_Moth_classes.hpp" />
     <ClInclude Include="SDK\SDK\AIC_Moth_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AIC_PMShark_classes.hpp" />
+    <ClInclude Include="SDK\SDK\AIC_Partygoer_Afterparty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\AIC_Partygoer_Afterparty_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AIC_Partygoer_Idle_classes.hpp" />
     <ClInclude Include="SDK\SDK\AIC_Partygoer_Idle_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AIC_Partygoer_Roaming_classes.hpp" />
@@ -5753,6 +6258,8 @@
     <ClInclude Include="SDK\SDK\AIC_SkinStealer_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AIC_Smiler_Dash_classes.hpp" />
     <ClInclude Include="SDK\SDK\AIC_Smiler_Dash_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\AIC_Strangler_classes.hpp" />
+    <ClInclude Include="SDK\SDK\AIC_Strangler_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AIC_Wretch_Basement_classes.hpp" />
     <ClInclude Include="SDK\SDK\AIC_Wretch_Basement_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AIC_Wretch_House_classes.hpp" />
@@ -5780,6 +6287,7 @@
     <ClInclude Include="SDK\SDK\AdvancedSteamSessions_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AdvancedSteamSessions_structs.hpp" />
     <ClInclude Include="SDK\SDK\AllPushable_classes.hpp" />
+    <ClInclude Include="SDK\SDK\AmbienceAudioStruct_structs.hpp" />
     <ClInclude Include="SDK\SDK\AndroidPermission_classes.hpp" />
     <ClInclude Include="SDK\SDK\AndroidPermission_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AnimBP_Clumps_classes.hpp" />
@@ -5824,6 +6332,8 @@
     <ClInclude Include="SDK\SDK\AnimBP_PartyHost_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AnimBP_PartyPooper_classes.hpp" />
     <ClInclude Include="SDK\SDK\AnimBP_PartyPooper_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\AnimBP_Partygoer_Afterparty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\AnimBP_Partygoer_Afterparty_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AnimBP_Partygoer_Hiding_classes.hpp" />
     <ClInclude Include="SDK\SDK\AnimBP_Partygoer_Hiding_parameters.hpp" />
     <ClInclude Include="SDK\SDK\AnimBP_Partygoer_Idle_classes.hpp" />
@@ -5936,6 +6446,8 @@
     <ClInclude Include="SDK\SDK\BPFL_UIUtilities_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BPFL_UserPrivileges_classes.hpp" />
     <ClInclude Include="SDK\SDK\BPFL_UserPrivileges_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BPFL_WorldsArtTools_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BPFL_WorldsArtTools_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BPFL_XP_classes.hpp" />
     <ClInclude Include="SDK\SDK\BPFL_XP_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BPI_DoorC_classes.hpp" />
@@ -5944,9 +6456,13 @@
     <ClInclude Include="SDK\SDK\BPI_Door_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BPI_EventItem_classes.hpp" />
     <ClInclude Include="SDK\SDK\BPI_EventItem_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BPI_FloppyDiskHolder_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BPI_FloppyDiskHolder_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BPI_Interaction_classes.hpp" />
     <ClInclude Include="SDK\SDK\BPI_KeyboardInteraction_classes.hpp" />
     <ClInclude Include="SDK\SDK\BPI_KeyboardInteraction_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BPI_KokoTrigger_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BPI_KokoTrigger_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BPI_Locker_classes.hpp" />
     <ClInclude Include="SDK\SDK\BPI_Locker_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BPI_Noise_classes.hpp" />
@@ -5962,6 +6478,7 @@
     <ClInclude Include="SDK\SDK\BPP_HISM_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BPP_ISM_classes.hpp" />
     <ClInclude Include="SDK\SDK\BPP_ISM_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BPWaterBodyWeightmapSettings_structs.hpp" />
     <ClInclude Include="SDK\SDK\BP_188_Door_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_188_Door_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_188_Elevator_Button_classes.hpp" />
@@ -5978,6 +6495,8 @@
     <ClInclude Include="SDK\SDK\BP_974_Curtains_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_974_Manager_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_974_Manager_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AG_Global_Settings_v02_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AG_Global_Settings_v02_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_AIController_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_AI_PatrolPath_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_AI_PatrolPath_parameters.hpp" />
@@ -5995,6 +6514,10 @@
     <ClInclude Include="SDK\SDK\BP_AI_Task_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_ActorCard_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_ActorCard_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Afterparty_Manager_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Afterparty_Manager_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Afterparty_SlideCamera_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Afterparty_SlideCamera_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_AimAssistComponent_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_AimAssistComponent_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_AirHockey_01a_classes.hpp" />
@@ -6008,6 +6531,12 @@
     <ClInclude Include="SDK\SDK\BP_Almond_Shower_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Alternate_Endings_Arcade_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Alternate_Endings_Arcade_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AmbienceAudioManager_B25_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AmbienceAudioManager_B25_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AmbienceAudioManager_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AmbienceAudioManager_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AmbienceTriggerVolume_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AmbienceTriggerVolume_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Ambience_Manager_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Ambience_Manager_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Ambience_Trigger_Start_classes.hpp" />
@@ -6030,6 +6559,7 @@
     <ClInclude Include="SDK\SDK\BP_ArcadeCab_10a_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_ArcadeChunk_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_ArcadeChunk_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_ArcadeMachine_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Arcade_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Arch_250cm_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Arch_300cm_classes.hpp" />
@@ -6039,12 +6569,29 @@
     <ClInclude Include="SDK\SDK\BP_AttemptToEnterLobby_Flow_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Audience_Chair_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Audience_Chair_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AudioAnomalyManager_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AudioAnomalyManager_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AudioAnomaly_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AudioAnomaly_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AudioFrequencyDevice_ThirdPerson_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AudioFrequencyDevice_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_AudioFrequencyDevice_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Audio_Manager_Expanded_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Audio_Manager_Expanded_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Audio_Manager_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Audio_Manager_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Autosave_Flow_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Autosave_Flow_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_B25Collectible_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_B25Collectible_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_B25_CourtyardDoor_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_B25_CourtyardDoor_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_B25_EndlessFridge_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_B25_EndlessFridge_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_B25_Lamp_table_shade_clean1_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_B25_Nest_01_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_B25_PreloadLevel_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_B25_PreloadLevel_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Bacteria_RoomPoint_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Bacteria_Zone_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Bacteria_Zone_parameters.hpp" />
@@ -6068,6 +6615,10 @@
     <ClInclude Include="SDK\SDK\BP_BallPit_Square_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_BallProjectile_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_BallProjectile_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Balloon_Afterparty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Balloon_Afterparty_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Balloon_Float_afterparty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Balloon_Float_afterparty_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Balloon_Float_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Balloon_Float_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Balloon_Key_Fake_classes.hpp" />
@@ -6097,6 +6648,8 @@
     <ClInclude Include="SDK\SDK\BP_BasmentFrame_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_BasmentFrame_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_BathroomShelf_B_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Bathroom_Door_Afterparty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Bathroom_Door_Afterparty_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Bathroom_Door_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Bathroom_Door_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Bathroom_cabinet_classes.hpp" />
@@ -6108,6 +6661,10 @@
     <ClInclude Include="SDK\SDK\BP_Bed_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_BedsideTable_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Bedside_Cabinet_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_BerryBird_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_BerryBird_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_BirdCulling_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_BirdCulling_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_BlockPlayerFlow_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_BlockPlayerFlow_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Blue_Door_classes.hpp" />
@@ -6208,12 +6765,16 @@
     <ClInclude Include="SDK\SDK\BP_Car_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_CardReaderFunc_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_CardReaderFunc_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_CardReader_AP_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_CardReader_AP_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_CardReader_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_CardReader_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_CardScanner_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_CardScanner_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Card_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Card_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_CarryablePartyPooper_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_CarryablePartyPooper_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Cassette_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Cassette_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_CaveExitManager_classes.hpp" />
@@ -6317,6 +6878,8 @@
     <ClInclude Include="SDK\SDK\BP_ChildBed_A1_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_ChildBed_A1_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Choke_Shake_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_ChristmasTree_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_ChristmasTree_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_ChunkActor_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_ChunkActor_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Climb_Ladder_classes.hpp" />
@@ -6371,6 +6934,10 @@
     <ClInclude Include="SDK\SDK\BP_ColorPuzzleDoor_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Column_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Column_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Computer_HubDLC_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Computer_HubDLC_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Computer_KOKO_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Computer_KOKO_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Computer_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Computer_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Connected_Door_classes.hpp" />
@@ -6413,6 +6980,8 @@
     <ClInclude Include="SDK\SDK\BP_Curtains_short_doublewindow_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Curtains_short_singlewindow_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Curtains_short_triplewindow_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DanceFloorLocator_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DanceFloorLocator_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_DarkDoor_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DarkDoor_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_DarkPartyGoer_classes.hpp" />
@@ -6436,6 +7005,7 @@
     <ClInclude Include="SDK\SDK\BP_Deadend_2_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Deadend_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Deadend_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DeathPitVisual_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DeathSlide_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DeathSlide_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_DeathSlides_Fog_classes.hpp" />
@@ -6551,15 +7121,28 @@
     <ClInclude Include="SDK\SDK\BP_DroppedItem_AlmondBottle_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_AlmondWater_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_AlmondWater_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_AudioFrequencyDevice_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_AudioFrequencyDevice_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_BallPit_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_Ball_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_BirdSeed_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_BugSpray_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_Camera_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_Chainsaw_Fast_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_Chainsaw_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_Crampon_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_Crowbar_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_DivingHelmet_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_EnergyBar_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_FirePitPage_Barn_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_FirePitPage_Farm_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_FirePitPage_FirePlace_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_FirePitPage_Forest_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_FirePitPage_GasStation_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_FirePitPage_Lightfield_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_FirePitPage_Maze_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_FirePitPage_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_FirePitPage_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_Firework_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_FlareGun_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_Flashlight_classes.hpp" />
@@ -6576,6 +7159,7 @@
     <ClInclude Include="SDK\SDK\BP_DroppedItem_LiquidPain_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_LiquidPain_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_Rope_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_DroppedItem_SnowBall_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_Thermometer_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_Ticket_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_DroppedItem_Toy_classes.hpp" />
@@ -6662,6 +7246,8 @@
     <ClInclude Include="SDK\SDK\BP_ExitConfirmationFlow_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_ExitDoor_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_ExitDoor_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_ExitDoors_Afterparty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_ExitDoors_Afterparty_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_ExitZoneLightsOut_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_ExitZoneLightsOut_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_ExitZone_922_classes.hpp" />
@@ -6672,6 +7258,8 @@
     <ClInclude Include="SDK\SDK\BP_ExitZone_Basement_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_ExitZone_Cheat_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_ExitZone_Cheat_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_ExitZone_FunToAfterparty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_ExitZone_FunToAfterparty_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_ExitZone_GameEnding_TunnelLevel_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_ExitZone_GameEnding_TunnelLevel_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_ExitZone_GameEnding_classes.hpp" />
@@ -6743,6 +7331,10 @@
     <ClInclude Include="SDK\SDK\BP_FindSessionFlow_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_FireAlarm_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_FireAlarm_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_FirePitManager_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_FirePitManager_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_FirePit_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_FirePit_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Fireplace_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_FireworkProjectile_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_FireworkProjectile_parameters.hpp" />
@@ -6770,18 +7362,20 @@
     <ClInclude Include="SDK\SDK\BP_FloorLight_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_FloorLight_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Floor_0_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Floor_0_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Floor_1_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Floor_1_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Floor_2_classes.hpp" />
-    <ClInclude Include="SDK\SDK\BP_Floor_2_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Floor_3_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Floor_3_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Floor_4_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Floor_4_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Floor_Small_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Floor_classes.hpp" />
-    <ClInclude Include="SDK\SDK\BP_Floor_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Floors_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Floors_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_FloppyDiskPickup_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_FloppyDiskPickup_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_FlowerDecal_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_FlowerDecal_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_FlowerLightPuzzle_classes.hpp" />
@@ -6806,8 +7400,8 @@
     <ClInclude Include="SDK\SDK\BP_Fridge_0_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Fridge_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_FunCollider_classes.hpp" />
-    <ClInclude Include="SDK\SDK\BP_FunDoor_classes.hpp" />
-    <ClInclude Include="SDK\SDK\BP_FunDoor_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_FunDoor_AP_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_FunDoor_AP_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_FunKey_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_FunKey_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_FunPhysics_Zone_classes.hpp" />
@@ -6848,6 +7442,8 @@
     <ClInclude Include="SDK\SDK\BP_GarageDoor_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Garage_Single_01_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Garage_Single_01_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_GasVent_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_GasVent_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Gate_Lever_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Gate_Lever_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Gate_Manager_classes.hpp" />
@@ -6862,8 +7458,6 @@
     <ClInclude Include="SDK\SDK\BP_Glowstick_Decal_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Glowstick_Tubes_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Glowstick_Tubes_parameters.hpp" />
-    <ClInclude Include="SDK\SDK\BP_Glowstick_classes.hpp" />
-    <ClInclude Include="SDK\SDK\BP_Glowstick_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_GodRay_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_GodRay_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Grassrooms_ButtonStand_classes.hpp" />
@@ -6936,6 +7530,8 @@
     <ClInclude Include="SDK\SDK\BP_HubDoor2_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_HubManager_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_HubManager_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_HubPortalActor_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_HubPortalActor_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Hub_94_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Hub_94_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Hub_Elevator_Manager_classes.hpp" />
@@ -6950,8 +7546,12 @@
     <ClInclude Include="SDK\SDK\BP_IdiotComputer_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Idle_Shake2_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Idle_Shake_Long_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_IllusionWall_Afterparty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_IllusionWall_Afterparty_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_IndustrialDoor_2_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_IndustrialDoor_2_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_InfiniteItemSpawner_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_InfiniteItemSpawner_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_InfinitePitSpawner_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_InfinitePitSpawner_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Init_classes.hpp" />
@@ -6966,6 +7566,7 @@
     <ClInclude Include="SDK\SDK\BP_Item_AlmondBottle_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_AlmondWater_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_AlmondWater_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Item_BirdSeed_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_BugSpray_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_BugSpray_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_Camera_classes.hpp" />
@@ -6973,8 +7574,18 @@
     <ClInclude Include="SDK\SDK\BP_Item_Chainsaw_Fast_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_Chainsaw_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_Chainsaw_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Item_Crampon_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Item_Crampon_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_Crowbar_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_Crowbar_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Item_FirePitPage_Barn_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Item_FirePitPage_Farm_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Item_FirePitPage_FirePlace_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Item_FirePitPage_Forest_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Item_FirePitPage_GasStation_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Item_FirePitPage_Lightfield_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Item_FirePitPage_Maze_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Item_FirePitPage_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_Firework_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_Firework_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_Flashlight_classes.hpp" />
@@ -6988,6 +7599,8 @@
     <ClInclude Include="SDK\SDK\BP_Item_Knife_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_PlasticBall_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_PlasticBall_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Item_SnowBall_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Item_SnowBall_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_Ticket_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_Ticket_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Item_Toy_classes.hpp" />
@@ -7003,6 +7616,12 @@
     <ClInclude Include="SDK\SDK\BP_JoinWithLobbyCodeFlow_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Juice_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Juice_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_KOKOPortal_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_KOKOPortal_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_KOKORelayMonitor_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_KOKORelayMonitor_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_KOKOStateComponent_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_KOKOStateComponent_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_KeyMachine_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_KeyMachine_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_KeyManager_classes.hpp" />
@@ -7012,10 +7631,14 @@
     <ClInclude Include="SDK\SDK\BP_KeyRoom_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_KeyTurn_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_KeyTurn_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Keycard_AP_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Keycard_AP_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_KickPlayerFlow_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_KickPlayerFlow_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_KickedFlow_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_KickedFlow_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_KillVolume_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_KillVolume_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_KilledPlayer_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_KilledPlayer_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_KillerClown_classes.hpp" />
@@ -7054,6 +7677,10 @@
     <ClInclude Include="SDK\SDK\BP_Kitchen_counter_separate_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Kitchen_counter_sink_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_KnifeInHand_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_KokoCheckpointAdvance_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_KokoCheckpointAdvance_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_KokoItemDisposal_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_KokoItemDisposal_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_LM_Portal_doorframewindows_0_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_LM_Portal_doorframewindows_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_LM_Portal_windowdouble_0_classes.hpp" />
@@ -7083,8 +7710,8 @@
     <ClInclude Include="SDK\SDK\BP_LampFall_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_LampFall_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Lamp_0_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Lamp_0_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Lamp_1_classes.hpp" />
-    <ClInclude Include="SDK\SDK\BP_Lamp_1_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Lamp_Basement_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Lamp_ChildrenHospital_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Lamp_bathroom_wall_0_classes.hpp" />
@@ -7139,6 +7766,8 @@
     <ClInclude Include="SDK\SDK\BP_Level94_Door_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Level9_Checkpoint_Trigger_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Level9_Checkpoint_Trigger_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_LevelCompleteCheckpoint_B25_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_LevelCompleteCheckpoint_B25_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_LevelMap_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_LevelMap_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Level_Board_2_classes.hpp" />
@@ -7161,6 +7790,10 @@
     <ClInclude Include="SDK\SDK\BP_LightFade_Box_Fun_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_LightFade_Box_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_LightFade_Box_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_LightField_Manager_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_LightField_Manager_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_LightField_Post_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_LightField_Post_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_LightFlicker_01_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_LightFlicker_01_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_LightFloorRetro1_On_classes.hpp" />
@@ -7199,10 +7832,10 @@
     <ClInclude Include="SDK\SDK\BP_Lock_5_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Lock_5_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_LockedDoor_0_classes.hpp" />
-    <ClInclude Include="SDK\SDK\BP_LockedDoor_0_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_LockedDoor_1_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_LockedDoor_1_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_LockedDoor_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_LockedDoor_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Locker01_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Locker01_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Locker02_classes.hpp" />
@@ -7215,6 +7848,10 @@
     <ClInclude Include="SDK\SDK\BP_Locker_3_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Locker_3_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_LongLamp_01_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_LoopB_Koko_EmergencySequence_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_LoopB_Koko_EmergencySequence_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_LoopC_Koko_TimeToDieSequence_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_LoopC_Koko_TimeToDieSequence_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_MEGDoor_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_MEGDoor_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_MailBox_classes.hpp" />
@@ -7236,6 +7873,10 @@
     <ClInclude Include="SDK\SDK\BP_Menu_Computer_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Microwave_A1_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Microwave_A1_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_MilkManPuzzleManager_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_MilkManPuzzleManager_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_MilkTray_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_MilkTray_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_MiniGameHacker_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_MiniGameHacker_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_MiniGameSwitcher_classes.hpp" />
@@ -7267,6 +7908,8 @@
     <ClInclude Include="SDK\SDK\BP_NPC_Type01_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_NPC_Type02_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_NPC_Type02_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Nest_01_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Nest_02_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Nest_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_New_SaveGame_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Nightstand_classes.hpp" />
@@ -7327,6 +7970,8 @@
     <ClInclude Include="SDK\SDK\BP_PM_LightHouseLightFlicker_01_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_PM_LightHouse_Switch_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_PM_LightHouse_Switch_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_PM_WinterPlayParkInsanityVolume_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_PM_WinterPlayParkInsanityVolume_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_P_Stairs_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_P_Stairs_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_PadLock_classes.hpp" />
@@ -7335,6 +7980,8 @@
     <ClInclude Include="SDK\SDK\BP_PaddedEscapeLight_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Painting_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Painting_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_PartyChair_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_PartyChair_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_PartyHost_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_PartyHost_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_PartyPooper_Beckon_classes.hpp" />
@@ -7345,6 +7992,10 @@
     <ClInclude Include="SDK\SDK\BP_PartyPooper_Movement_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_PartyPooper_Start_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_PartyPooper_Start_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Partygoer_Afterparty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Partygoer_Afterparty_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Partygoer_DoorVolume_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Partygoer_DoorVolume_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Partygoer_Room_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Partypooper_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Partypooper_parameters.hpp" />
@@ -7375,6 +8026,9 @@
     <ClInclude Include="SDK\SDK\BP_PlayerLogoutInGameFlow_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_PlayerStartReplacer_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_PlayerStartReplacer_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_PlayparkDoorPortal_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_PlayparkDoorPortal_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_PlushieResetActor_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_PoolWaterManager_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_PoolWaterManager_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Pool_Ladder_ClimbUp_classes.hpp" />
@@ -7498,6 +8152,8 @@
     <ClInclude Include="SDK\SDK\BP_Scanner_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Scare_Trigger_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Scare_Trigger_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SceneCapture2DTriggerVolume_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SceneCapture2DTriggerVolume_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_SchoolDoors_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_SchoolDoors_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_ScientificDevice03_classes.hpp" />
@@ -7519,6 +8175,8 @@
     <ClInclude Include="SDK\SDK\BP_ShadowLight_Switch_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Shark_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Shark_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Shelf_TV_A1_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Shelf_TV_A1_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Shooter_01_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Showercurtain_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Side_table_A_classes.hpp" />
@@ -7560,6 +8218,8 @@
     <ClInclude Include="SDK\SDK\BP_SlideManager_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Slide_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Slide_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SlidingDoor_AP_01_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SlidingDoor_AP_01_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_SlidingDoor_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_SlidingDoor_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_SlidingDoors_classes.hpp" />
@@ -7591,6 +8251,18 @@
     <ClInclude Include="SDK\SDK\BP_Smoke_Sprinkler_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Snackrooms_Exit_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Snackrooms_Exit_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SnowAngelSpawnManager_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SnowAngelSpawnManager_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SnowBallProjectile_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SnowBallProjectile_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SnowBallTargetItemSpawner_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SnowBallTargetItemSpawner_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SnowDisplacementActor_WanderingSnowAngel_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SnowDisplacementActor_WanderingSnowAngel_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SnowDisplacementActor_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SnowDisplacementActor_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SnowDisplacementManager_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_SnowDisplacementManager_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Sofa_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_SolverFlowerRoom_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_SolverFlowerRoom_parameters.hpp" />
@@ -7649,6 +8321,10 @@
     <ClInclude Include="SDK\SDK\BP_Storm_Volume_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Storm_Volume_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Stove_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Strangler_Spawner_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Strangler_Spawner_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Strangler_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Strangler_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Swim_Shake_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_SwingDoor2_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_SwingDoor2_parameters.hpp" />
@@ -7698,6 +8374,14 @@
     <ClInclude Include="SDK\SDK\BP_Thermometer_Display_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Thermometer_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Thermometer_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_TikiManager_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_TikiManager_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_TikiPedestal_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_TikiPedestal_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_TikiSpeaker_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_TikiSpeaker_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_TikiTotem_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_TikiTotem_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_TimeStampCapture_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_TimeStampCapture_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Timed_Lever_classes.hpp" />
@@ -7706,6 +8390,8 @@
     <ClInclude Include="SDK\SDK\BP_To_sink_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_To_toilet_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_ToiletTable_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Toilet_A1_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Toilet_A1_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Toilet_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_ToothDoor_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_ToothDoor_parameters.hpp" />
@@ -7735,6 +8421,8 @@
     <ClInclude Include="SDK\SDK\BP_Tree_Static_Large_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_TriWayRender_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_TriWayRender_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Trigger_AP_WashroomStallDoor_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Trigger_AP_WashroomStallDoor_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_TruckPath_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Tunnel_CameraManager_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Tunnel_CameraManager_parameters.hpp" />
@@ -7852,6 +8540,8 @@
     <ClInclude Include="SDK\SDK\BP_Wall_clock_1_Blueprint_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Wall_in_plain_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Wall_in_plain_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_WanderingSnowAngelZone_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_WanderingSnowAngelZone_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_WanderingSnowAngel_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_WanderingSnowAngel_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Wardrobe_01_classes.hpp" />
@@ -7884,7 +8574,6 @@
     <ClInclude Include="SDK\SDK\BP_Window_01_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Window_02_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Window_0_classes.hpp" />
-    <ClInclude Include="SDK\SDK\BP_Window_0_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Window_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Window_double_static_0_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Window_double_static_classes.hpp" />
@@ -7894,6 +8583,7 @@
     <ClInclude Include="SDK\SDK\BP_Window_openable_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Window_openable_singlesmall_0_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Window_openable_singlesmall_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_Window_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Window_single_static_0_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Window_single_static_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Window_single_vinyl_0_classes.hpp" />
@@ -7904,6 +8594,14 @@
     <ClInclude Include="SDK\SDK\BP_Windows_Office_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Windows_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Windows_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_WinterPlayparkCollectible_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_WinterPlayparkCollectible_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_WinterPlaypark_GlobalAmbience_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_WinterPlaypark_GlobalAmbience_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_WinterPlaypark_LightFlicker_Component_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_WinterPlaypark_LightFlicker_Component_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_WinterPlaypark_Map_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_WinterPlaypark_Map_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Wire01_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Wire01_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Wire_classes.hpp" />
@@ -7932,6 +8630,11 @@
     <ClInclude Include="SDK\SDK\BP_Wretch_House_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Wretch_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_Wretch_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_XmasFarm_Button_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_XmasFarm_Button_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_XmasFarm_Manager_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BP_XmasFarm_Manager_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BP_XmasFarm_Tree_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_YouCheated_Door_classes.hpp" />
     <ClInclude Include="SDK\SDK\BP_YouCheated_Door_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BP_Zone1_Manager_classes.hpp" />
@@ -7960,6 +8663,8 @@
     <ClInclude Include="SDK\SDK\BTDecorator_CanMove_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTDecorator_IsCarrying_classes.hpp" />
     <ClInclude Include="SDK\SDK\BTDecorator_IsCarrying_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BTDecorator_ShouldDance_PartygoerAfterparty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BTDecorator_ShouldDance_PartygoerAfterparty_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTDecorator_ShouldMove_0_classes.hpp" />
     <ClInclude Include="SDK\SDK\BTDecorator_ShouldMove_0_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTDecorator_ShouldMove_2_classes.hpp" />
@@ -7976,6 +8681,8 @@
     <ClInclude Include="SDK\SDK\BTDecorator_ShouldMove_Faceling_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTDecorator_ShouldMove_Membri_classes.hpp" />
     <ClInclude Include="SDK\SDK\BTDecorator_ShouldMove_Membri_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BTDecorator_ShouldMove_PartygoerAfterparty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BTDecorator_ShouldMove_PartygoerAfterparty_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTDecorator_ShouldMove_Partygoer_classes.hpp" />
     <ClInclude Include="SDK\SDK\BTDecorator_ShouldMove_Partygoer_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTDecorator_ShouldMove_Smiler_classes.hpp" />
@@ -8004,10 +8711,16 @@
     <ClInclude Include="SDK\SDK\BTT_PMSharkRoam_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTT_PMSharkTeleport_classes.hpp" />
     <ClInclude Include="SDK\SDK\BTT_PMSharkTeleport_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BTTask_ClearTargetAndResetStaminaUse_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BTTask_ClearTargetAndResetStaminaUse_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BTTask_ClearTarget_PartygoerAfterparty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BTTask_ClearTarget_PartygoerAfterparty_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTTask_ClearTarget_classes.hpp" />
     <ClInclude Include="SDK\SDK\BTTask_ClearTarget_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTTask_EndLocation_classes.hpp" />
     <ClInclude Include="SDK\SDK\BTTask_EndLocation_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BTTask_FaceWallWhenDancing_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BTTask_FaceWallWhenDancing_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTTask_FinishedScouting_classes.hpp" />
     <ClInclude Include="SDK\SDK\BTTask_FinishedScouting_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTTask_GetRoadLocation_classes.hpp" />
@@ -8024,6 +8737,8 @@
     <ClInclude Include="SDK\SDK\BTTask_RoamLocation_Level05_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTTask_RoamLocation_Membri_classes.hpp" />
     <ClInclude Include="SDK\SDK\BTTask_RoamLocation_Membri_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BTTask_RoamLocation_Strangler_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BTTask_RoamLocation_Strangler_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTTask_RoamLocation_classes.hpp" />
     <ClInclude Include="SDK\SDK\BTTask_RoamLocation_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BTTask_SetIsOnRoad_classes.hpp" />
@@ -8036,8 +8751,12 @@
     <ClInclude Include="SDK\SDK\BT_DestroyActors_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BT_PatrolRooms_classes.hpp" />
     <ClInclude Include="SDK\SDK\BT_PatrolRooms_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BT_SetSpeed_PartygoerAfterparty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BT_SetSpeed_PartygoerAfterparty_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BT_SetSpeed_Partygoer_classes.hpp" />
     <ClInclude Include="SDK\SDK\BT_SetSpeed_Partygoer_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BT_SetSpeed_Strangler_classes.hpp" />
+    <ClInclude Include="SDK\SDK\BT_SetSpeed_Strangler_parameters.hpp" />
     <ClInclude Include="SDK\SDK\BT_SetSpeed_classes.hpp" />
     <ClInclude Include="SDK\SDK\BT_SetSpeed_parameters.hpp" />
     <ClInclude Include="SDK\SDK\Backrooms_classes.hpp" />
@@ -8108,6 +8827,9 @@
     <ClInclude Include="SDK\SDK\Boat_AnimBP_parameters.hpp" />
     <ClInclude Include="SDK\SDK\Book_Bp_classes.hpp" />
     <ClInclude Include="SDK\SDK\Book_Bp_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\BrushBlendType_structs.hpp" />
+    <ClInclude Include="SDK\SDK\BrushFalloffMode_structs.hpp" />
+    <ClInclude Include="SDK\SDK\BrushTypes_structs.hpp" />
     <ClInclude Include="SDK\SDK\BuildPatchServices_classes.hpp" />
     <ClInclude Include="SDK\SDK\BuildPatchServices_structs.hpp" />
     <ClInclude Include="SDK\SDK\CS_HeadBobRun_classes.hpp" />
@@ -8117,6 +8839,8 @@
     <ClInclude Include="SDK\SDK\CableColors_structs.hpp" />
     <ClInclude Include="SDK\SDK\CableComponent_classes.hpp" />
     <ClInclude Include="SDK\SDK\CableComponent_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\Cable_02_Bp_classes.hpp" />
+    <ClInclude Include="SDK\SDK\Cable_02_Bp_parameters.hpp" />
     <ClInclude Include="SDK\SDK\CageScare_classes.hpp" />
     <ClInclude Include="SDK\SDK\CageScare_parameters.hpp" />
     <ClInclude Include="SDK\SDK\Card_UI_classes.hpp" />
@@ -8170,7 +8894,9 @@
     <ClInclude Include="SDK\SDK\CustomMeshComponent_classes.hpp" />
     <ClInclude Include="SDK\SDK\CustomMeshComponent_parameters.hpp" />
     <ClInclude Include="SDK\SDK\CustomMeshComponent_structs.hpp" />
+    <ClInclude Include="SDK\SDK\DAC_KOKOConversation_classes.hpp" />
     <ClInclude Include="SDK\SDK\DE_BP_classes.hpp" />
+    <ClInclude Include="SDK\SDK\DS_ActorArray_structs.hpp" />
     <ClInclude Include="SDK\SDK\DatasmithContent_classes.hpp" />
     <ClInclude Include="SDK\SDK\DatasmithContent_parameters.hpp" />
     <ClInclude Include="SDK\SDK\DatasmithContent_structs.hpp" />
@@ -8286,6 +9012,7 @@
     <ClInclude Include="SDK\SDK\E_Doors_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_EndingName_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_Enums0To9_structs.hpp" />
+    <ClInclude Include="SDK\SDK\E_FirstPartyStoreModalType_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_Floors_0_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_Floors_1_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_Floors_2_structs.hpp" />
@@ -8299,6 +9026,7 @@
     <ClInclude Include="SDK\SDK\E_Ground_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_HeadsetType_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_InputActions_structs.hpp" />
+    <ClInclude Include="SDK\SDK\E_KOKOConversationItemType_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_LeverState_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_MG_SwitcherCount_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_Mailbox_structs.hpp" />
@@ -8308,12 +9036,14 @@
     <ClInclude Include="SDK\SDK\E_PartyPooper_Movement_Type_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_PersonalTypes_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_SlideColor_structs.hpp" />
+    <ClInclude Include="SDK\SDK\E_SnowDepth_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_SoundTypes_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_Soundscape_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_Stairs_main_floor_ceiling_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_Stairs_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_TVColor_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_TemplateGraphic_structs.hpp" />
+    <ClInclude Include="SDK\SDK\E_TikiNote_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_TriWayCount_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_TriWayDirection_structs.hpp" />
     <ClInclude Include="SDK\SDK\E_TriWayPinColor_structs.hpp" />
@@ -8351,12 +9081,17 @@
     <ClInclude Include="SDK\SDK\Engine_structs.hpp" />
     <ClInclude Include="SDK\SDK\EntityStart_classes.hpp" />
     <ClInclude Include="SDK\SDK\Enum_SegmentDisplayType_structs.hpp" />
+    <ClInclude Include="SDK\SDK\EnvQuery_Nest_classes.hpp" />
+    <ClInclude Include="SDK\SDK\EnvQuery_Nest_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\EnvQuery_SoundOrigin_classes.hpp" />
+    <ClInclude Include="SDK\SDK\EnvQuery_SoundOrigin_parameters.hpp" />
     <ClInclude Include="SDK\SDK\EyeTracker_classes.hpp" />
     <ClInclude Include="SDK\SDK\EyeTracker_parameters.hpp" />
     <ClInclude Include="SDK\SDK\EyeTracker_structs.hpp" />
     <ClInclude Include="SDK\SDK\F_CardInfo_structs.hpp" />
     <ClInclude Include="SDK\SDK\F_MG_HackerSolver_structs.hpp" />
     <ClInclude Include="SDK\SDK\F_MG_SwitcherPin_structs.hpp" />
+    <ClInclude Include="SDK\SDK\F_SnowAngelZones_WinterPlaypark_structs.hpp" />
     <ClInclude Include="SDK\SDK\FacialAnimation_classes.hpp" />
     <ClInclude Include="SDK\SDK\FadeOutLevelStart_UI_classes.hpp" />
     <ClInclude Include="SDK\SDK\FadeOutLevelStart_UI_parameters.hpp" />
@@ -8367,6 +9102,7 @@
     <ClInclude Include="SDK\SDK\FieldSystemEngine_classes.hpp" />
     <ClInclude Include="SDK\SDK\FieldSystemEngine_parameters.hpp" />
     <ClInclude Include="SDK\SDK\FieldSystemEngine_structs.hpp" />
+    <ClInclude Include="SDK\SDK\FirePitPageZone_Struct_structs.hpp" />
     <ClInclude Include="SDK\SDK\FirstPersonCharacter_classes.hpp" />
     <ClInclude Include="SDK\SDK\FirstPersonCharacter_parameters.hpp" />
     <ClInclude Include="SDK\SDK\FirstPersonGameMode_classes.hpp" />
@@ -8446,6 +9182,9 @@
     <ClInclude Include="SDK\SDK\HT_PlayerController_parameters.hpp" />
     <ClInclude Include="SDK\SDK\HUD_DroppedItem_classes.hpp" />
     <ClInclude Include="SDK\SDK\HUD_DroppedItem_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\HairStrandsCore_classes.hpp" />
+    <ClInclude Include="SDK\SDK\HairStrandsCore_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\HairStrandsCore_structs.hpp" />
     <ClInclude Include="SDK\SDK\HeadMountedDisplay_classes.hpp" />
     <ClInclude Include="SDK\SDK\HeadMountedDisplay_parameters.hpp" />
     <ClInclude Include="SDK\SDK\HeadMountedDisplay_structs.hpp" />
@@ -8492,11 +9231,24 @@
     <ClInclude Include="SDK\SDK\JsonUtilities_structs.hpp" />
     <ClInclude Include="SDK\SDK\JumpFlood_Component2D_classes.hpp" />
     <ClInclude Include="SDK\SDK\JumpFlood_Component2D_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\LD_WinterPark_classes.hpp" />
+    <ClInclude Include="SDK\SDK\LD_WinterPark_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\LI_WinterPlaypark_FirePlace_classes.hpp" />
+    <ClInclude Include="SDK\SDK\LI_WinterPlaypark_FirePlace_parameters.hpp" />
     <ClInclude Include="SDK\SDK\LP_LevelPlasticMariana_classes.hpp" />
     <ClInclude Include="SDK\SDK\LP_LevelPlasticMariana_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\L_AfterParty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\L_B25_classes.hpp" />
+    <ClInclude Include="SDK\SDK\L_B25_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\L_DLCHub_classes.hpp" />
     <ClInclude Include="SDK\SDK\L_Wall_BP_classes.hpp" />
     <ClInclude Include="SDK\SDK\L_Wall_BP_level0_classes.hpp" />
+    <ClInclude Include="SDK\SDK\Lampost_Winter_ForestMaze_classes.hpp" />
+    <ClInclude Include="SDK\SDK\Lampost_Winter_ForestMaze_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\Lampost_Winter_classes.hpp" />
+    <ClInclude Include="SDK\SDK\Lampost_Winter_parameters.hpp" />
     <ClInclude Include="SDK\SDK\Landmass_structs.hpp" />
+    <ClInclude Include="SDK\SDK\LandscapeBrushLibrary_classes.hpp" />
     <ClInclude Include="SDK\SDK\Landscape_classes.hpp" />
     <ClInclude Include="SDK\SDK\Landscape_parameters.hpp" />
     <ClInclude Include="SDK\SDK\Landscape_structs.hpp" />
@@ -8574,13 +9326,19 @@
     <ClInclude Include="SDK\SDK\MP_3999_Arcade_parameters.hpp" />
     <ClInclude Include="SDK\SDK\MP_922_classes.hpp" />
     <ClInclude Include="SDK\SDK\MP_922_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\MP_AfterParty_classes.hpp" />
+    <ClInclude Include="SDK\SDK\MP_AfterParty_parameters.hpp" />
     <ClInclude Include="SDK\SDK\MP_AnimatedKingdom_classes.hpp" />
+    <ClInclude Include="SDK\SDK\MP_B25_classes.hpp" />
+    <ClInclude Include="SDK\SDK\MP_B25_parameters.hpp" />
     <ClInclude Include="SDK\SDK\MP_BoilerRoom_classes.hpp" />
     <ClInclude Include="SDK\SDK\MP_BoilerRoom_parameters.hpp" />
     <ClInclude Include="SDK\SDK\MP_Bunker_classes.hpp" />
     <ClInclude Include="SDK\SDK\MP_Bunker_parameters.hpp" />
     <ClInclude Include="SDK\SDK\MP_Cave_classes.hpp" />
     <ClInclude Include="SDK\SDK\MP_Cave_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\MP_DLCHub_classes.hpp" />
+    <ClInclude Include="SDK\SDK\MP_DLCHub_parameters.hpp" />
     <ClInclude Include="SDK\SDK\MP_Dark_PoolRooms_classes.hpp" />
     <ClInclude Include="SDK\SDK\MP_Dark_PoolRooms_parameters.hpp" />
     <ClInclude Include="SDK\SDK\MP_Dash_classes.hpp" />
@@ -8659,6 +9417,8 @@
     <ClInclude Include="SDK\SDK\MP_Snackrooms_parameters.hpp" />
     <ClInclude Include="SDK\SDK\MP_Thallasophobia_classes.hpp" />
     <ClInclude Include="SDK\SDK\MP_Thallasophobia_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\MP_WinterPlaypark_classes.hpp" />
+    <ClInclude Include="SDK\SDK\MP_WinterPlaypark_parameters.hpp" />
     <ClInclude Include="SDK\SDK\MRMesh_classes.hpp" />
     <ClInclude Include="SDK\SDK\MRMesh_parameters.hpp" />
     <ClInclude Include="SDK\SDK\MRMesh_structs.hpp" />
@@ -8725,12 +9485,19 @@
     <ClInclude Include="SDK\SDK\MeshDescription_classes.hpp" />
     <ClInclude Include="SDK\SDK\MeshDescription_parameters.hpp" />
     <ClInclude Include="SDK\SDK\MeshDescription_structs.hpp" />
+    <ClInclude Include="SDK\SDK\MeshModelingTools_classes.hpp" />
+    <ClInclude Include="SDK\SDK\MeshModelingTools_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\MeshModelingTools_structs.hpp" />
     <ClInclude Include="SDK\SDK\Mesh_Switch_structs.hpp" />
     <ClInclude Include="SDK\SDK\MiddleFloor_classes.hpp" />
     <ClInclude Include="SDK\SDK\MiniGame_TriWay2_classes.hpp" />
     <ClInclude Include="SDK\SDK\MiniGame_TriWay2_parameters.hpp" />
     <ClInclude Include="SDK\SDK\MobilePatchingUtils_classes.hpp" />
     <ClInclude Include="SDK\SDK\MobilePatchingUtils_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\ModelingComponents_classes.hpp" />
+    <ClInclude Include="SDK\SDK\ModelingComponents_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\ModelingComponents_structs.hpp" />
+    <ClInclude Include="SDK\SDK\ModelingOperators_structs.hpp" />
     <ClInclude Include="SDK\SDK\MotoSynth_classes.hpp" />
     <ClInclude Include="SDK\SDK\MotoSynth_parameters.hpp" />
     <ClInclude Include="SDK\SDK\MotoSynth_structs.hpp" />
@@ -8853,6 +9620,7 @@
     <ClInclude Include="SDK\SDK\Poolrooms_classes.hpp" />
     <ClInclude Include="SDK\SDK\Portal_classes.hpp" />
     <ClInclude Include="SDK\SDK\Portal_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\ProcMeshData_structs.hpp" />
     <ClInclude Include="SDK\SDK\ProceduralMeshComponent_classes.hpp" />
     <ClInclude Include="SDK\SDK\ProceduralMeshComponent_parameters.hpp" />
     <ClInclude Include="SDK\SDK\ProceduralMeshComponent_structs.hpp" />
@@ -8885,6 +9653,9 @@
     <ClInclude Include="SDK\SDK\RollDoor_ABP_parameters.hpp" />
     <ClInclude Include="SDK\SDK\RollerCoasterRide_classes.hpp" />
     <ClInclude Include="SDK\SDK\RollerCoasterRide_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\RoomShell_classes.hpp" />
+    <ClInclude Include="SDK\SDK\RoomShell_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\RoomShell_structs.hpp" />
     <ClInclude Include="SDK\SDK\Rope_BP_classes.hpp" />
     <ClInclude Include="SDK\SDK\Rope_BP_parameters.hpp" />
     <ClInclude Include="SDK\SDK\Run_Smiler_BP_classes.hpp" />
@@ -8898,6 +9669,7 @@
     <ClInclude Include="SDK\SDK\ST_FlowerZone_structs.hpp" />
     <ClInclude Include="SDK\SDK\ST_ItemSpawnDT_structs.hpp" />
     <ClInclude Include="SDK\SDK\ST_Item_structs.hpp" />
+    <ClInclude Include="SDK\SDK\ST_KOKOConversationItem_structs.hpp" />
     <ClInclude Include="SDK\SDK\ST_TVStatusStruct_structs.hpp" />
     <ClInclude Include="SDK\SDK\ST_UI_Mission_structs.hpp" />
     <ClInclude Include="SDK\SDK\S_AudioSettings_structs.hpp" />
@@ -8946,6 +9718,7 @@
     <ClInclude Include="SDK\SDK\SessionMessages_structs.hpp" />
     <ClInclude Include="SDK\SDK\ShallowWaterSimComponent_classes.hpp" />
     <ClInclude Include="SDK\SDK\ShallowWaterSimComponent_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\ShapeDrawingMode_structs.hpp" />
     <ClInclude Include="SDK\SDK\Shocked_UI_classes.hpp" />
     <ClInclude Include="SDK\SDK\Shocked_UI_parameters.hpp" />
     <ClInclude Include="SDK\SDK\SignificanceManager_classes.hpp" />
@@ -8978,6 +9751,9 @@
     <ClInclude Include="SDK\SDK\SplashScreenMap_parameters.hpp" />
     <ClInclude Include="SDK\SDK\SplashScreen_UI_classes.hpp" />
     <ClInclude Include="SDK\SDK\SplashScreen_UI_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\SplineMeshChild_classes.hpp" />
+    <ClInclude Include="SDK\SDK\SplineMeshChild_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\SplineMeshInfo_structs.hpp" />
     <ClInclude Include="SDK\SDK\SquarePushable_classes.hpp" />
     <ClInclude Include="SDK\SDK\Square_Water_Volume_classes.hpp" />
     <ClInclude Include="SDK\SDK\Square_Water_Volume_parameters.hpp" />
@@ -9026,6 +9802,14 @@
     <ClInclude Include="SDK\SDK\TimeManagement_classes.hpp" />
     <ClInclude Include="SDK\SDK\TimeManagement_parameters.hpp" />
     <ClInclude Include="SDK\SDK\TimeManagement_structs.hpp" />
+    <ClInclude Include="SDK\SDK\TriggerVolume_Afterparty_TubeTunnel_Blueprint_classes.hpp" />
+    <ClInclude Include="SDK\SDK\TriggerVolume_Afterparty_TubeTunnel_Blueprint_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\TriggerVolume_ExitMoment_01_Blueprint_classes.hpp" />
+    <ClInclude Include="SDK\SDK\TriggerVolume_ExitMoment_01_Blueprint_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\TriggerVolume_ExitMoment_Wave_Blueprint_classes.hpp" />
+    <ClInclude Include="SDK\SDK\TriggerVolume_ExitMoment_Wave_Blueprint_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\TriggerVolume_StoreEnterJingle_Blueprint_classes.hpp" />
+    <ClInclude Include="SDK\SDK\TriggerVolume_StoreEnterJingle_Blueprint_parameters.hpp" />
     <ClInclude Include="SDK\SDK\TunnelLevel_classes.hpp" />
     <ClInclude Include="SDK\SDK\TunnelLevel_parameters.hpp" />
     <ClInclude Include="SDK\SDK\Two_FFT_Resolution_structs.hpp" />
@@ -9055,6 +9839,10 @@
     <ClInclude Include="SDK\SDK\UI_Checklist_parameters.hpp" />
     <ClInclude Include="SDK\SDK\UI_Console_classes.hpp" />
     <ClInclude Include="SDK\SDK\UI_Console_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\UI_Desktop_DLCHub_classes.hpp" />
+    <ClInclude Include="SDK\SDK\UI_Desktop_DLCHub_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\UI_Desktop_KOKO_classes.hpp" />
+    <ClInclude Include="SDK\SDK\UI_Desktop_KOKO_parameters.hpp" />
     <ClInclude Include="SDK\SDK\UI_Desktop_classes.hpp" />
     <ClInclude Include="SDK\SDK\UI_Desktop_parameters.hpp" />
     <ClInclude Include="SDK\SDK\UI_Drag_classes.hpp" />
@@ -9078,6 +9866,8 @@
     <ClInclude Include="SDK\SDK\UI_Inventory_Slot_parameters.hpp" />
     <ClInclude Include="SDK\SDK\UI_Inventory_classes.hpp" />
     <ClInclude Include="SDK\SDK\UI_Inventory_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\UI_KOKO_classes.hpp" />
+    <ClInclude Include="SDK\SDK\UI_KOKO_parameters.hpp" />
     <ClInclude Include="SDK\SDK\UI_MainMenuSocial_Button_classes.hpp" />
     <ClInclude Include="SDK\SDK\UI_MainMenuSocial_Button_parameters.hpp" />
     <ClInclude Include="SDK\SDK\UI_MainMenu_Button_ProperFocus_classes.hpp" />
@@ -9174,6 +9964,8 @@
     <ClInclude Include="SDK\SDK\WBP_EasyCardItem_parameters.hpp" />
     <ClInclude Include="SDK\SDK\WBP_Keyboard_Basic_classes.hpp" />
     <ClInclude Include="SDK\SDK\WBP_Keyboard_Basic_parameters.hpp" />
+    <ClInclude Include="SDK\SDK\WBP_SnowAngelKill_classes.hpp" />
+    <ClInclude Include="SDK\SDK\WBP_SnowAngelKill_parameters.hpp" />
     <ClInclude Include="SDK\SDK\WB_Button_Apply_Theme2_classes.hpp" />
     <ClInclude Include="SDK\SDK\WB_Button_Apply_Theme2_parameters.hpp" />
     <ClInclude Include="SDK\SDK\WB_Button_AutoSet_Theme2_classes.hpp" />

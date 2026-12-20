@@ -26,6 +26,7 @@ public:
 
 public:
 	void ExecuteUbergraph_MP_Bunker(int32 EntryPoint);
+	void ReceiveBeginPlay();
 	void InitializeHUDForPlayer(class APlayerController* NewPlayer);
 	void PlayBunkerEntryCutscene();
 	void OnPlayerSpawn(class ABPCharacter_Demo_C* Player);

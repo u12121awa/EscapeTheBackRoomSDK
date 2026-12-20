@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
-#include "EN_ItemRarity_structs.hpp"
-#include "CoreUObject_structs.hpp"
 #include "SlateCore_structs.hpp"
 #include "ST_Item_structs.hpp"
+#include "CoreUObject_structs.hpp"
+#include "EN_ItemRarity_structs.hpp"
 
 
 SDK_NAMESPACE_START

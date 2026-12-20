@@ -10,8 +10,8 @@
 
 #include "Basic.hpp"
 
-#include "Engine_structs.hpp"
 #include "MD_RollDoorStateEnum_structs.hpp"
+#include "Engine_structs.hpp"
 #include "RollDoorBase_BP_classes.hpp"
 
 
@@ -48,17 +48,17 @@ public:
 	void ReceiveTick(float DeltaSeconds);
 	void RemoveSwitch();
 	void AddSwitch();
+	void ReceiveBeginPlay();
 	void SetSwitches(int32 Switches);
 	void ToggleCollider(bool Open);
 	void MoveCollider__UpdateFunc();
 	void MoveCollider__FinishedFunc();
-	void GetCloseSpeed(float* Delay);
-	void OnRep_OpeningState();
-	void OnRep_IsOpened();
-	void ReceiveBeginPlay();
 	void UserConstructionScript();
 	void UpdateAnimation(float NewPosition, bool* Result);
 	void UpdateDoorPosition();
+	void GetCloseSpeed(float* Delay);
+	void OnRep_OpeningState();
+	void OnRep_IsOpened();
 
 public:
 	static class UClass* StaticClass()

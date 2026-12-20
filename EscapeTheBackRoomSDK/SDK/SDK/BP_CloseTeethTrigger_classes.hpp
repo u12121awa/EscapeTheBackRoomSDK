@@ -17,16 +17,19 @@
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass /BP_CloseTeethTrigger.BP_CloseTeethTrigger_C
-// 0x0020 (0x0248 - 0x0228)
+// 0x0028 (0x0250 - 0x0228)
 class ABP_CloseTeethTrigger_C final : public ATriggerBox
 {
 public:
 	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x0228(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
 	class ABP_ToothDoor_C*                        ToothDoor;                                         // 0x0230(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnTemplate, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	TArray<class FString>                         PlayersEntered;                                    // 0x0238(0x0010)(Edit, BlueprintVisible, DisableEditOnInstance)
+	struct FTimerHandle                           PlayersCheckTimer;                                 // 0x0248(0x0008)(Edit, BlueprintVisible, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash)
 
 public:
 	void ExecuteUbergraph_BP_CloseTeethTrigger(int32 EntryPoint);
+	void CheckAllPlayers();
+	void ReceiveBeginPlay();
 	void ReceiveActorEndOverlap(class AActor* OtherActor);
 	void ReceiveActorBeginOverlap(class AActor* OtherActor);
 

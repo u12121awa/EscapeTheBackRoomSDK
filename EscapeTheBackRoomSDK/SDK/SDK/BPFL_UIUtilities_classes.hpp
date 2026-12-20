@@ -11,6 +11,7 @@
 #include "Basic.hpp"
 
 #include "Engine_classes.hpp"
+#include "Backrooms_structs.hpp"
 
 
 SDK_NAMESPACE_START
@@ -21,6 +22,9 @@ class UBPFL_UIUtilities_C final : public UBlueprintFunctionLibrary
 {
 public:
 	static void CheckVisibilityRecursive(class UWidget* Widget, class UObject* __WorldContext, bool* IsVisible);
+	static void IsLevelTagOwnedByLobby(const struct FGameplayTag& RequiredDLC, class UObject* __WorldContext, bool* IsOwned);
+
+	void GetPlatformDLCName(class UObject* __WorldContext, class FText* DLCName);
 
 public:
 	static class UClass* StaticClass()

@@ -184,4 +184,18 @@ void AMP_GameState_C::UpdateLevelData()
 }
 
 
+// Function MP_GameState.MP_GameState_C.OnRep_PlayersAlive
+// (BlueprintCallable, BlueprintEvent)
+
+void AMP_GameState_C::OnRep_PlayersAlive()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MP_GameState_C", "OnRep_PlayersAlive");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 SDK_NAMESPACE_END

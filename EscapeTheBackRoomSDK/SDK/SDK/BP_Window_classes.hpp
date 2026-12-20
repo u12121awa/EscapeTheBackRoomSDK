@@ -10,23 +10,23 @@
 
 #include "Basic.hpp"
 
-#include "Engine_classes.hpp"
+#include "Engine_structs.hpp"
+#include "Backrooms_classes.hpp"
 
 
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass /BP_Window.BP_Window_C
-// 0x0030 (0x0250 - 0x0220)
-class BP_Window::ABP_Window_C final : public AActor
+// 0x0010 (0x0258 - 0x0248)
+class BP_Window::ABP_Window_C final : public AInteractableActor
 {
 public:
-	class UStaticMeshComponent*                   SM_Window_Glass_leaf;                              // 0x0220(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
-	class UStaticMeshComponent*                   SM_Window_Glass;                                   // 0x0228(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
-	class UStaticMeshComponent*                   SM_Window_Lock;                                    // 0x0230(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
-	class UStaticMeshComponent*                   SM_Window_Leaf;                                    // 0x0238(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
-	class UStaticMeshComponent*                   SM_Window;                                         // 0x0240(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
-	bool                                          Glass_A_Broken;                                    // 0x0248(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor)
-	bool                                          Glass_B_Broken;                                    // 0x0249(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor)
+	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x0248(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
+	class UStaticMeshComponent*                   Windowglass_door_sliding;                          // 0x0250(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash)
+
+public:
+	void ExecuteUbergraph_BP_Window(int32 EntryPoint);
+	void OnUsedNotify();
 
 public:
 	static class UClass* StaticClass()

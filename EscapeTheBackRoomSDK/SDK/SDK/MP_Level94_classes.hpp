@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
+#include "Engine_structs.hpp"
+#include "MP_GameMode_classes.hpp"
 #include "CoreUObject_structs.hpp"
 #include "AIModule_structs.hpp"
-#include "MP_GameMode_classes.hpp"
-#include "Engine_structs.hpp"
 
 
 SDK_NAMESPACE_START
@@ -36,8 +36,8 @@ public:
 	void SpawnAnimations();
 	void UserConstructionScript();
 	void LoadCheckpoints();
-	void ReceiveBeginPlay();
 	void OnPlayerSpawn(class ABPCharacter_Demo_C* Player);
+	void ReceiveBeginPlay();
 	class AActor* ChoosePlayerStart(class AController* Player);
 
 public:

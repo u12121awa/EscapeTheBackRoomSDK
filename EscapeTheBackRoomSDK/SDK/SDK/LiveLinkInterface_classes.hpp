@@ -17,25 +17,6 @@
 
 SDK_NAMESPACE_START
 
-// Class /LiveLinkInterface.LiveLinkSourceFactory
-// 0x0000 (0x0028 - 0x0028)
-class ULiveLinkSourceFactory : public UObject
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LiveLinkSourceFactory")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LiveLinkSourceFactory")
-	}
-	static class ULiveLinkSourceFactory* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULiveLinkSourceFactory>();
-	}
-};
-
 // Class /LiveLinkInterface.LiveLinkSourceSettings
 // 0x0078 (0x00A0 - 0x0028)
 class ULiveLinkSourceSettings : public UObject
@@ -62,25 +43,22 @@ public:
 	}
 };
 
-// Class /LiveLinkInterface.LiveLinkCurveRemapSettings
-// 0x0050 (0x00F0 - 0x00A0)
-class ULiveLinkCurveRemapSettings final : public ULiveLinkSourceSettings
+// Class /LiveLinkInterface.LiveLinkSourceFactory
+// 0x0000 (0x0028 - 0x0028)
+class ULiveLinkSourceFactory : public UObject
 {
-public:
-	struct FLiveLinkCurveConversionSettings       CurveConversionSettings;                           // 0x00A0(0x0050)(Edit, Config, NativeAccessSpecifierPublic)
-
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("LiveLinkCurveRemapSettings")
+		STATIC_CLASS_IMPL("LiveLinkSourceFactory")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"LiveLinkCurveRemapSettings")
+		STATIC_NAME_IMPL(L"LiveLinkSourceFactory")
 	}
-	static class ULiveLinkCurveRemapSettings* GetDefaultObj()
+	static class ULiveLinkSourceFactory* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<ULiveLinkCurveRemapSettings>();
+		return GetDefaultObjImpl<ULiveLinkSourceFactory>();
 	}
 };
 
@@ -195,6 +173,28 @@ public:
 	static class ULiveLinkController* GetDefaultObj()
 	{
 		return GetDefaultObjImpl<ULiveLinkController>();
+	}
+};
+
+// Class /LiveLinkInterface.LiveLinkCurveRemapSettings
+// 0x0050 (0x00F0 - 0x00A0)
+class ULiveLinkCurveRemapSettings final : public ULiveLinkSourceSettings
+{
+public:
+	struct FLiveLinkCurveConversionSettings       CurveConversionSettings;                           // 0x00A0(0x0050)(Edit, Config, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LiveLinkCurveRemapSettings")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LiveLinkCurveRemapSettings")
+	}
+	static class ULiveLinkCurveRemapSettings* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULiveLinkCurveRemapSettings>();
 	}
 };
 

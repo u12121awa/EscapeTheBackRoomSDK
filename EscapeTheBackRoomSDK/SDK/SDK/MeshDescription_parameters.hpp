@@ -10,8 +10,8 @@
 
 #include "Basic.hpp"
 
-#include "MeshDescription_structs.hpp"
 #include "CoreUObject_structs.hpp"
+#include "MeshDescription_structs.hpp"
 
 
 SDK_NAMESPACE_START
@@ -284,7 +284,7 @@ struct MeshDescriptionBase_SetVertexPosition final
 {
 public:
 	struct FVertexID                              VertexID;                                          // 0x0000(0x0004)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                Position;                                          // 0x0004(0x000C)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                position;                                          // 0x0004(0x000C)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 
 // Function /MeshDescription/MeshDescriptionBase.GetEdgeConnectedPolygons

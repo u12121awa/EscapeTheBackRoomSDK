@@ -50,26 +50,6 @@ void ALP_LevelPlasticMariana_C::ReceiveBeginPlay()
 }
 
 
-// Function LP_LevelPlasticMariana.LP_LevelPlasticMariana_C.SetCheckpoint
-// (BlueprintCallable, BlueprintEvent)
-// Parameters:
-// int32                                   Checkpoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void ALP_LevelPlasticMariana_C::SetCheckpoint(int32 Checkpoint)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("LP_LevelPlasticMariana_C", "SetCheckpoint");
-
-	Params::LP_LevelPlasticMariana_C_SetCheckpoint Parms{};
-
-	Parms.Checkpoint = Checkpoint;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
 // Function LP_LevelPlasticMariana.LP_LevelPlasticMariana_C.ReceiveEndPlay
 // (Event, Protected, BlueprintEvent)
 // Parameters:
@@ -85,6 +65,26 @@ void ALP_LevelPlasticMariana_C::ReceiveEndPlay(EEndPlayReason EndPlayReason)
 	Params::LP_LevelPlasticMariana_C_ReceiveEndPlay Parms{};
 
 	Parms.EndPlayReason = EndPlayReason;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function LP_LevelPlasticMariana.LP_LevelPlasticMariana_C.SetCheckpoint
+// (BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   Checkpoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ALP_LevelPlasticMariana_C::SetCheckpoint(int32 Checkpoint)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("LP_LevelPlasticMariana_C", "SetCheckpoint");
+
+	Params::LP_LevelPlasticMariana_C_SetCheckpoint Parms{};
+
+	Parms.Checkpoint = Checkpoint;
 
 	UObject::ProcessEvent(Func, &Parms);
 }

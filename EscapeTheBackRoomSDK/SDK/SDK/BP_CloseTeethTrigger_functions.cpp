@@ -17,7 +17,7 @@
 SDK_NAMESPACE_START
 
 // Function BP_CloseTeethTrigger.BP_CloseTeethTrigger_C.ExecuteUbergraph_BP_CloseTeethTrigger
-// (Final, UbergraphFunction)
+// (Final, UbergraphFunction, HasDefaults)
 // Parameters:
 // int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
@@ -33,6 +33,34 @@ void ABP_CloseTeethTrigger_C::ExecuteUbergraph_BP_CloseTeethTrigger(int32 EntryP
 	Parms.EntryPoint = EntryPoint;
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_CloseTeethTrigger.BP_CloseTeethTrigger_C.CheckAllPlayers
+// (BlueprintCallable, BlueprintEvent)
+
+void ABP_CloseTeethTrigger_C::CheckAllPlayers()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_CloseTeethTrigger_C", "CheckAllPlayers");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_CloseTeethTrigger.BP_CloseTeethTrigger_C.ReceiveBeginPlay
+// (Event, Protected, BlueprintEvent)
+
+void ABP_CloseTeethTrigger_C::ReceiveBeginPlay()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_CloseTeethTrigger_C", "ReceiveBeginPlay");
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 
